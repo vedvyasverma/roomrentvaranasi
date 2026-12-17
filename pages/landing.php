@@ -191,6 +191,18 @@ require ROOT_DIR . '/includes/header.php';
                     </ul>
                 </div>
             <?php endif; ?>
+
+            <?php $locGuides = $isLocality ? blog_posts_for_locality($page['name'], 3) : array_slice(blog_posts(), 0, 3); ?>
+            <?php if ($locGuides): ?>
+                <div class="aside-card">
+                    <h2 class="aside-title"><?= $isHindi ? 'Useful Rental Guides' : 'Helpful Rental Guides' ?></h2>
+                    <ul class="related-list">
+                        <?php foreach ($locGuides as $lg): ?>
+                            <li><a href="<?= e(blog_url($lg)) ?>"><?= e($lg['title']) ?></a></li>
+                        <?php endforeach; ?>
+                    </ul>
+                </div>
+            <?php endif; ?>
         </aside>
     </div>
 </section>

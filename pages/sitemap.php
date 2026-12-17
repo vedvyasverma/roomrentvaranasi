@@ -13,12 +13,17 @@ $urls = [
     ['/', $latest, 'daily', '1.0'],
     ['/rooms/', $latest, 'daily', '0.9'],
     ['/varanasi-areas/', $latest, 'weekly', '0.8'],
+    ['/blog/', $latest, 'daily', '0.85'],
 ];
 foreach (active_locality_pages() as $page) {
     $urls[] = ['/' . $page['slug'] . '/', $latest, 'daily', '0.9'];
 }
 foreach (active_intent_pages() as $page) {
     $urls[] = ['/' . $page['slug'] . '/', $latest, 'daily', '0.8'];
+}
+foreach (blog_posts() as $post) {
+    $d = substr((string) ($post['updated_at'] ?? $post['published_at'] ?? $latest), 0, 10) ?: $latest;
+    $urls[] = ['/blog/' . $post['slug'] . '/', $d, 'monthly', '0.75', ['images' => blog_images($post)]];
 }
 foreach (get_all_listings() as $l) {
     if (($l['availability'] ?? 'Available') !== 'Available') {

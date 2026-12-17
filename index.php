@@ -74,6 +74,7 @@ $routes = [
     '/' => 'home.php',
     '/rooms/' => 'rooms.php',
     '/varanasi-areas/' => 'areas.php',
+    '/blog/' => 'blog.php',
     '/post-property/' => 'post-property.php',
     '/contact/' => 'contact.php',
     '/about-us/' => 'about.php',
@@ -82,6 +83,14 @@ $routes = [
 if (isset($routes[$path])) {
     require __DIR__ . '/pages/' . $routes[$path];
     exit;
+}
+
+if (preg_match('#^/blog/([a-z0-9-]+)/$#', $path, $m)) {
+    $post = blog_post_by_slug($m[1]);
+    if ($post) {
+        require __DIR__ . '/pages/post.php';
+        exit;
+    }
 }
 
 if (preg_match('#^/room/([a-z0-9-]+)/$#', $path, $m)) {

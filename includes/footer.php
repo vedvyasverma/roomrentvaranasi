@@ -43,6 +43,7 @@
             <ul class="footer-links">
                 <li><a href="<?= e(url('/rooms/')) ?>">All Rooms for Rent in Varanasi</a></li>
                 <li><a href="<?= e(url('/varanasi-areas/')) ?>">Varanasi Area &amp; Rent Guide</a></li>
+                <li><a href="<?= e(url('/blog/')) ?>">Varanasi Rental Blog</a></li>
                 <li><a href="<?= e(url('/post-property/')) ?>">List Your Room (Free)</a></li>
                 <li><a href="<?= e(url('/about-us/')) ?>">About Us</a></li>
                 <li><a href="<?= e(url('/contact/')) ?>">Contact Us</a></li>

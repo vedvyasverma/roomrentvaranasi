@@ -42,7 +42,7 @@ if (!empty($seo['breadcrumbs'])) {
     <?php if (!empty($seo['preload_image'])): ?>
         <link rel="preload" as="image" href="<?= e(asset_url($seo['preload_image'])) ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=6">
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=7">
     <?php foreach ($schemas as $schema): ?>
         <?= json_ld($schema) . "\n" ?>
     <?php endforeach; ?>
@@ -88,6 +88,7 @@ if (!empty($seo['breadcrumbs'])) {
             </div>
             <a href="<?= e(landing_url('2bhk-flat')) ?>" class="<?= nav_class(landing_url('2bhk-flat')) ?>">2 BHK Flats</a>
             <a href="<?= e(landing_url('1bhk-flat')) ?>" class="<?= nav_class(landing_url('1bhk-flat')) ?>">1 BHK Flats</a>
+            <a href="<?= e(url('/blog/')) ?>" class="<?= nav_class('/blog/') ?>">Blog</a>
             <a href="<?= e(url('/contact/')) ?>" class="<?= nav_class('/contact/') ?>">Contact</a>
             <a href="<?= e(url('/post-property/')) ?>" class="btn btn-primary btn-sm nav-cta">+ List Your Room</a>
         </nav>

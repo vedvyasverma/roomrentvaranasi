@@ -228,6 +228,43 @@ require ROOT_DIR . '/includes/header.php';
 
 <section class="section">
     <div class="container">
+        <div class="section-header">
+            <div>
+                <h2>Latest Varanasi Rental Guides</h2>
+                <p>Practical guides on rent budgets, north Varanasi areas, agreements, and moving checklists.</p>
+            </div>
+            <a href="<?= e(url('/blog/')) ?>" class="btn btn-outline">Read All 20 Guides →</a>
+        </div>
+        <div class="rooms-grid">
+            <?php foreach (array_slice(blog_posts(), 0, 4) as $hp): ?>
+                <?php $hc = $hp['cover_image'] ?? 'assets/images/varanasi-room-rent-hero.jpg'; $ht = thumb_path($hc); ?>
+                <article class="room-card blog-card">
+                    <a href="<?= e(blog_url($hp)) ?>" class="room-thumb" tabindex="-1" aria-hidden="true">
+                        <img src="<?= e(asset_url($ht)) ?>"<?= img_dim_attrs($ht) ?> alt="<?= e($hp['cover_alt'] ?? $hp['title']) ?>" loading="lazy" decoding="async">
+                        <div class="room-badges-top">
+                            <span class="badge badge-type"><?= e($hp['category'] ?? 'Guide') ?></span>
+                        </div>
+                    </a>
+                    <div class="room-body">
+                        <div class="room-meta-row">
+                            <span class="room-locality icon-row"><?= icon('clock') ?> <?= (int) blog_reading_minutes($hp) ?> min read</span>
+                            <span class="room-furnish"><?= (int) blog_word_count($hp) ?> words</span>
+                        </div>
+                        <h3 class="room-title"><a href="<?= e(blog_url($hp)) ?>"><?= e($hp['title']) ?></a></h3>
+                        <p class="blog-excerpt"><?= e($hp['excerpt'] ?? '') ?></p>
+                        <div class="room-footer">
+                            <span class="muted-sm"><?= e($hp['published_at'] ?? '') ?></span>
+                            <a href="<?= e(blog_url($hp)) ?>" class="btn btn-outline btn-sm">Read Guide →</a>
+                        </div>
+                    </div>
+                </article>
+            <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
         <div class="cta-banner">
             <div>
                 <h2>Have a Room or Flat for Rent in Varanasi?</h2>
