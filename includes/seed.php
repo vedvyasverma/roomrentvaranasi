@@ -27,7 +27,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -62,7 +62,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -97,7 +97,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -132,7 +132,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -167,7 +167,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -202,7 +202,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -237,7 +237,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -272,7 +272,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -307,7 +307,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Lift',
@@ -344,7 +344,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -379,7 +379,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -414,7 +414,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -449,7 +449,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -484,7 +484,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -519,7 +519,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -555,7 +555,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -590,7 +590,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -625,7 +625,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -660,7 +660,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Lift',
@@ -697,7 +697,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -732,7 +732,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -767,7 +767,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -802,7 +802,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -837,7 +837,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -872,7 +872,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -908,7 +908,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -943,7 +943,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -978,7 +978,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -1014,7 +1014,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1049,7 +1049,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -1085,7 +1085,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1120,7 +1120,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1155,7 +1155,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1190,7 +1190,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1225,7 +1225,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1260,7 +1260,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1295,7 +1295,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1330,7 +1330,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1365,7 +1365,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'AC',
@@ -1405,7 +1405,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1440,7 +1440,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1475,7 +1475,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'AC',
@@ -1514,7 +1514,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bed / Furniture',
@@ -1550,7 +1550,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1585,7 +1585,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Lift',
@@ -1623,7 +1623,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Lift',
@@ -1661,7 +1661,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Lift',
@@ -1698,7 +1698,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1733,7 +1733,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1768,7 +1768,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bed / Furniture',
@@ -1809,7 +1809,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1844,7 +1844,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -1879,7 +1879,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -1915,7 +1915,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Wardrobe',
@@ -1953,7 +1953,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -1989,7 +1989,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bed / Furniture',
@@ -2029,7 +2029,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -2064,7 +2064,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bed / Furniture',
@@ -2102,7 +2102,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Lift',
@@ -2139,7 +2139,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -2174,7 +2174,7 @@ function get_seed_listings(): array
     'couple_friendly' => true,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -2209,7 +2209,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => true,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -2244,7 +2244,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
@@ -2279,7 +2279,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -2315,7 +2315,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bike/Car Parking',
@@ -2351,7 +2351,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
       0 => 'Bed / Furniture',
@@ -2393,7 +2393,7 @@ function get_seed_listings(): array
     'couple_friendly' => false,
     'independent' => false,
     'owner_name' => 'Dwivedi Infra Realty',
-    'owner_phone' => '+91 92504 98585',
+    'owner_phone' => '+91 88373 96279',
     'amenities' => 
     array (
     ),
