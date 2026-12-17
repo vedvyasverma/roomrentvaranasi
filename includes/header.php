@@ -42,7 +42,7 @@ if (!empty($seo['breadcrumbs'])) {
     <?php if (!empty($seo['preload_image'])): ?>
         <link rel="preload" as="image" href="<?= e(asset_url($seo['preload_image'])) ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=5">
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=6">
     <?php foreach ($schemas as $schema): ?>
         <?= json_ld($schema) . "\n" ?>
     <?php endforeach; ?>
@@ -81,7 +81,7 @@ if (!empty($seo['breadcrumbs'])) {
             <div class="nav-dropdown">
                 <a href="<?= e(url('/varanasi-areas/')) ?>" class="<?= nav_class('/varanasi-areas/') ?> nav-drop-trigger">Areas <?= icon('chevron-down') ?></a>
                 <div class="nav-dropdown-menu">
-                    <?php foreach (seo_locality_pages() as $key => $lp): ?>
+                    <?php foreach (active_locality_pages() as $key => $lp): ?>
                         <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat for Rent in ' . $lp['name'] : 'Room for Rent in ' . $lp['name']) ?></a>
                     <?php endforeach; ?>
                 </div>

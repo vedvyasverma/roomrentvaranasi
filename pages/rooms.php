@@ -63,8 +63,8 @@ require ROOT_DIR . '/includes/header.php';
                     <label for="f-locality">Area</label>
                     <select id="f-locality" name="locality">
                         <option value="">All Areas</option>
-                        <?php foreach (LOCALITIES as $name): ?>
-                            <option value="<?= e($name) ?>" <?= $filters['locality'] === $name ? 'selected' : '' ?>><?= e($name) ?></option>
+                        <?php foreach (active_locality_pages() as $lp): ?>
+                            <option value="<?= e($lp['name']) ?>" <?= $filters['locality'] === $lp['name'] ? 'selected' : '' ?>><?= e($lp['name']) ?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
@@ -131,7 +131,7 @@ require ROOT_DIR . '/includes/header.php';
             <div class="filter-links">
                 <h2 class="aside-title">Browse by Area</h2>
                 <div class="link-cloud link-cloud-sm">
-                    <?php foreach (seo_locality_pages() as $key => $lp): ?>
+                    <?php foreach (active_locality_pages() as $key => $lp): ?>
                         <a href="<?= e(landing_url($key)) ?>"><?= e($lp['name']) ?></a>
                     <?php endforeach; ?>
                 </div>

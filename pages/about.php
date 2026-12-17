@@ -34,7 +34,7 @@ require ROOT_DIR . '/includes/header.php';
 
         <h2>Areas We Cover</h2>
         <div class="link-cloud">
-            <?php foreach (seo_locality_pages() as $key => $lp): ?>
+            <?php foreach (active_locality_pages() as $key => $lp): ?>
                 <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></a>
             <?php endforeach; ?>
         </div>

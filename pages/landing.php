@@ -3,9 +3,10 @@
 $page = $landing;
 $rooms = listings_for_page($page);
 $roomIds = array_column($rooms, 'id');
-$showRooms = array_slice($rooms, 0, 12);
-$nearbyRooms = count($rooms) < 4 ? nearby_listings($page, $roomIds, 6 - min(count($rooms), 3)) : [];
+$showRooms = array_slice($rooms, 0, 18);
 $isLocality = ($page['type'] ?? '') === 'locality';
+// Show ONLY properties at that location on locality pages; never mix other areas in.
+$nearbyRooms = (!$isLocality && count($rooms) < 4) ? nearby_listings($page, $roomIds, 4 - count($rooms)) : [];
 $isHindi = ($page['key'] ?? '') === 'hindi';
 $liveCount = count($rooms);
 $minRent = $liveCount ? min(array_column($rooms, 'rent')) : null;
@@ -221,11 +222,11 @@ require ROOT_DIR . '/includes/header.php';
     <div class="container">
         <h2 class="sub-heading" style="margin-top:0;"><?= $isHindi ? 'Varanasi Ke Doosre Areas Me Room' : 'Room for Rent in Other Varanasi Areas' ?></h2>
         <div class="link-cloud">
-            <?php foreach (seo_locality_pages() as $key => $lp): ?>
+            <?php foreach (active_locality_pages() as $key => $lp): ?>
                 <?php if ($key === ($page['key'] ?? '')) continue; ?>
                 <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></a>
             <?php endforeach; ?>
-            <?php foreach (seo_intent_pages() as $key => $ip): ?>
+            <?php foreach (active_intent_pages() as $key => $ip): ?>
                 <?php if ($key === ($page['key'] ?? '')) continue; ?>
                 <a href="<?= e(landing_url($key)) ?>"><?= e($ip['h1']) ?></a>
             <?php endforeach; ?>

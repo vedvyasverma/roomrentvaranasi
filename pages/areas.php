@@ -21,7 +21,7 @@ require ROOT_DIR . '/includes/header.php';
 <section class="section">
     <div class="container">
         <div class="areas-grid areas-grid-guide">
-            <?php foreach (seo_locality_pages() as $key => $lp): ?>
+            <?php foreach (active_locality_pages() as $key => $lp): ?>
                 <?php $st = $localityStats[$lp['name']] ?? ['count' => 0]; ?>
                 <article class="area-card">
                     <div class="area-card-top">

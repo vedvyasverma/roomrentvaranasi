@@ -2296,11 +2296,11 @@ function get_seed_listings(): array
   ),
   64 => 
   array (
-    'id' => '2bhk-semi-furnished-flat-sarda-vihar-colony-varanasi',
-    'slug' => '2bhk-semi-furnished-flat-sarda-vihar-colony-varanasi',
-    'title' => '2 BHK Semi-Furnished Flat in Sarda Vihar Colony, Shivpur',
-    'locality' => 'Shivpur',
-    'landmark' => 'Sarda Vihar Colony, Shivpur',
+    'id' => '2bhk-semi-furnished-flat-sharda-vihar-basahi-varanasi',
+    'slug' => '2bhk-semi-furnished-flat-sharda-vihar-basahi-varanasi',
+    'title' => '2 BHK Semi-Furnished Flat in Sharda Vihar Colony, Basahi',
+    'locality' => 'Basahi',
+    'landmark' => 'Sharda Vihar Colony, Meerapur Basahi',
     'property_type' => '2 BHK Flat',
     'tenant_type' => 'Family',
     'rent' => 12000,
@@ -2322,10 +2322,10 @@ function get_seed_listings(): array
     ),
     'images' => 
     array (
-      0 => 'assets/images/listings/2bhk-semi-furnished-flat-sarda-vihar-colony-varanasi.jpg',
+      0 => 'assets/images/listings/2bhk-semi-furnished-flat-sharda-vihar-basahi-varanasi.jpg',
     ),
     'source_ref' => '2bhk flat aprtment sarda vihar calony',
-    'description' => '2 BHK semi-furnished apartment flat in Sarda Vihar Colony equipped with ceiling fans, lights and car parking. Shivpur Bypass offers good road access to Varanasi Cantt station, Central Jail Road and the Babatpur airport route. Call or WhatsApp Dwivedi Infra Realty to confirm availability, deposit and visit timing.',
+    'description' => '2 BHK semi-furnished apartment flat in Sharda Vihar Colony, Meerapur Basahi equipped with ceiling fans, lights and car parking. Meerapur Basahi offers calm residential lanes with quick access towards Pahadiya and Pandeypur. Call or WhatsApp Dwivedi Infra Realty to confirm availability, deposit and visit timing.',
     'house_rules' => 'Rent agreement and ID verification required.',
     'created_at' => '2026-12-01 10:00:00',
     'updated_at' => '2026-12-01 10:00:00',

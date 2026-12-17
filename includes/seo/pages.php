@@ -53,6 +53,25 @@ function seo_locality_pages(): array
     return $out;
 }
 
+/** Locality pages that actually have live listings at that location. */
+function active_locality_pages(): array
+{
+    $stats = get_locality_stats();
+    $out = [];
+    foreach (seo_locality_pages() as $key => $page) {
+        if (($stats[$page['name']]['count'] ?? 0) > 0) {
+            $out[$key] = $page;
+        }
+    }
+    return $out;
+}
+
+/** Intent pages that have at least one matching live listing. */
+function active_intent_pages(): array
+{
+    return array_filter(seo_intent_pages(), static fn(array $p) => count(listings_for_page($p)) > 0);
+}
+
 function seo_intent_pages(): array
 {
     return array_filter(seo_pages(), static fn(array $p) => ($p['type'] ?? '') === 'intent');

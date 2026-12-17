@@ -1884,3 +1884,151 @@ ul.amenities-full { list-style: none; padding: 0; margin: 12px 0 0; }
     width: 16px;
     height: 16px;
 }
+
+/* ---------- 2-Per-Row Image Cards & Uncropped Square CSV Photo Fit (v6) ---------- */
+.rooms-grid,
+.rooms-grid-auto {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.room-thumb {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-alt);
+}
+
+.room-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.gallery-main {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: 480px;
+    background: var(--surface-alt);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.areas-grid-guide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 1024px) {
+    .rooms-grid,
+    .rooms-grid-auto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+    .areas-grid-guide {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .rooms-grid,
+    .rooms-grid-auto {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+    .room-thumb {
+        aspect-ratio: 1 / 1;
+    }
+    .room-body {
+        padding: 10px 10px 12px;
+    }
+    .room-meta-row {
+        font-size: 0.72rem;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    .room-title {
+        font-size: 0.88rem;
+        line-height: 1.28;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .room-landmark {
+        font-size: 0.74rem;
+        margin-bottom: 8px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+    .room-amenities {
+        gap: 4px;
+        margin-bottom: 10px;
+    }
+    .room-amenities .chip {
+        font-size: 0.68rem;
+        padding: 2px 6px;
+    }
+    .room-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 8px;
+    }
+    .room-price strong {
+        font-size: 1rem;
+    }
+    .room-actions {
+        justify-content: space-between;
+    }
+    .room-actions .btn-sm {
+        flex: 1;
+        padding: 6px 8px;
+        font-size: 0.76rem;
+    }
+    .room-badges-top {
+        top: 6px;
+        left: 6px;
+        gap: 4px;
+    }
+    .room-badges-top .badge {
+        padding: 2px 6px;
+        font-size: 0.64rem;
+    }
+    .badge-tenant {
+        bottom: 6px;
+        left: 6px;
+        padding: 2px 6px;
+        font-size: 0.64rem;
+    }
+    .gallery-main {
+        height: auto;
+        aspect-ratio: 1 / 1;
+        max-height: 390px;
+    }
+}
+
+.intent-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.areas-grid-4 {
+    grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+}
+@media (max-width: 900px) {
+    .intent-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 560px) {
+    .intent-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

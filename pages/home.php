@@ -53,8 +53,8 @@ require ROOT_DIR . '/includes/header.php';
                         <label for="home-locality">Area</label>
                         <select id="home-locality" name="locality">
                             <option value="">All Varanasi</option>
-                            <?php foreach (LOCALITIES as $name): ?>
-                                <option value="<?= e($name) ?>"><?= e($name) ?></option>
+                            <?php foreach (active_locality_pages() as $lp): ?>
+                                <option value="<?= e($lp['name']) ?>"><?= e($lp['name']) ?></option>
                             <?php endforeach; ?>
                         </select>
                     </div>
@@ -165,7 +165,7 @@ require ROOT_DIR . '/includes/header.php';
             <a href="<?= e(url('/varanasi-areas/')) ?>" class="btn btn-outline">Area &amp; Rent Guide →</a>
         </div>
         <div class="areas-grid areas-grid-4">
-            <?php foreach (seo_locality_pages() as $key => $lp): ?>
+            <?php foreach (active_locality_pages() as $key => $lp): ?>
                 <?php $st = $localityStats[$lp['name']] ?? ['count' => 0, 'min_rent' => null]; ?>
                 <a href="<?= e(landing_url($key)) ?>" class="area-card area-card-compact">
                     <div class="area-card-top">
@@ -173,7 +173,7 @@ require ROOT_DIR . '/includes/header.php';
                         <span class="area-badge"><?= e($lp['badge']) ?></span>
                     </div>
                     <div class="area-stats">
-                        <span><?= (int) $st['count'] ?> <?= $st['count'] === 1 ? 'room' : 'rooms' ?></span>
+                        <span><?= (int) $st['count'] ?> <?= $st['count'] === 1 ? 'listing' : 'listings' ?></span>
                         <span><?= $st['min_rent'] ? 'From ' . e(format_inr($st['min_rent'])) : e($lp['avg_rent']) ?></span>
                     </div>
                 </a>
@@ -191,7 +191,7 @@ require ROOT_DIR . '/includes/header.php';
             </div>
         </div>
         <div class="intent-grid">
-            <?php foreach (seo_intent_pages() as $key => $ip): ?>
+            <?php foreach (active_intent_pages() as $key => $ip): ?>
                 <a href="<?= e(landing_url($key)) ?>" class="intent-card">
                     <span class="area-badge"><?= e($ip['badge']) ?></span>
                     <h3><?= e($ip['h1']) ?></h3>

@@ -46,13 +46,17 @@ $localityName = (string) ($room['locality'] ?? 'Varanasi');
 $locKey = locality_key($localityName);
 $waMsg = 'Namaste! Mujhe "' . ($room['title'] ?? '') . '" (' . $localityName . ', ' . format_inr($room['rent'] ?? 0) . '/mo) dekhna hai. Kab visit kar sakte hain? ' . absolute_url($roomUrl);
 
-$related = array_values(array_filter(filter_listings([]), static fn(array $r): bool => $r['id'] !== $room['id']));
+// Keep similar listings strictly at the same Varanasi locality
+$related = array_values(array_filter(
+    filter_listings(['locality' => $localityName]),
+    static fn(array $r): bool => $r['id'] !== $room['id']
+));
 usort($related, static function (array $a, array $b) use ($room): int {
-    $aScore = (($a['locality'] ?? '') === $room['locality'] ? 2 : 0) + (($a['property_type'] ?? '') === $room['property_type'] ? 1 : 0);
-    $bScore = (($b['locality'] ?? '') === $room['locality'] ? 2 : 0) + (($b['property_type'] ?? '') === $room['property_type'] ? 1 : 0);
-    return $bScore <=> $aScore;
+    $aSame = ($a['property_type'] ?? '') === ($room['property_type'] ?? '') ? 1 : 0;
+    $bSame = ($b['property_type'] ?? '') === ($room['property_type'] ?? '') ? 1 : 0;
+    return $bSame <=> $aSame;
 });
-$related = array_slice($related, 0, 3);
+$related = array_slice($related, 0, 4);
 
 $crumbs = [['Home', '/']];
 if ($locKey) {
@@ -211,10 +215,10 @@ $headingTag = 'h3';
             <div style="margin-top:54px;">
                 <div class="section-header">
                     <div>
-                        <h2>Similar Rooms for Rent in Varanasi</h2>
-                        <p>More verified options in <?= e($localityName) ?> and nearby areas.</p>
+                        <h2>More Flats &amp; Houses in <?= e($localityName) ?></h2>
+                        <p>Verified options located in <?= e($localityName) ?>, Varanasi.</p>
                     </div>
-                    <a href="<?= e(locality_url($localityName)) ?>" class="btn btn-outline btn-sm">All rooms in <?= e($localityName) ?> →</a>
+                    <a href="<?= e(locality_url($localityName)) ?>" class="btn btn-outline btn-sm">All in <?= e($localityName) ?> →</a>
                 </div>
                 <div class="rooms-grid">
                     <?php $current = $room; foreach ($related as $room): ?>

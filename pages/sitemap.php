@@ -14,10 +14,10 @@ $urls = [
     ['/rooms/', $latest, 'daily', '0.9'],
     ['/varanasi-areas/', $latest, 'weekly', '0.8'],
 ];
-foreach (seo_locality_pages() as $page) {
+foreach (active_locality_pages() as $page) {
     $urls[] = ['/' . $page['slug'] . '/', $latest, 'daily', '0.9'];
 }
-foreach (seo_intent_pages() as $page) {
+foreach (active_intent_pages() as $page) {
     $urls[] = ['/' . $page['slug'] . '/', $latest, 'daily', '0.8'];
 }
 foreach (get_all_listings() as $l) {

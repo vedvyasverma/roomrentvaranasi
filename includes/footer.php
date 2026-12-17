@@ -23,7 +23,7 @@
         <div class="footer-col">
             <h2 class="footer-title">Room for Rent by Area</h2>
             <ul class="footer-links footer-links-2col">
-                <?php foreach (seo_locality_pages() as $key => $lp): ?>
+                <?php foreach (active_locality_pages() as $key => $lp): ?>
                     <li><a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></a></li>
                 <?php endforeach; ?>
             </ul>
@@ -32,7 +32,7 @@
         <div class="footer-col">
             <h2 class="footer-title">Popular Searches</h2>
             <ul class="footer-links">
-                <?php foreach (seo_intent_pages() as $key => $ip): ?>
+                <?php foreach (active_intent_pages() as $key => $ip): ?>
                     <li><a href="<?= e(landing_url($key)) ?>"><?= e($ip['h1']) ?></a></li>
                 <?php endforeach; ?>
             </ul>

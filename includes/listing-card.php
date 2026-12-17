@@ -26,7 +26,9 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
     <div class="room-body">
         <div class="room-meta-row">
             <a class="room-locality icon-row" href="<?= e(locality_url((string) ($room['locality'] ?? ''))) ?>"><?= icon('map-pin') ?> <?= e($room['locality'] ?? 'Varanasi') ?></a>
-            <span class="room-furnish"><?= e($room['furnishing'] ?? 'Semi-Furnished') ?></span>
+            <?php if (!empty($room['furnishing']) && $room['furnishing'] !== 'Not Specified'): ?>
+                <span class="room-furnish"><?= e($room['furnishing']) ?></span>
+            <?php endif; ?>
         </div>
 
         <<?= $tag ?> class="room-title">
