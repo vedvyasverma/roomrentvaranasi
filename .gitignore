@@ -1,0 +1,6 @@
+# Keep runtime user-uploaded images and transient logs out of git
+uploads/*
+!uploads/.htaccess
+.DS_Store
+Thumbs.db
+*.log

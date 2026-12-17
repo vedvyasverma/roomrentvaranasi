@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: room-rent-varanasi
+    runtime: docker
+    plan: free
+    autoDeploy: true

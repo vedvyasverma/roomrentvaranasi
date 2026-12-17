@@ -1,0 +1,17 @@
+Options -Indexes
+
+# Block direct access to config, internal files, and JSON storage
+<FilesMatch "^(config\.php|router\.php|Dockerfile|render\.yaml|README\.md)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(data|includes)/ - [F,L]
+</IfModule>
