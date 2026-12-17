@@ -32,9 +32,9 @@ define('SITE_URL', '');
 define('BASE_PATH', '');
 
 // Business contact details (Dwivedi Infra Realty)
-define('CONTACT_PHONE_DISPLAY', '+91 92504 98585');
-define('CONTACT_PHONE_RAW', '+919250498585');
-define('WHATSAPP_NUMBER', '919250498585'); // Digits only with country code, no '+'
+define('CONTACT_PHONE_DISPLAY', '+91 88373 96279');
+define('CONTACT_PHONE_RAW', '+918837396279');
+define('WHATSAPP_NUMBER', '918837396279'); // Digits only with country code, no '+'
 define('CONTACT_EMAIL', 'hello@roomrentvaranasi.example');
 define('OFFICE_STREET', 'Shivpur – Bhojubeer Road');
 define('OFFICE_CITY', 'Varanasi');
