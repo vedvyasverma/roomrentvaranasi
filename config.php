@@ -31,15 +31,15 @@ define('SITE_URL', '');
 // If the site lives in a sub-folder (e.g. https://example.com/rooms), set '/rooms'. Otherwise keep ''.
 define('BASE_PATH', '');
 
-// Demo contact details — replace with your real phone, WhatsApp, and email anytime.
-define('CONTACT_PHONE_DISPLAY', '+91 98390 00108');
-define('CONTACT_PHONE_RAW', '+919839000108');
-define('WHATSAPP_NUMBER', '919839000108'); // Digits only with country code, no '+'
+// Business contact details (Dwivedi Infra Realty)
+define('CONTACT_PHONE_DISPLAY', '+91 92504 98585');
+define('CONTACT_PHONE_RAW', '+919250498585');
+define('WHATSAPP_NUMBER', '919250498585'); // Digits only with country code, no '+'
 define('CONTACT_EMAIL', 'hello@roomrentvaranasi.example');
-define('OFFICE_STREET', 'Near BHU Lanka Gate, Lanka');
+define('OFFICE_STREET', 'Shivpur – Bhojubeer Road');
 define('OFFICE_CITY', 'Varanasi');
 define('OFFICE_REGION', 'Uttar Pradesh');
-define('OFFICE_POSTCODE', '221005');
+define('OFFICE_POSTCODE', '221003');
 define('OFFICE_ADDRESS', OFFICE_STREET . ', ' . OFFICE_CITY . ', ' . OFFICE_REGION . ' ' . OFFICE_POSTCODE);
 define('OFFICE_HOURS', 'Mon - Sun: 9:00 AM - 8:00 PM');
 define('OFFICE_GEO_LAT', '25.2770');
@@ -58,6 +58,16 @@ define('ADMIN_PASSWORD_HASH', '$2y$10$v/WcKIOk3Tb2JP8AJgvJpeYDLd.dtXjv4fZdN7ACpW
 // Varanasi localities: URL key => display name. Each one gets its own SEO landing page
 // (content lives in includes/seo/localities-*.php).
 define('LOCALITIES', [
+    'shivpur' => 'Shivpur',
+    'pandeypur' => 'Pandeypur',
+    'pahadiya' => 'Pahadiya',
+    'basahi' => 'Basahi',
+    'taktakpur' => 'Taktakpur',
+    'bhojubeer' => 'Bhojubeer',
+    'ardali-bazar' => 'Ardali Bazar',
+    'chandmari' => 'Chandmari',
+    'kachahari' => 'Kachahari',
+    'sarnath' => 'Sarnath',
     'lanka' => 'Lanka',
     'assi-ghat' => 'Assi Ghat',
     'durgakund' => 'Durgakund',
@@ -66,9 +76,6 @@ define('LOCALITIES', [
     'mahmoorganj' => 'Mahmoorganj',
     'ravindrapuri' => 'Ravindrapuri',
     'sunderpur' => 'Sunderpur',
-    'pandeypur' => 'Pandeypur',
-    'bhojubeer' => 'Bhojubeer',
-    'sarnath' => 'Sarnath',
     'nadesar' => 'Nadesar',
     'cantt' => 'Cantt',
     'dlw' => 'DLW',
@@ -77,39 +84,52 @@ define('LOCALITIES', [
 ]);
 
 define('PROPERTY_TYPES', [
-    'Single Room',
-    'PG / Shared Room',
-    'Studio Room',
     '1 BHK Flat',
     '2 BHK Flat',
     '3 BHK Flat',
+    '4 BHK Flat',
+    '2 RK Flat',
+    'Independent House',
+    'Flat',
+    'Single Room',
+    'PG / Shared Room',
+    'Studio Room',
 ]);
 
 define('TENANT_TYPES', [
     'All Tenants',
-    'Students (Boys)',
-    'Students (Girls)',
     'Family',
     'Working Professionals',
+    'Students (Boys)',
+    'Students (Girls)',
 ]);
 
 define('FURNISHING_OPTIONS', [
     'Fully Furnished',
     'Semi-Furnished',
     'Unfurnished',
+    'Not Specified',
 ]);
 
 define('AMENITIES_LIST', [
-    'Wi-Fi',
     'AC',
+    'Bike/Car Parking',
+    'Lift',
+    'Gym',
+    'Modular Kitchen',
+    'Fridge',
+    'Washing Machine',
+    'TV',
+    'Bed / Furniture',
+    'Wardrobe',
+    'Geyser',
+    'RO Water',
+    'Balcony',
+    'Wi-Fi',
     'Attached Bath',
     'Kitchen / Cooking',
-    'RO Water',
     'Power Backup',
-    'Bike/Car Parking',
     'Meals Included',
     'CCTV Security',
     'Study Table',
-    'Geyser',
-    'Balcony',
 ]);

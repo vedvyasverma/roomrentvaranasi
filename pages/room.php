@@ -124,11 +124,11 @@ $headingTag = 'h3';
 
                     <div class="specs-grid">
                         <div class="spec-box"><small>Monthly Rent</small><strong><?= e(format_inr($room['rent'] ?? 0)) ?>/mo</strong></div>
-                        <div class="spec-box"><small>Security Deposit</small><strong><?= e(format_inr($room['deposit'] ?? 0)) ?></strong></div>
+                        <div class="spec-box"><small>Security Deposit</small><strong><?= !empty($room['deposit']) ? e(format_inr($room['deposit'])) : 'Ask owner' ?></strong></div>
                         <div class="spec-box"><small>Preferred Tenants</small><strong><?= e($room['tenant_type'] ?? 'All Tenants') ?></strong></div>
-                        <div class="spec-box"><small>Furnishing</small><strong><?= e($room['furnishing'] ?? 'Semi-Furnished') ?></strong></div>
-                        <div class="spec-box"><small>Floor &amp; Size</small><strong><?= e($room['floor'] ?? '') ?><?= !empty($room['area_sqft']) ? ' · ' . (int) $room['area_sqft'] . ' sq.ft' : '' ?></strong></div>
-                        <div class="spec-box"><small>Minimum Stay</small><strong><?= e($room['min_stay'] ?? '3 Months') ?></strong></div>
+                        <div class="spec-box"><small>Furnishing</small><strong><?= e($room['furnishing'] ?? 'Not Specified') ?></strong></div>
+                        <div class="spec-box"><small>Floor &amp; Size</small><strong><?= ($room['floor'] ?? '') !== '' ? e($room['floor']) : 'Ask owner' ?><?= !empty($room['area_sqft']) ? ' · ' . (int) $room['area_sqft'] . ' sq.ft' : '' ?></strong></div>
+                        <div class="spec-box"><small>Minimum Stay</small><strong><?= ($room['min_stay'] ?? '') !== '' ? e($room['min_stay']) : 'Standard lease' ?></strong></div>
                     </div>
 
                     <h2>About This <?= e($room['property_type'] ?? 'Room') ?> in <?= e($localityName) ?></h2>
@@ -157,7 +157,7 @@ $headingTag = 'h3';
 
             <aside class="booking-sidebar" id="visit-form">
                 <div class="sidebar-price"><?= e(format_inr($room['rent'] ?? 0)) ?> <span>/ month</span></div>
-                <div class="sidebar-sub">Refundable deposit: <strong><?= e(format_inr($room['deposit'] ?? 0)) ?></strong></div>
+                <div class="sidebar-sub">Security deposit: <strong><?= !empty($room['deposit']) ? e(format_inr($room['deposit'])) : 'Ask owner' ?></strong></div>
 
                 <div class="owner-box">
                     <div><strong>Listed by:</strong> <?= e($room['owner_name'] ?? 'Verified Owner') ?></div>

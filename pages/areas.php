@@ -3,7 +3,7 @@ $localityStats = get_locality_stats();
 $crumbs = [['Home', '/'], ['Varanasi Areas', '/varanasi-areas/']];
 $seo = [
     'title' => 'Varanasi Area Guide – Room Rent by Locality (2026)',
-    'description' => 'Compare room rent across 16 Varanasi areas – Lanka, Durgakund, Sigra, Mahmoorganj, Pandeypur, Sarnath & more. Typical rent, landmarks and who each area suits.',
+    'description' => 'Compare flat & room rent across 23 Varanasi areas – Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Lanka, Sigra & more.',
     'canonical' => absolute_url('/varanasi-areas/'),
     'breadcrumbs' => $crumbs,
 ];
@@ -25,7 +25,7 @@ require ROOT_DIR . '/includes/header.php';
                 <?php $st = $localityStats[$lp['name']] ?? ['count' => 0]; ?>
                 <article class="area-card">
                     <div class="area-card-top">
-                        <h2 class="area-title"><a href="<?= e(landing_url($key)) ?>">Room for Rent in <?= e($lp['name']) ?></a></h2>
+                        <h2 class="area-title"><a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat for Rent in ' . $lp['name'] : 'Room for Rent in ' . $lp['name']) ?></a></h2>
                         <span class="area-badge"><?= e($lp['badge']) ?></span>
                     </div>
                     <p><?= e($lp['card_summary']) ?></p>
@@ -36,7 +36,7 @@ require ROOT_DIR . '/includes/header.php';
                     </div>
                     <div class="area-stats">
                         <span><?= (int) $st['count'] ?> live <?= $st['count'] === 1 ? 'listing' : 'listings' ?></span>
-                        <a href="<?= e(landing_url($key)) ?>" class="btn btn-primary btn-sm">View <?= e($lp['name']) ?> rooms →</a>
+                        <a href="<?= e(landing_url($key)) ?>" class="btn btn-primary btn-sm">View <?= e($lp['name']) ?> →</a>
                     </div>
                 </article>
             <?php endforeach; ?>

@@ -184,7 +184,7 @@ require ROOT_DIR . '/includes/header.php';
                     <ul class="related-list">
                         <?php foreach ($page['nearby'] as $nk): ?>
                             <?php if ($np = seo_page($nk)): ?>
-                                <li><a href="<?= e(landing_url($nk)) ?>"><?= e(($np['type'] ?? '') === 'locality' ? 'Room for Rent in ' . $np['name'] : $np['h1']) ?></a></li>
+                                <li><a href="<?= e(landing_url($nk)) ?>"><?= e(($np['type'] ?? '') === 'locality' ? (str_starts_with($np['slug'], 'flat-') ? 'Flat for Rent in ' . $np['name'] : 'Room for Rent in ' . $np['name']) : $np['h1']) ?></a></li>
                             <?php endif; ?>
                         <?php endforeach; ?>
                     </ul>
@@ -223,7 +223,7 @@ require ROOT_DIR . '/includes/header.php';
         <div class="link-cloud">
             <?php foreach (seo_locality_pages() as $key => $lp): ?>
                 <?php if ($key === ($page['key'] ?? '')) continue; ?>
-                <a href="<?= e(landing_url($key)) ?>">Room in <?= e($lp['name']) ?></a>
+                <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></a>
             <?php endforeach; ?>
             <?php foreach (seo_intent_pages() as $key => $ip): ?>
                 <?php if ($key === ($page['key'] ?? '')) continue; ?>

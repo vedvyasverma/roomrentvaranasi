@@ -12,7 +12,7 @@ function seo_pages(): array
         return $pages;
     }
     $pages = [];
-    foreach (['localities-a.php', 'localities-b.php', 'intent-pages.php'] as $file) {
+    foreach (['localities-c.php', 'localities-a.php', 'localities-b.php', 'flat-pages.php', 'intent-pages.php'] as $file) {
         $path = __DIR__ . '/' . $file;
         if (is_file($path)) {
             $data = require $path;
@@ -76,6 +76,9 @@ function listings_for_page(array $page): array
             return false;
         }
         if (!empty($filter['tenant_type']) && !in_array($l['tenant_type'] ?? '', (array) $filter['tenant_type'], true)) {
+            return false;
+        }
+        if (!empty($filter['furnishing']) && !in_array($l['furnishing'] ?? '', (array) $filter['furnishing'], true)) {
             return false;
         }
         if (!empty($filter['amenity']) && !in_array($filter['amenity'], $l['amenities'] ?? [], true)) {

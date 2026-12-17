@@ -24,7 +24,7 @@
             <h2 class="footer-title">Room for Rent by Area</h2>
             <ul class="footer-links footer-links-2col">
                 <?php foreach (seo_locality_pages() as $key => $lp): ?>
-                    <li><a href="<?= e(landing_url($key)) ?>">Room in <?= e($lp['name']) ?></a></li>
+                    <li><a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>

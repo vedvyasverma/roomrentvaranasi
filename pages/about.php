@@ -25,7 +25,7 @@ require ROOT_DIR . '/includes/header.php';
 
         <h2>What We Do</h2>
         <ul class="check-list">
-            <li>List single rooms, PGs, studios and 1–3 BHK flats across 16 Varanasi areas</li>
+            <li>List 1–4 BHK flats, independent houses, single rooms &amp; PGs across 23 Varanasi areas</li>
             <li>Check listing details and photos before marking them verified</li>
             <li>Let tenants call or WhatsApp owners directly</li>
             <li>Help owners list rooms for free and reach genuine tenants</li>
@@ -35,7 +35,7 @@ require ROOT_DIR . '/includes/header.php';
         <h2>Areas We Cover</h2>
         <div class="link-cloud">
             <?php foreach (seo_locality_pages() as $key => $lp): ?>
-                <a href="<?= e(landing_url($key)) ?>">Room in <?= e($lp['name']) ?></a>
+                <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></a>
             <?php endforeach; ?>
         </div>
 

@@ -34,15 +34,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $propertyType = trim((string) ($_POST['property_type'] ?? 'Single Room'));
         $tenantType = trim((string) ($_POST['tenant_type'] ?? 'All Tenants'));
         $rent = max(500, (int) ($_POST['rent'] ?? 0));
-        $deposit = (int) ($_POST['deposit'] ?? $rent);
-        $furnishing = trim((string) ($_POST['furnishing'] ?? 'Semi-Furnished'));
-        $floor = trim((string) ($_POST['floor'] ?? '1st Floor'));
+        $depositRaw = trim((string) ($_POST['deposit'] ?? ''));
+        $deposit = $depositRaw === '' ? null : (int) $depositRaw;
+        $furnishing = trim((string) ($_POST['furnishing'] ?? 'Not Specified'));
+        $floor = trim((string) ($_POST['floor'] ?? ''));
         $areaSqft = (int) ($_POST['area_sqft'] ?? 0);
-        $minStay = trim((string) ($_POST['min_stay'] ?? '3 Months'));
+        $minStay = trim((string) ($_POST['min_stay'] ?? ''));
         $availability = in_array($_POST['availability'] ?? '', ['Available', 'Occupied'], true) ? $_POST['availability'] : 'Available';
         $verified = !empty($_POST['verified']);
         $featured = !empty($_POST['featured']);
-        $ownerName = trim((string) ($_POST['owner_name'] ?? 'Varanasi Desk'));
+        $ownerName = trim((string) ($_POST['owner_name'] ?? 'Dwivedi Infra Realty'));
         $ownerPhone = trim((string) ($_POST['owner_phone'] ?? CONTACT_PHONE_DISPLAY));
         $amenities = array_values(array_intersect(AMENITIES_LIST, (array) ($_POST['amenities'] ?? [])));
         $description = trim((string) ($_POST['description'] ?? ''));
@@ -400,7 +401,7 @@ require_once __DIR__ . '/../includes/header.php';
                         </div>
                         <div class="field">
                             <label>Security Deposit (₹)</label>
-                            <input type="number" name="deposit" min="0" step="100" value="<?= e((string) ($editListing['deposit'] ?? '')) ?>">
+                            <input type="number" name="deposit" min="0" step="100" value="<?= e((string) ($editListing['deposit'] ?? '')) ?>" placeholder="Leave blank if ask owner">
                         </div>
                     </div>
 
@@ -408,14 +409,14 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="field">
                             <label>Floor &amp; Area (sq.ft)</label>
                             <div class="budget-pair">
-                                <input type="text" name="floor" value="<?= e($editListing['floor'] ?? '1st Floor') ?>" placeholder="1st Floor">
-                                <input type="number" name="area_sqft" value="<?= e((string) ($editListing['area_sqft'] ?? '200')) ?>" placeholder="Sq.ft">
+                                <input type="text" name="floor" value="<?= e($editListing['floor'] ?? '') ?>" placeholder="e.g. 2nd Floor">
+                                <input type="number" name="area_sqft" value="<?= e((string) ($editListing['area_sqft'] ?? '0')) ?>" placeholder="Sq.ft">
                             </div>
                         </div>
                         <div class="field">
                             <label>Min Stay &amp; Availability</label>
                             <div class="budget-pair">
-                                <input type="text" name="min_stay" value="<?= e($editListing['min_stay'] ?? '3 Months') ?>" placeholder="3 Months">
+                                <input type="text" name="min_stay" value="<?= e($editListing['min_stay'] ?? '') ?>" placeholder="e.g. 11 Months">
                                 <select name="availability">
                                     <option value="Available" <?= ($editListing['availability'] ?? 'Available') === 'Available' ? 'selected' : '' ?>>Available</option>
                                     <option value="Occupied" <?= ($editListing['availability'] ?? '') === 'Occupied' ? 'selected' : '' ?>>Occupied</option>
@@ -427,7 +428,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="form-grid-2">
                         <div class="field">
                             <label>Owner Name</label>
-                            <input type="text" name="owner_name" value="<?= e($editListing['owner_name'] ?? 'Varanasi Desk') ?>">
+                            <input type="text" name="owner_name" value="<?= e($editListing['owner_name'] ?? 'Dwivedi Infra Realty') ?>">
                         </div>
                         <div class="field">
                             <label>Owner Phone</label>

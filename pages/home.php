@@ -5,16 +5,16 @@ $totalAvailable = count(filter_listings([]));
 $minRentAll = $totalAvailable ? min(array_map(static fn($r) => (int) $r['rent'], filter_listings([]))) : 3000;
 
 $homeFaqs = [
-    ['q' => 'What is the average room rent in Varanasi?', 'a' => 'A single room in Varanasi usually costs around ₹3,000 – ₹9,000 per month depending on the area and furnishing. PGs with meals typically cost ₹5,500 – ₹9,500, a 1 BHK flat ₹7,000 – ₹15,000 and a 2 BHK flat ₹10,000 – ₹22,000. Areas near BHU and Sigra are a little costlier; Sarnath, Pandeypur and Ramnagar are cheaper.'],
-    ['q' => 'Which area is best to take a room on rent in Varanasi?', 'a' => 'For BHU students, Lanka, Sunderpur, Durgakund and Assi are the most convenient. Working professionals often prefer Sigra, Mahmoorganj, Cantt and Nadesar for office and station access, while families like Ravindrapuri, Mahmoorganj and Sarnath for quieter colonies.'],
-    ['q' => 'How much security deposit is taken for a room in Banaras?', 'a' => 'Most owners in Banaras ask for one month\'s rent as a refundable security deposit for single rooms. PGs often take a fixed ₹2,000 – ₹5,000, and family flats may ask for one to two months\' rent. Always get a written receipt and rent agreement.'],
-    ['q' => 'Can I see room photos before visiting?', 'a' => 'Yes. Every listing on Room Rent Varanasi shows real room photos, rent, deposit, furnishing and amenities. You can then book a visit or message on WhatsApp to confirm availability before going to see the room.'],
-    ['q' => 'How do I list my room for rent in Varanasi?', 'a' => 'Use the free "List Your Room" form, add photos, rent, locality and your contact number. After a quick check your room is published and tenants can contact you directly.'],
+    ['q' => 'What is the average flat and room rent in Varanasi?', 'a' => 'In north Varanasi areas like Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur and Chandmari, 1 BHK and 2 RK flats typically rent for ₹7,000 – ₹18,000 per month, 2 BHK flats ₹7,000 – ₹28,500 (most ₹11,000 – ₹18,000), 3 BHK flats ₹10,000 – ₹37,000 and 4 BHK or penthouse homes ₹35,000 – ₹55,000. Single rooms near BHU start around ₹3,500 – ₹8,000.'],
+    ['q' => 'Which areas in Varanasi have the most 2 BHK and 3 BHK flats?', 'a' => 'Shivpur Bypass, Pandeypur, Meerapur Basahi, Pahadiya, Taktakpur, Bhojubeer, Chandmari and Central Jail Road (Kachahari) offer the widest selection of 1, 2 and 3 BHK flats with car parking, lifts and gated society amenities.'],
+    ['q' => 'How much security deposit is taken for a flat or room in Banaras?', 'a' => 'Most owners in Banaras ask for one month\'s rent as a refundable security deposit, and some fully furnished apartments ask for one to two months\' rent. Always confirm the deposit and get a written rent agreement before moving in.'],
+    ['q' => 'Can I see real photos of the flat before visiting?', 'a' => 'Yes. Every property listing on Room Rent Varanasi includes real photos, monthly rent, furnishing details and amenities. Call or WhatsApp us to confirm live availability and schedule a physical visit.'],
+    ['q' => 'How do I list my flat or room for rent in Varanasi?', 'a' => 'Use the free "List Your Room" form, add photos, rent, locality and your contact number. After a quick check your property goes live so tenants can reach you directly.'],
 ];
 
 $seo = [
-    'title' => 'Room Rent Varanasi – Room for Rent in Varanasi & Banaras',
-    'description' => 'Room rent in Varanasi from ' . format_inr($minRentAll) . '/month. Verified single rooms, PGs & flats for rent near BHU, Lanka, Durgakund, Sigra & Pandeypur with real photos.',
+    'title' => 'Room Rent Varanasi – Flats & Rooms for Rent in Banaras',
+    'description' => 'Flats & rooms for rent in Varanasi from ' . format_inr($minRentAll) . '/month. Browse 1, 2, 3 & 4 BHK flats in Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur & Bhojubeer.',
     'canonical' => absolute_url('/'),
     'preload_image' => 'assets/images/varanasi-room-rent-hero.jpg',
     'schema' => [
@@ -41,10 +41,10 @@ require ROOT_DIR . '/includes/header.php';
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <span class="hero-eyebrow">✨ <?= (int) $totalAvailable ?> verified rooms &amp; flats available now</span>
-            <h1>Room Rent in Varanasi – <span class="highlight">Verified Rooms for Rent</span> in Banaras</h1>
+            <span class="hero-eyebrow">✨ <?= (int) $totalAvailable ?>+ verified flats &amp; rooms available now</span>
+            <h1>Room Rent in Varanasi – <span class="highlight">Flats &amp; Rooms for Rent</span> in Banaras</h1>
             <p class="hero-sub">
-                Looking for a room for rent in Varanasi? Browse real photos, rent and deposit of single rooms, PGs, studios and flats near BHU, Lanka, Durgakund, Sigra, Mahmoorganj and Pandeypur – and contact the owner directly.
+                Looking for a flat or room for rent in Varanasi? Browse real photos and monthly rents of 1, 2, 3 &amp; 4 BHK flats and independent houses across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Sarnath &amp; Central Jail Road.
             </p>
 
             <div class="search-box">
@@ -94,12 +94,13 @@ require ROOT_DIR . '/includes/header.php';
 
             <div class="quick-pills">
                 <span>Popular:</span>
-                <a href="<?= e(landing_url('lanka')) ?>">Room in Lanka</a>
-                <a href="<?= e(landing_url('near-bhu')) ?>">Near BHU</a>
-                <a href="<?= e(landing_url('durgakund')) ?>">Durgakund</a>
-                <a href="<?= e(landing_url('sigra')) ?>">Sigra</a>
+                <a href="<?= e(landing_url('shivpur')) ?>">Shivpur</a>
                 <a href="<?= e(landing_url('pandeypur')) ?>">Pandeypur</a>
-                <a href="<?= e(landing_url('single-room')) ?>">Single Room</a>
+                <a href="<?= e(landing_url('pahadiya')) ?>">Pahadiya</a>
+                <a href="<?= e(landing_url('basahi')) ?>">Basahi</a>
+                <a href="<?= e(landing_url('taktakpur')) ?>">Taktakpur</a>
+                <a href="<?= e(landing_url('2bhk-flat')) ?>">2 BHK Flats</a>
+                <a href="<?= e(landing_url('1bhk-flat')) ?>">1 BHK Flats</a>
             </div>
         </div>
 
@@ -168,7 +169,7 @@ require ROOT_DIR . '/includes/header.php';
                 <?php $st = $localityStats[$lp['name']] ?? ['count' => 0, 'min_rent' => null]; ?>
                 <a href="<?= e(landing_url($key)) ?>" class="area-card area-card-compact">
                     <div class="area-card-top">
-                        <h3>Room in <?= e($lp['name']) ?></h3>
+                        <h3><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></h3>
                         <span class="area-badge"><?= e($lp['badge']) ?></span>
                     </div>
                     <div class="area-stats">
@@ -185,8 +186,8 @@ require ROOT_DIR . '/includes/header.php';
     <div class="container">
         <div class="section-header">
             <div>
-                <h2>Find a Room by Your Need</h2>
-                <p>Quick shortcuts to the most searched room types in Varanasi.</p>
+                <h2>Find a Flat or Room by Your Need</h2>
+                <p>Quick shortcuts to the most searched flat and room types in Varanasi.</p>
             </div>
         </div>
         <div class="intent-grid">
@@ -210,11 +211,11 @@ require ROOT_DIR . '/includes/header.php';
             <table class="data-table rent-table">
                 <thead><tr><th>Property Type</th><th>Typical Monthly Rent</th><th>Popular Areas</th></tr></thead>
                 <tbody>
-                    <tr><td>Single Room</td><td>₹3,000 – ₹9,000</td><td>Lanka, Sunderpur, Pandeypur, Bhojubeer</td></tr>
-                    <tr><td>PG / Shared Room (with meals)</td><td>₹5,500 – ₹9,500</td><td>Durgakund, Lanka, Sigra</td></tr>
-                    <tr><td>Studio Room</td><td>₹7,000 – ₹12,000</td><td>Assi Ghat, Ravindrapuri</td></tr>
-                    <tr><td>1 BHK Flat</td><td>₹7,000 – ₹15,000</td><td>Sigra, Mahmoorganj, Cantt, Nadesar</td></tr>
-                    <tr><td>2 BHK Flat</td><td>₹10,000 – ₹22,000</td><td>Mahmoorganj, Ravindrapuri, Sigra</td></tr>
+                    <tr><td>1 BHK / 2 RK Flat</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Pandeypur, Bhojubeer, Chandmari, Jail Road</td></tr>
+                    <tr><td>2 BHK Flat (Semi / Unfurnished)</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Taktakpur, Basahi, Pandeypur, Sarnath</td></tr>
+                    <tr><td>2 BHK Flat (Fully Furnished)</td><td>₹15,000 – ₹28,500</td><td>Shivpur Bypass, Basahi Chauraha, Chandmari, Jail Road</td></tr>
+                    <tr><td>3 BHK Flat &amp; Independent House</td><td>₹10,000 – ₹37,000</td><td>Pahadiya, Shivpur, Ardali Bazar, Pandeypur, Bhojubeer</td></tr>
+                    <tr><td>4 BHK Flat / Penthouse</td><td>₹35,000 – ₹55,000</td><td>Pahadiya (Rudra Apartment), Mahaveer Mandir</td></tr>
                 </tbody>
             </table>
         </div>

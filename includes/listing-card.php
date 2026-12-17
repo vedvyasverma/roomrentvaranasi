@@ -48,7 +48,7 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
             <div class="room-price">
                 <strong><?= e(format_inr($room['rent'] ?? 0)) ?></strong>
                 <span>/month</span>
-                <small>Deposit: <?= e(format_inr($room['deposit'] ?? 0)) ?></small>
+                <small><?= !empty($room['deposit']) ? 'Deposit: ' . e(format_inr($room['deposit'])) : 'Deposit: Ask owner' ?></small>
             </div>
             <div class="room-actions">
                 <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn-icon-wa" title="WhatsApp about this room" aria-label="WhatsApp about this room">💬</a>

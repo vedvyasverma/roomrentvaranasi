@@ -1,0 +1,322 @@
+<?php
+/**
+ * SEO landing-page content: flat & house type intent pages.
+ * 1bhk-flat, 2bhk-flat, 3bhk-flat, furnished-flat, independent-house.
+ */
+return [
+
+    '1bhk-flat' => [
+        'type' => 'intent',
+        'slug' => '1bhk-flat-for-rent-in-varanasi',
+        'name' => '1 BHK Flat',
+        'locality_match' => [],
+        'filter' => ['property_type' => ['1 BHK Flat', '2 RK Flat']],
+        'badge' => 'Compact Flats',
+        'avg_rent' => '₹7,000 – ₹18,000',
+        'best_for' => 'Working professionals, couples, small families',
+        'card_summary' => 'Private 1 BHK and 2 RK flats across Shivpur, Pandeypur, Bhojubeer, Chandmari and Central Jail Road with independent kitchen and bathroom.',
+        'title' => '1 BHK Flat for Rent in Varanasi | 1BHK & 2 RK Flats',
+        'meta_description' => '1 BHK flat for rent in Varanasi from ₹7,000/month. Compare 1BHK and 2 RK flats in Shivpur, Pandeypur, Bhojubeer and Jail Road with photos and direct contact.',
+        'h1' => '1 BHK Flat for Rent in Varanasi',
+        'primary_keyword' => '1bhk flat for rent in varanasi',
+        'secondary_keywords' => [
+            '1 bhk flat on rent varanasi',
+            '1rk 2rk flat varanasi',
+        ],
+        'intro' => [
+            'Looking for a 1bhk flat for rent in varanasi with a separate bedroom, kitchen and living area? Unlike single-room student stays near BHU, 1 BHK and 2 RK flats give working professionals, married couples and small families proper privacy, space for home cooking and an independent electricity connection or sub-meter.',
+            'Across north Varanasi areas such as Shivpur Bypass, Pandeypur Bhakti Nagar, Chandmari VDA Colony, Bhojubeer and Central Jail Road, a 1 bhk flat on rent varanasi typically starts around ₹7,000 for unfurnished or semi-furnished builder units and goes up to ₹18,000 for fully furnished apartments with AC, geyser, TV, RO and car parking.',
+        ],
+        'rent_table' => [
+            ['2 RK Flat (Semi-Furnished)', '₹7,000 – ₹9,500', 'Two rooms + kitchen/bath, good near Bhojubeer & Taktakpur'],
+            ['1 BHK Unfurnished / Semi', '₹7,000 – ₹11,000', 'Pahadiya Akhta–Bela Road, Chandmari, Shivpur Bypass'],
+            ['1 BHK Fully Furnished', '₹12,000 – ₹18,000', 'Bed, AC, geyser, TV, RO and parking in Pandeypur & Jail Road'],
+        ],
+        'highlights' => [
+            'Separate bedroom, living hall and private kitchen',
+            'Available in apartment societies and independent floors',
+            'Ideal for working individuals, couples and small families',
+            'Car and two-wheeler parking in most apartment blocks',
+            'Clear rent and direct site visit scheduling',
+        ],
+        'landmarks' => [
+            'Shivpur Bypass',
+            'Bhakti Nagar, Pandeypur',
+            'VDA Colony, Chandmari',
+            'Bhojubeer Crossing',
+            'Central Jail Road, Kachahari',
+            'Akhta–Bela Road, Pahadiya',
+        ],
+        'connectivity' => '1 BHK flats along Bhojubeer, Kachahari and Pandeypur connect smoothly to Varanasi Cantt station (about 3–6 km, roughly 10–20 minutes by auto). Shivpur Bypass and Chandmari offer wide roads towards the Babatpur airport highway and Ring Road, while Sarnath and Pahadiya sit within quick e-rickshaw reach.',
+        'sections' => [
+            [
+                'heading' => '1 BHK vs 2 RK Flat in Varanasi – Which Fits Better?',
+                'body' => 'A 1 BHK flat gives you a dedicated living room, one separate bedroom, kitchen and bathroom—ideal if you work from home or host guests occasionally. A 1rk 2rk flat varanasi option (such as 2 RK units near Mahaveer Mandir Taktakpur or Bhojubeer) offers two compact rooms and a kitchen space at a lower monthly rent of around ₹7,000 to ₹9,000, though apartment parking is sometimes limited to two-wheelers.',
+            ],
+            [
+                'heading' => 'What to Check Before Booking a 1 BHK Flat',
+                'body' => 'Confirm whether society maintenance, water supply and lift backup charges are included in the monthly rent or billed separately. In fully furnished 1 BHK units with AC and geyser, check the sub-meter unit rate and verify that all appliances work properly during your physical visit.',
+            ],
+        ],
+        'faqs' => [
+            ['q' => 'What is the starting rent for a 1 BHK flat in Varanasi?', 'a' => 'Semi-furnished 1 BHK and 2 RK flats typically start around ₹7,000 to ₹10,000 per month in Pahadiya, Bhojubeer, Taktakpur and Shivpur. Fully furnished 1 BHK apartments with AC and parking range from ₹13,000 to ₹18,000.'],
+            ['q' => 'Are 1 BHK flats available for working bachelors or couples?', 'a' => 'Many 1 BHK flats in Pandeypur, Shivpur and Jail Road welcome working professionals and married couples with valid ID proof and a standard rent agreement. Confirm owner preference before visiting.'],
+            ['q' => 'Do 1 BHK apartment flats include car parking?', 'a' => 'Gated apartments along Shivpur Bypass, Central Jail Road and VDA Chandmari usually include two-wheeler and often car parking, whereas compact 2 RK flats in inner lanes may offer only bike parking.'],
+            ['q' => 'How much deposit is required for a 1 BHK flat?', 'a' => 'Owners usually take one month\'s rent as a refundable security deposit, plus an occasional advance month. Always confirm deposit refund terms in the written agreement.'],
+        ],
+        'nearby' => ['2bhk-flat', 'furnished-flat', 'shivpur', 'pandeypur', 'bhojubeer'],
+    ],
+
+    '2bhk-flat' => [
+        'type' => 'intent',
+        'slug' => '2bhk-flat-for-rent-in-varanasi',
+        'name' => '2 BHK Flat',
+        'locality_match' => [],
+        'filter' => ['property_type' => ['2 BHK Flat']],
+        'badge' => 'Most Popular',
+        'avg_rent' => '₹7,000 – ₹28,500',
+        'best_for' => 'Families, working couples, shared flatmates',
+        'card_summary' => 'Most-searched 2 BHK flats for rent in Varanasi across Shivpur, Pandeypur, Basahi, Taktakpur, Chandmari, Sarnath and Central Jail Road.',
+        'title' => '2 BHK Flat for Rent in Varanasi | Family & Furnished Flats',
+        'meta_description' => '2 BHK flat for rent in Varanasi from ₹7,000/month. Browse semi & fully furnished 2BHK family flats in Shivpur, Pandeypur, Basahi, Taktakpur and Sarnath.',
+        'h1' => '2 BHK Flat for Rent in Varanasi',
+        'primary_keyword' => '2bhk flat for rent in varanasi',
+        'secondary_keywords' => [
+            '2 bhk flat on rent in varanasi',
+            '2bhk flat for family varanasi',
+            'furnished 2bhk varanasi',
+        ],
+        'intro' => [
+            'A 2bhk flat for rent in varanasi is the most widely available choice for families, government employees and sharing professionals. With two bedrooms, a living-cum-dining hall, kitchen and typically two bathrooms, a 2 BHK gives comfortable breathing room without the higher rent and upkeep of a 3 or 4 BHK home.',
+            'North Varanasi neighborhoods like Shivpur, Meerapur Basahi, Taktakpur, Pandeypur, Pahadiya, Chandmari and Sarnath offer the broadest selection of 2 bhk flat on rent in varanasi options. Rents usually start around ₹7,000–₹10,000 for unfurnished or basic builder floors, ₹11,000–₹18,000 for semi-furnished apartments with lift and car parking, and ₹18,000–₹28,500 for fully furnished 2 BHKs.',
+        ],
+        'rent_table' => [
+            ['2 BHK Unfurnished / Basic', '₹7,000 – ₹11,000', 'Taktakpur, Ashok Puram Basahi, Shivpur Bypass colonies'],
+            ['2 BHK Semi-Furnished Flat', '₹11,000 – ₹16,000', 'Taktakpur, Bhojubeer, Sarnath, Parmanandpur, Chandmari'],
+            ['2 BHK Group Housing (Lift/Gym)', '₹15,000 – ₹18,000', 'Pandeypur & Basahi gated societies with park & parking'],
+            ['2 BHK Fully Furnished', '₹17,500 – ₹28,500', 'Bed, AC, fridge, washing machine, RO & car parking'],
+        ],
+        'highlights' => [
+            'Widest inventory across 10+ Varanasi localities',
+            'Options in gated societies with lift, gym, temple & park',
+            'Covered car and bike parking in most newer apartments',
+            'Unfurnished, semi-furnished and fully furnished choices',
+            'Suitable for families as well as working couples',
+        ],
+        'landmarks' => [
+            'Shivpur Bypass & Parmanandpur',
+            'Meerapur Basahi Chauraha',
+            'Mahaveer Mandir, Taktakpur',
+            'Pandeypur & Pahadiya',
+            'VDA Colony, Chandmari',
+            'Sarnath & Orbit City',
+        ],
+        'connectivity' => 'Most 2 BHK hubs sit along main arterial roads—Shivpur Bypass, Pandeypur–Sarnath Road, Central Jail Road and Bhojubeer–Sindhora Road—putting Cantt Railway Station within roughly 15–25 minutes by auto and connecting easily to Kachahari, Sigra and the Babatpur airport highway.',
+        'sections' => [
+            [
+                'heading' => '2 BHK Flat for Family in Varanasi – Best Areas',
+                'body' => 'For a 2bhk flat for family varanasi families commonly choose gated apartment societies in Pandeypur, Meerapur Basahi, Shivpur Bypass and Chandmari because they offer lift access, children\'s play parks, temple premises and 24-hour security. Taktakpur and Ardali Bazar are also popular for walkable access to schools, grocery markets and clinics.',
+            ],
+            [
+                'heading' => 'Furnished 2 BHK Flats in Varanasi – What Is Included',
+                'body' => 'A furnished 2bhk varanasi apartment typically comes with double beds, wardrobes, split ACs, ceiling fans, lights, modular kitchen or gas stove, RO water purifier, geyser, refrigerator and washing machine. Fully furnished 2 BHK units near Basahi Chauraha, Shivpur Bypass, Chandmari and Central Jail Road usually rent between ₹17,500 and ₹28,500 per month.',
+            ],
+        ],
+        'faqs' => [
+            ['q' => 'What is the average rent of a 2 BHK flat in Varanasi?', 'a' => 'Most semi-furnished 2 BHK flats in Shivpur, Taktakpur, Bhojubeer, Sarnath and Basahi rent between ₹11,000 and ₹16,000 per month. Budget unfurnished flats start around ₹7,000, while fully furnished apartments run ₹17,500 to ₹28,500.'],
+            ['q' => 'Which Varanasi areas have 2 BHK flats with lift and car parking?', 'a' => 'Group housing apartments in Pandeypur, Meerapur Basahi, Shivpur Bypass, Ardali Bazar and Central Jail Road regularly offer lifts, covered car parking and power backup.'],
+            ['q' => 'Are couples or working flatmates allowed in 2 BHK flats?', 'a' => 'Many 2 BHK properties in Basahi, Shivpur and Chandmari allow working couples or roommates, while family-focused societies prefer married couples or families. Always check listing rules first.'],
+            ['q' => 'Is society maintenance extra on top of monthly rent?', 'a' => 'In gated societies with lifts, parks and gyms, maintenance is sometimes included in the rent and sometimes ₹1,000–₹2,000 extra. Clarify this before finalizing.'],
+        ],
+        'nearby' => ['3bhk-flat', '1bhk-flat', 'furnished-flat', 'shivpur', 'basahi', 'taktakpur'],
+    ],
+
+    '3bhk-flat' => [
+        'type' => 'intent',
+        'slug' => '3bhk-flat-for-rent-in-varanasi',
+        'name' => '3 & 4 BHK Flat',
+        'locality_match' => [],
+        'filter' => ['property_type' => ['3 BHK Flat', '4 BHK Flat']],
+        'badge' => 'Spacious Homes',
+        'avg_rent' => '₹10,000 – ₹55,000',
+        'best_for' => 'Large families, corporate teams, shared bachelors',
+        'card_summary' => 'Large 3 BHK and 4 BHK family apartments and penthouses in Pahadiya, Shivpur, Ardali Bazar, Bhojubeer, Basahi, Chandmari and Jail Road.',
+        'title' => '3 BHK Flat for Rent in Varanasi | 3BHK & 4 BHK Flats',
+        'meta_description' => '3 BHK flat for rent in Varanasi from ₹10,000/month. Spacious 3BHK, 4BHK apartments and penthouses in Pahadiya, Shivpur, Ardali Bazar and Jail Road.',
+        'h1' => '3 BHK & 4 BHK Flat for Rent in Varanasi',
+        'primary_keyword' => '3bhk flat for rent in varanasi',
+        'secondary_keywords' => [
+            '3 bhk flat on rent varanasi',
+            '4bhk flat varanasi',
+            'penthouse varanasi rent',
+        ],
+        'intro' => [
+            'Need extra bedrooms for a joint family, work-from-home study or three sharing colleagues? Finding a 3bhk flat for rent in varanasi is easiest across north Varanasi\'s newer apartment corridors—especially Shivpur Bypass, Pahadiya, Pandeypur, Ardali Bazar, Meerapur Basahi, Bhojubeer, Chandmari and Central Jail Road.',
+            'Whether you want a practical semi-furnished 3 bhk flat on rent varanasi around ₹14,000–₹25,000 with reserved car parking, a bachelor-friendly 3 BHK near Atulanand Pandeypur or Shivpur, or a luxury 4bhk flat varanasi / furnished penthouse in Rudra Apartment Pahadiya, you can compare real rents directly here.',
+        ],
+        'rent_table' => [
+            ['3 BHK Builder Floor (Semi-Furnished)', '₹10,000 – ₹16,000', 'Basahi, Taktakpur, Bhojubeer, Shivpur Bypass'],
+            ['3 BHK Apartment (Lift + Parking)', '₹16,000 – ₹25,000', 'Ardali Bazar, Chandmari VDA, Jail Road, Group Housing'],
+            ['3 BHK Fully Furnished / Bachelors OK', '₹20,000 – ₹30,000', 'Pahadiya, Atulanand Pandeypur, Shivpur'],
+            ['4 BHK & Furnished Penthouse', '₹35,000 – ₹55,000', 'Mahaveer Mandir & Rudra Apartment Pahadiya'],
+        ],
+        'highlights' => [
+            'Spacious 3 and 4 bedroom layouts with multiple balconies',
+            'Dedicated car parking and lift access in apartment towers',
+            'Select 3 BHK units allow working bachelors & students',
+            'Group housing societies with temple, park & gym facilities',
+            'Luxury penthouse options available in Pahadiya',
+        ],
+        'landmarks' => [
+            'Rudra Apartment, Pahadiya',
+            'Shivpur Bypass',
+            'Ardali Bazar & Mahaveer Mandir',
+            'Atulanand School Area, Pandeypur',
+            'VDA Colony, Chandmari',
+            'Central Jail Road, Kachahari',
+        ],
+        'connectivity' => 'Large 3 BHK and 4 BHK apartments along Central Jail Road, Ardali Bazar and Bhojubeer reach Varanasi Cantt station and Kachahari courts within roughly 10–15 minutes. Shivpur Bypass and Pahadiya give smooth connectivity to the Ring Road, Sarnath and the Babatpur airport route.',
+        'sections' => [
+            [
+                'heading' => '3 BHK Flats for Bachelors vs Families in Varanasi',
+                'body' => 'While most 3 BHK society apartments are reserved for families, select independent 3 BHK flats in Shivpur and near Atulanand Pandeypur explicitly welcome working bachelors or senior students sharing rent—typically around ₹30,000/month fully furnished with beds, ACs, sofa, TV and parking.',
+            ],
+            [
+                'heading' => '4 BHK Flats and Penthouses on Rent in Varanasi',
+                'body' => 'For senior executives, doctors or larger families wanting premium space, 4 BHK fully furnished apartments near Mahaveer Mandir and Rudra Apartment Pahadiya offer expansive living rooms, modular kitchens, multiple ACs and reserved parking between ₹35,000 and ₹55,000 per month.',
+            ],
+        ],
+        'faqs' => [
+            ['q' => 'What is the monthly rent for a 3 BHK flat in Varanasi?', 'a' => 'Semi-furnished 3 BHK flats typically range from ₹10,000 to ₹25,000 depending on colony and lift/parking amenities. Fully furnished 3 BHK apartments usually cost ₹20,000 to ₹30,000.'],
+            ['q' => 'Are 4 BHK flats or penthouses available on rent in Varanasi?', 'a' => 'Yes. Fully furnished 4 BHK apartments and 3 BHK penthouses are available in Pahadiya (Rudra Apartment) and near Mahaveer Mandir from around ₹35,000 to ₹55,000/month.'],
+            ['q' => 'Can 3 working bachelors rent a 3 BHK flat together?', 'a' => 'Yes, select independent 3 BHK properties in Shivpur and Pandeypur allow bachelors. Always confirm house rules and parking slots before scheduling a visit.'],
+            ['q' => 'Do 3 BHK flats come with car parking?', 'a' => 'Nearly all 3 BHK and 4 BHK listings in Shivpur, Pahadiya, Chandmari, Ardali Bazar and Jail Road include car and two-wheeler parking.'],
+        ],
+        'nearby' => ['2bhk-flat', 'independent-house', 'furnished-flat', 'pahadiya', 'shivpur', 'ardali-bazar'],
+    ],
+
+    'furnished-flat' => [
+        'type' => 'intent',
+        'slug' => 'fully-furnished-flat-for-rent-in-varanasi',
+        'name' => 'Fully Furnished Flat',
+        'locality_match' => [],
+        'filter' => ['furnishing' => ['Fully Furnished']],
+        'badge' => 'Move-In Ready',
+        'avg_rent' => '₹13,000 – ₹55,000',
+        'best_for' => 'Transferred officers, doctors, families, NRIs',
+        'card_summary' => 'Move-in-ready fully furnished 1, 2, 3 and 4 BHK flats with beds, AC, fridge, washing machine, TV and RO across Varanasi.',
+        'title' => 'Fully Furnished Flat for Rent in Varanasi | Ready to Move',
+        'meta_description' => 'Fully furnished flat for rent in Varanasi from ₹13,000/mo. Ready-to-move 1, 2 & 3 BHK flats with AC, bed & parking in Shivpur, Pahadiya & Jail Road.',
+        'h1' => 'Fully Furnished Flat for Rent in Varanasi',
+        'primary_keyword' => 'fully furnished flat for rent in varanasi',
+        'secondary_keywords' => [
+            'furnished flat varanasi',
+            'furnished 2bhk flat varanasi',
+        ],
+        'intro' => [
+            'Moving to Varanasi for a bank posting, hospital role, business assignment or family stay without hauling furniture? A fully furnished flat for rent in varanasi lets you walk in with your suitcases and start living from day one—no worrying about buying beds, appliances or setting up a kitchen.',
+            'Our curated furnished flat varanasi inventory covers 1 BHK, 2 BHK, 3 BHK and 4 BHK apartments across Shivpur Bypass, Pahadiya, Pandeypur, Meerapur Basahi, Chandmari VDA Colony, Central Jail Road and Mahaveer Mandir—typically equipped with double beds, split ACs, geysers, TV, RO purifier, refrigerator, washing machine and gas stove.',
+        ],
+        'rent_table' => [
+            ['Fully Furnished 1 BHK', '₹13,000 – ₹18,000', 'Bed, AC, geyser, TV, RO in Pandeypur & Jail Road'],
+            ['Furnished 2 BHK Flat', '₹15,000 – ₹28,500', 'Shivpur Bypass, Basahi Chauraha, Chandmari, Jail Road'],
+            ['Furnished 3 BHK Flat / House', '₹20,000 – ₹37,000', 'Pahadiya, Shivpur Bypass, Atulanand Pandeypur'],
+            ['Furnished 4 BHK / Penthouse', '₹35,000 – ₹55,000', 'Mahaveer Mandir & Rudra Apartment Pahadiya'],
+        ],
+        'highlights' => [
+            'Zero furniture shifting cost—ready from day one',
+            'Includes AC, beds, wardrobes, geyser & RO in most flats',
+            'Many 2–3 BHKs include fridge, washing machine & gas stove',
+            'Covered car & bike parking in gated residential blocks',
+            'Flexible for 6–11 month corporate or family leases',
+        ],
+        'landmarks' => [
+            'Shivpur Bypass',
+            'Rudra Apartment & Om Nagar, Pahadiya',
+            'Meerapur Basahi Chauraha',
+            'VDA Colony, Chandmari',
+            'Central Jail Road, Kachahari',
+            'Bhakti Nagar, Pandeypur',
+        ],
+        'connectivity' => 'Furnished flats along Central Jail Road, Pandeypur and Shivpur Bypass are popular with outstation executives because Varanasi Cantt station is roughly 10–25 minutes away and Lal Bahadur Shastri Airport in Babatpur is a straight drive up the Shivpur–Babatpur highway.',
+        'sections' => [
+            [
+                'heading' => 'Furnished 2 BHK Flat in Varanasi – Popular Pick',
+                'body' => 'A furnished 2bhk flat varanasi unit typically rents for ₹17,500 to ₹28,500 per month and includes two bedrooms with beds and wardrobes, ACs, sofa set, fridge, washing machine, RO purifier and kitchen setup. Ideal for doctors, government officers and corporate families looking for hassle-free comfort.',
+            ],
+            [
+                'heading' => 'Checklist Before Moving Into a Furnished Flat',
+                'body' => 'During inspection, prepare an inventory checklist signed by both owner and tenant listing all appliances (AC remotes, TV, fridge, washing machine, geyser, beds). Also clarify who handles routine AC servicing and whether electricity is billed directly via the UPPCL meter.',
+            ],
+        ],
+        'faqs' => [
+            ['q' => 'What appliances are normally included in a fully furnished flat in Varanasi?', 'a' => 'Most fully furnished 1–3 BHK flats include beds, mattresses, wardrobes, ceiling fans, lights, split AC(s), geyser and RO water purifier; many 2–3 BHKs also include a fridge, washing machine, TV and gas stove.'],
+            ['q' => 'How much does a fully furnished 1 BHK or 2 BHK cost in Varanasi?', 'a' => 'Fully furnished 1 BHK flats typically range from ₹13,000 to ₹18,000/month, while furnished 2 BHK apartments generally run ₹15,000 to ₹28,500/month depending on society and appliances.'],
+            ['q' => 'Is the security deposit higher for fully furnished flats?', 'a' => 'Often owners ask for one to two months\' rent as a refundable deposit to cover furniture and appliances. Always document item condition with photos at move-in.'],
+            ['q' => 'Are short 3–6 month stays allowed in furnished flats?', 'a' => 'Some owners prefer an 11-month lease, while a few accept 3–6 month corporate stays. Check minimum stay directly before visiting.'],
+        ],
+        'nearby' => ['2bhk-flat', '3bhk-flat', '1bhk-flat', 'shivpur', 'pahadiya', 'kachahari'],
+    ],
+
+    'independent-house' => [
+        'type' => 'intent',
+        'slug' => 'independent-house-for-rent-in-varanasi',
+        'name' => 'Independent House',
+        'locality_match' => [],
+        'filter' => ['property_type' => ['Independent House']],
+        'badge' => 'Own Entry & Privacy',
+        'avg_rent' => '₹16,000 – ₹37,000',
+        'best_for' => 'Families wanting full privacy & parking',
+        'card_summary' => 'Independent houses and duplexes for rent in Pandeypur, Pahadiya and Shivpur Bypass with private gate, no owner interference and car parking.',
+        'title' => 'Independent House for Rent in Varanasi | Duplex & Villas',
+        'meta_description' => 'Independent house for rent in Varanasi from ₹16,000/month. 3 BHK independent houses & duplexes in Pandeypur, Pahadiya and Shivpur with parking and privacy.',
+        'h1' => 'Independent House for Rent in Varanasi',
+        'primary_keyword' => 'independent house for rent in varanasi',
+        'secondary_keywords' => [
+            'house for rent in varanasi',
+            'independent duplex varanasi',
+            '3bhk house for rent varanasi',
+        ],
+        'intro' => [
+            'Prefer living without apartment society rules, shared stairs or upstairs neighbors? An independent house for rent in varanasi gives your family complete privacy, a private front gate, open courtyard or terrace access and dedicated vehicle parking inside your compound.',
+            'Independent 3 BHK houses and duplexes are concentrated in residential colonies of Pandeypur (near LIC), Pahadiya Chauraha and Shivpur Bypass. Rents generally start around ₹16,000–₹20,000 for semi-furnished or unfurnished 3 BHK houses and reach ₹37,000/month for fully furnished ground-floor independent homes.',
+        ],
+        'rent_table' => [
+            ['3 BHK Independent House (Pandeypur)', '₹16,000 – ₹18,000', 'Near LIC Pandeypur, spacious family portion'],
+            ['3 BHK Independent House / Duplex (Pahadiya)', '₹18,000 – ₹22,000', 'Without owner living on site, car parking included'],
+            ['3 BHK Fully Furnished Ground Floor (Shivpur)', '₹35,000 – ₹37,000', 'Furnished independent house near Shivpur Bypass'],
+        ],
+        'highlights' => [
+            'Complete privacy with independent gate & no shared lobby',
+            'Options without owner living on the premises',
+            'Private car and bike parking inside compound',
+            'Ground-floor availability ideal for senior citizens',
+            'Freedom to keep terrace plants or family routines',
+        ],
+        'landmarks' => [
+            'LIC Office Area, Pandeypur',
+            'Pahadiya Chauraha',
+            'Shivpur Bypass',
+            'Ashapur – Sarnath Link Road',
+        ],
+        'connectivity' => 'Independent houses in Pandeypur and Pahadiya sit right off the Pandeypur–Azamgarh/Sarnath highway with fast auto access to Cantt station (roughly 20 minutes) and Kachahari. Shivpur Bypass offers quick car connectivity toward Babatpur Airport and the outer Ring Road.',
+        'sections' => [
+            [
+                'heading' => 'Independent Duplex & House Without Owner in Varanasi',
+                'body' => 'Many families specifically search for a 3bhk house for rent varanasi option without the landlord staying on the same plot. Properties near Pahadiya Chauraha offer full independent duplexes and houses with car parking around ₹20,000/month, giving maximum autonomy for families.',
+            ],
+            [
+                'heading' => 'Ground-Floor & Furnished Independent Homes',
+                'body' => 'If you have elderly parents or prefer single-level living, ground-floor independent houses along Shivpur Bypass eliminate stairs altogether. Check water pump controls, boundary gate security and separate UPPCL electricity billing before signing the agreement.',
+            ],
+        ],
+        'faqs' => [
+            ['q' => 'What is the rent of a 3 BHK independent house in Varanasi?', 'a' => 'A 3 BHK independent house or duplex in Pandeypur and Pahadiya typically rents for ₹16,000 to ₹20,000/month, while a fully furnished ground-floor house on Shivpur Bypass is around ₹37,000/month.'],
+            ['q' => 'Are independent houses available without owner staying in the building?', 'a' => 'Yes, several independent houses and duplexes in Pahadiya and Pandeypur are let out completely without the owner residing on the premises.'],
+            ['q' => 'Do independent houses have covered car parking?', 'a' => 'Most 3 BHK independent houses in Pandeypur, Pahadiya and Shivpur Bypass include private gate parking for at least one car plus two-wheelers.'],
+            ['q' => 'Who handles minor plumbing or pump maintenance in an independent house?', 'a' => 'Routine consumables like taps or bulbs are usually tenant responsibility, while structural repairs and submersible motor faults are handled by the owner—confirm this in your rent agreement.'],
+        ],
+        'nearby' => ['3bhk-flat', 'independent', 'pahadiya', 'pandeypur', 'shivpur'],
+    ],
+
+];

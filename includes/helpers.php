@@ -61,12 +61,12 @@ function asset_url(string $path): string
     return url('/' . ltrim(str_replace('\\', '/', $path), '/'));
 }
 
-/** Smaller 640px version for cards when available (assets/images/thumbs/...). */
+/** Smaller 640px version for cards when available (thumbs/ subfolder). */
 function thumb_path(string $path): string
 {
     $clean = ltrim(str_replace('\\', '/', $path), '/');
     if (str_starts_with($clean, 'assets/images/') && !str_contains($clean, '/thumbs/')) {
-        $thumb = 'assets/images/thumbs/' . basename($clean);
+        $thumb = dirname($clean) . '/thumbs/' . basename($clean);
         if (is_file(ROOT_DIR . '/' . $thumb)) {
             return $thumb;
         }

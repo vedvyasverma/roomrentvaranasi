@@ -51,7 +51,7 @@ if (!empty($seo['breadcrumbs'])) {
 <div class="topbar">
     <div class="container topbar-inner">
         <div class="topbar-left">
-            <span>📍 Rooms for rent across Varanasi – Lanka, BHU, Durgakund, Sigra, Mahmoorganj, Pandeypur &amp; more</span>
+            <span>📍 Flats &amp; rooms for rent in Varanasi – Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer &amp; more</span>
         </div>
         <div class="topbar-right">
             <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>">📞 <?= e(CONTACT_PHONE_DISPLAY) ?></a>
@@ -82,12 +82,12 @@ if (!empty($seo['breadcrumbs'])) {
                 <a href="<?= e(url('/varanasi-areas/')) ?>" class="<?= nav_class('/varanasi-areas/') ?>">Areas ▾</a>
                 <div class="nav-dropdown-menu">
                     <?php foreach (seo_locality_pages() as $key => $lp): ?>
-                        <a href="<?= e(landing_url($key)) ?>">Room for Rent in <?= e($lp['name']) ?></a>
+                        <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat for Rent in ' . $lp['name'] : 'Room for Rent in ' . $lp['name']) ?></a>
                     <?php endforeach; ?>
                 </div>
             </div>
-            <a href="<?= e(landing_url('near-bhu')) ?>" class="<?= nav_class(landing_url('near-bhu')) ?>">Near BHU</a>
-            <a href="<?= e(landing_url('students')) ?>" class="<?= nav_class(landing_url('students')) ?>">Student Rooms</a>
+            <a href="<?= e(landing_url('2bhk-flat')) ?>" class="<?= nav_class(landing_url('2bhk-flat')) ?>">2 BHK Flats</a>
+            <a href="<?= e(landing_url('1bhk-flat')) ?>" class="<?= nav_class(landing_url('1bhk-flat')) ?>">1 BHK Flats</a>
             <a href="<?= e(url('/contact/')) ?>" class="<?= nav_class('/contact/') ?>">Contact</a>
             <a href="<?= e(url('/post-property/')) ?>" class="btn btn-primary btn-sm nav-cta">+ List Your Room</a>
         </nav>
