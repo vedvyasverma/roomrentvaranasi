@@ -92,7 +92,7 @@ require ROOT_DIR . '/includes/header.php';
                 <p><?= $isHindi ? 'Hum aapke budget aur area ke hisaab se rooms WhatsApp par bhej denge.' : 'We will share matching rooms for your budget on WhatsApp.' ?></p>
                 <div class="cta-actions" style="justify-content:center;">
                     <a href="<?= e(url('/contact/')) ?>" class="btn btn-primary">Request a Room</a>
-                    <a href="<?= e(whatsapp_link('Namaste! Mujhe ' . ($isLocality ? $page['name'] . ', ' : '') . 'Varanasi me room chahiye.')) ?>" class="btn btn-whatsapp" target="_blank" rel="noopener nofollow">💬 WhatsApp</a>
+                    <a href="<?= e(whatsapp_link('Namaste! Mujhe ' . ($isLocality ? $page['name'] . ', ' : '') . 'Varanasi me room chahiye.')) ?>" class="btn btn-whatsapp" target="_blank" rel="noopener nofollow"><?= icon('whatsapp') ?> WhatsApp</a>
                 </div>
             </div>
         <?php endif; ?>
@@ -165,7 +165,7 @@ require ROOT_DIR . '/includes/header.php';
                     <h2 class="aside-title"><?= $isHindi ? 'Pramukh Landmarks' : 'Nearby Landmarks' ?></h2>
                     <ul class="landmark-list">
                         <?php foreach ($page['landmarks'] as $lm): ?>
-                            <li>📍 <?= e($lm) ?></li>
+                            <li class="icon-row"><?= icon('map-pin') ?> <span><?= e($lm) ?></span></li>
                         <?php endforeach; ?>
                     </ul>
                 </div>
@@ -174,8 +174,8 @@ require ROOT_DIR . '/includes/header.php';
             <div class="aside-card aside-cta">
                 <h2 class="aside-title"><?= $isHindi ? 'Room chahiye?' : 'Need help finding a room?' ?></h2>
                 <p><?= $isHindi ? 'Budget aur area batayein – hum options bhej denge.' : 'Share your budget and move-in date – we will send matching rooms.' ?></p>
-                <a href="<?= e(whatsapp_link('Namaste! Mujhe ' . ($isLocality ? $page['name'] . ', ' : '') . 'Varanasi me room chahiye. Budget: ')) ?>" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener nofollow">💬 WhatsApp Us</a>
-                <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>" class="btn btn-secondary btn-block" style="margin-top:8px;">📞 <?= e(CONTACT_PHONE_DISPLAY) ?></a>
+                <a href="<?= e(whatsapp_link('Namaste! Mujhe ' . ($isLocality ? $page['name'] . ', ' : '') . 'Varanasi me room chahiye. Budget: ')) ?>" class="btn btn-whatsapp btn-block" target="_blank" rel="noopener nofollow"><?= icon('whatsapp') ?> WhatsApp Us</a>
+                <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>" class="btn btn-secondary btn-block" style="margin-top:8px;"><?= icon('phone') ?> <?= e(CONTACT_PHONE_DISPLAY) ?></a>
             </div>
 
             <?php if (!empty($page['nearby'])): ?>

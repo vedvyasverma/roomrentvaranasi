@@ -41,7 +41,7 @@ require ROOT_DIR . '/includes/header.php';
 <section class="hero">
     <div class="container hero-grid">
         <div>
-            <span class="hero-eyebrow">✨ <?= (int) $totalAvailable ?>+ verified flats &amp; rooms available now</span>
+            <span class="hero-eyebrow"><?= icon('sparkles') ?> <?= (int) $totalAvailable ?>+ verified flats &amp; rooms available now</span>
             <h1>Room Rent in Varanasi – <span class="highlight">Flats &amp; Rooms for Rent</span> in Banaras</h1>
             <p class="hero-sub">
                 Looking for a flat or room for rent in Varanasi? Browse real photos and monthly rents of 1, 2, 3 &amp; 4 BHK flats and independent houses across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Sarnath &amp; Central Jail Road.
@@ -120,19 +120,19 @@ require ROOT_DIR . '/includes/header.php';
 <section class="trust-strip" aria-label="Why Room Rent Varanasi">
     <div class="container trust-grid">
         <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true">🛡️</div>
+            <div class="trust-icon" aria-hidden="true"><?= icon('shield-check') ?></div>
             <div><strong>Verified Listings</strong><span>Photos, rent &amp; landmarks checked</span></div>
         </div>
         <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true">🎓</div>
-            <div><strong>Student Friendly</strong><span>Boys, girls &amp; PG options near BHU</span></div>
+            <div class="trust-icon" aria-hidden="true"><?= icon('graduation-cap') ?></div>
+            <div><strong>Student &amp; Family Friendly</strong><span>Flats, PGs &amp; rooms across Varanasi</span></div>
         </div>
         <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true">📞</div>
+            <div class="trust-icon" aria-hidden="true"><?= icon('phone') ?></div>
             <div><strong>Direct Owner Contact</strong><span>Call or WhatsApp in one tap</span></div>
         </div>
         <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true">🏡</div>
+            <div class="trust-icon" aria-hidden="true"><?= icon('home') ?></div>
             <div><strong>Free Owner Listing</strong><span>List your room in 2 minutes</span></div>
         </div>
     </div>

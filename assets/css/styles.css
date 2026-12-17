@@ -1763,3 +1763,124 @@ ul.amenities-full { list-style: none; padding: 0; margin: 12px 0 0; }
     .rent-table td:nth-child(2) { white-space: normal; }
     .hero-float-card { flex-wrap: wrap; }
 }
+
+/* ---------- Custom Brand Logo & SVG Icon System (v5) ---------- */
+.brand-mark {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 11px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.brand-mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    vertical-align: -0.15em;
+    flex-shrink: 0;
+}
+
+.icon-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.footer-contact li.icon-row,
+.landmark-list li.icon-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.footer-contact li.icon-row .icon,
+.landmark-list li.icon-row .icon {
+    margin-top: 4px;
+    color: var(--accent);
+}
+.footer-contact li.icon-row .icon {
+    color: #FDBA74;
+}
+
+.contact-list strong.icon-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 2px;
+}
+.contact-list strong.icon-row .icon {
+    color: var(--accent);
+}
+
+.hero-eyebrow {
+    gap: 7px;
+}
+.hero-eyebrow .icon {
+    width: 15px;
+    height: 15px;
+}
+
+.trust-icon {
+    color: var(--accent);
+}
+.trust-icon .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.badge {
+    gap: 4px;
+}
+.badge .icon {
+    width: 13px;
+    height: 13px;
+}
+
+.btn .icon {
+    width: 16px;
+    height: 16px;
+}
+.btn-icon-wa .icon {
+    width: 18px;
+    height: 18px;
+}
+.floating-whatsapp .icon {
+    width: 20px;
+    height: 20px;
+}
+
+.nav-drop-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+.nav-drop-trigger .icon {
+    width: 14px;
+    height: 14px;
+}
+
+.amenity-item.icon-row {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+.amenity-item .icon {
+    width: 15px;
+    height: 15px;
+    color: var(--teal);
+}
+
+.admin-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+.admin-tab .icon {
+    width: 16px;
+    height: 16px;
+}

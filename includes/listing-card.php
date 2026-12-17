@@ -16,7 +16,7 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
         <img src="<?= e(asset_url($thumb)) ?>"<?= img_dim_attrs($thumb) ?> alt="<?= e($altText) ?>" loading="lazy" decoding="async">
         <div class="room-badges-top">
             <?php if (!empty($room['verified'])): ?>
-                <span class="badge badge-verified">✓ Verified</span>
+                <span class="badge badge-verified"><?= icon('check') ?> Verified</span>
             <?php endif; ?>
             <span class="badge badge-type"><?= e($room['property_type'] ?? 'Room') ?></span>
         </div>
@@ -25,7 +25,7 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
 
     <div class="room-body">
         <div class="room-meta-row">
-            <a class="room-locality" href="<?= e(locality_url((string) ($room['locality'] ?? ''))) ?>">📍 <?= e($room['locality'] ?? 'Varanasi') ?></a>
+            <a class="room-locality icon-row" href="<?= e(locality_url((string) ($room['locality'] ?? ''))) ?>"><?= icon('map-pin') ?> <?= e($room['locality'] ?? 'Varanasi') ?></a>
             <span class="room-furnish"><?= e($room['furnishing'] ?? 'Semi-Furnished') ?></span>
         </div>
 
@@ -51,7 +51,7 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
                 <small><?= !empty($room['deposit']) ? 'Deposit: ' . e(format_inr($room['deposit'])) : 'Deposit: Ask owner' ?></small>
             </div>
             <div class="room-actions">
-                <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn-icon-wa" title="WhatsApp about this room" aria-label="WhatsApp about this room">💬</a>
+                <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn-icon-wa" title="WhatsApp about this room" aria-label="WhatsApp about this room"><?= icon('whatsapp') ?></a>
                 <a href="<?= e($cardUrl) ?>" class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>

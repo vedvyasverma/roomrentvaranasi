@@ -277,7 +277,7 @@ function organization_schema(): array
         '@id' => absolute_url('/') . '#organization',
         'name' => SITE_NAME,
         'url' => absolute_url('/'),
-        'logo' => absolute_url('assets/favicon.svg'),
+        'logo' => absolute_url('assets/images/logo.svg'),
         'image' => absolute_url('assets/images/varanasi-room-rent-hero.jpg'),
         'description' => 'Room Rent Varanasi helps students, working professionals and families find verified rooms, PGs and flats for rent across Varanasi.',
         'telephone' => CONTACT_PHONE_RAW,

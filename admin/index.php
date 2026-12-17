@@ -304,13 +304,13 @@ require_once __DIR__ . '/../includes/header.php';
 
         <div class="admin-tabs">
             <a href="index.php?tab=listings" class="admin-tab <?= $tab === 'listings' ? 'active' : '' ?>">
-                🏠 Listings (<?= count($listings) ?>)
+                <?= icon('home') ?> Listings (<?= count($listings) ?>)
             </a>
             <a href="index.php?tab=inquiries" class="admin-tab <?= $tab === 'inquiries' ? 'active' : '' ?>">
-                📩 Inquiries &amp; Visits (<?= count($inquiries) ?>)
+                <?= icon('inbox') ?> Inquiries &amp; Visits (<?= count($inquiries) ?>)
             </a>
             <a href="index.php?tab=submissions" class="admin-tab <?= $tab === 'submissions' ? 'active' : '' ?>">
-                📝 Owner Submissions (<?= (int) $pendingSubsCount ?> pending)
+                <?= icon('clipboard') ?> Owner Submissions (<?= (int) $pendingSubsCount ?> pending)
             </a>
         </div>
 
@@ -506,7 +506,7 @@ require_once __DIR__ . '/../includes/header.php';
                                         <?= e($item['availability'] ?? 'Available') ?>
                                     </span>
                                     <?php if (!empty($item['verified'])): ?>
-                                        <span class="status-pill status-approved">✓ Verified</span>
+                                        <span class="status-pill status-approved icon-row"><?= icon('check') ?> Verified</span>
                                     <?php endif; ?>
                                 </td>
                                 <td>
@@ -564,7 +564,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 </td>
                                 <td>
                                     <strong><?= e($inq['listing_title'] ?? 'Custom Requirement') ?></strong><br>
-                                    <small style="color:var(--muted);">📍 <?= e($inq['locality'] ?? 'Varanasi') ?></small>
+                                    <small class="icon-row" style="color:var(--muted);"><?= icon('map-pin') ?> <?= e($inq['locality'] ?? 'Varanasi') ?></small>
                                 </td>
                                 <td>
                                     <small style="color:var(--muted);">Move-in: <?= e($inq['move_in_date'] ?? '-') ?> · <?= e($inq['created_at'] ?? '') ?></small><br>
@@ -624,7 +624,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <tr>
                                 <td>
                                     <strong><?= e($sub['title'] ?? '') ?></strong><br>
-                                    <small style="color:var(--muted);">📍 <?= e($sub['locality'] ?? '') ?> — <?= e($sub['landmark'] ?? '') ?></small><br>
+                                    <small class="icon-row" style="color:var(--muted);"><?= icon('map-pin') ?> <?= e($sub['locality'] ?? '') ?> — <?= e($sub['landmark'] ?? '') ?></small><br>
                                     <small><?= e($sub['description'] ?? '') ?></small>
                                 </td>
                                 <td>
@@ -647,7 +647,7 @@ require_once __DIR__ . '/../includes/header.php';
                                                 <?= csrf_field() ?>
                                                 <input type="hidden" name="action" value="approve_submission">
                                                 <input type="hidden" name="id" value="<?= e($sub['id']) ?>">
-                                                <button type="submit" class="btn btn-primary btn-sm">✓ Approve &amp; Publish</button>
+                                                <button type="submit" class="btn btn-primary btn-sm"><?= icon('check') ?> Approve &amp; Publish</button>
                                             </form>
                                         <?php endif; ?>
                                         <form method="post" action="index.php?tab=submissions" onsubmit="return confirm('Delete this submission?');">

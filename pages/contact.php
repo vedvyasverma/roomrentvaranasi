@@ -112,13 +112,13 @@ require ROOT_DIR . '/includes/header.php';
         <aside class="booking-sidebar">
             <h2 class="aside-title">Varanasi Support Desk</h2>
             <ul class="contact-list">
-                <li><strong>📍 Address</strong><?= e(OFFICE_ADDRESS) ?></li>
-                <li><strong>📞 Phone</strong><a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>"><?= e(CONTACT_PHONE_DISPLAY) ?></a></li>
-                <li><strong>✉️ Email</strong><a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></li>
-                <li><strong>🕒 Hours</strong><?= e(OFFICE_HOURS) ?></li>
+                <li><strong class="icon-row"><?= icon('map-pin') ?> Address</strong><?= e(OFFICE_ADDRESS) ?></li>
+                <li><strong class="icon-row"><?= icon('phone') ?> Phone</strong><a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>"><?= e(CONTACT_PHONE_DISPLAY) ?></a></li>
+                <li><strong class="icon-row"><?= icon('mail') ?> Email</strong><a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></li>
+                <li><strong class="icon-row"><?= icon('clock') ?> Hours</strong><?= e(OFFICE_HOURS) ?></li>
             </ul>
-            <a href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room/flat chahiye.')) ?>" target="_blank" rel="noopener nofollow" class="btn btn-whatsapp btn-block">💬 WhatsApp Us</a>
-            <a href="<?= e(url('/post-property/')) ?>" class="btn btn-outline btn-block" style="margin-top:8px;">🏡 List a Room</a>
+            <a href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room/flat chahiye.')) ?>" target="_blank" rel="noopener nofollow" class="btn btn-whatsapp btn-block"><?= icon('whatsapp') ?> WhatsApp Us</a>
+            <a href="<?= e(url('/post-property/')) ?>" class="btn btn-outline btn-block" style="margin-top:8px;"><?= icon('home') ?> List a Room</a>
         </aside>
     </div>
 </section>

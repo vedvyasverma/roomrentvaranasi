@@ -109,7 +109,7 @@ $headingTag = 'h3';
                 <div class="detail-card">
                     <div class="badge-row">
                         <?php if (!empty($room['verified'])): ?>
-                            <span class="badge badge-verified">✓ Verified Listing</span>
+                            <span class="badge badge-verified"><?= icon('check') ?> Verified Listing</span>
                         <?php endif; ?>
                         <span class="badge badge-type"><?= e($room['property_type'] ?? 'Room') ?></span>
                         <span class="status-pill status-<?= strtolower((string) ($room['availability'] ?? 'available')) ?>"><?= e($room['availability'] ?? 'Available') ?></span>
@@ -118,8 +118,8 @@ $headingTag = 'h3';
                     </div>
 
                     <h1 class="room-h1"><?= e($room['title']) ?></h1>
-                    <p class="room-address">
-                        📍 <a href="<?= e(locality_url($localityName)) ?>"><strong><?= e($localityName) ?>, Varanasi</strong></a> — <?= e($room['landmark'] ?? '') ?>
+                    <p class="room-address icon-row">
+                        <?= icon('map-pin') ?> <a href="<?= e(locality_url($localityName)) ?>"><strong><?= e($localityName) ?>, Varanasi</strong></a> — <?= e($room['landmark'] ?? '') ?>
                     </p>
 
                     <div class="specs-grid">
@@ -138,7 +138,7 @@ $headingTag = 'h3';
                         <h2>Amenities</h2>
                         <ul class="amenities-full">
                             <?php foreach ($room['amenities'] as $am): ?>
-                                <li class="amenity-item">✓ <?= e($am) ?></li>
+                                <li class="amenity-item icon-row"><?= icon('check') ?> <?= e($am) ?></li>
                             <?php endforeach; ?>
                         </ul>
                     <?php endif; ?>
@@ -165,8 +165,8 @@ $headingTag = 'h3';
                 </div>
 
                 <div class="two-btn">
-                    <a href="<?= e(tel_link((string) ($room['owner_phone'] ?? CONTACT_PHONE_RAW))) ?>" class="btn btn-secondary btn-sm">📞 Call Now</a>
-                    <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn btn-whatsapp btn-sm">💬 WhatsApp</a>
+                    <a href="<?= e(tel_link((string) ($room['owner_phone'] ?? CONTACT_PHONE_RAW))) ?>" class="btn btn-secondary btn-sm"><?= icon('phone') ?> Call Now</a>
+                    <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn btn-whatsapp btn-sm"><?= icon('whatsapp') ?> WhatsApp</a>
                 </div>
 
                 <hr class="divider">

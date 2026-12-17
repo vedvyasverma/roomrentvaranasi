@@ -3,7 +3,7 @@
     <div class="container footer-grid">
         <div class="footer-col">
             <a href="<?= e(url('/')) ?>" class="brand brand-footer">
-                <span class="brand-mark" aria-hidden="true">🏠</span>
+                <span class="brand-mark" aria-hidden="true"><?= brand_logo_svg() ?></span>
                 <span class="brand-text">
                     <strong><?= e(SITE_NAME) ?></strong>
                     <small>Rooms, PGs &amp; Flats in Varanasi</small>
@@ -13,10 +13,10 @@
                 Room Rent Varanasi helps BHU students, coaching aspirants, working professionals and families find clean, verified rooms and flats for rent across Banaras – with direct owner contact.
             </p>
             <ul class="footer-contact">
-                <li>📍 <?= e(OFFICE_ADDRESS) ?></li>
-                <li>📞 <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>"><?= e(CONTACT_PHONE_DISPLAY) ?></a></li>
-                <li>✉️ <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></li>
-                <li>🕒 <?= e(OFFICE_HOURS) ?></li>
+                <li class="icon-row"><?= icon('map-pin') ?> <span><?= e(OFFICE_ADDRESS) ?></span></li>
+                <li class="icon-row"><?= icon('phone') ?> <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>"><?= e(CONTACT_PHONE_DISPLAY) ?></a></li>
+                <li class="icon-row"><?= icon('mail') ?> <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></li>
+                <li class="icon-row"><?= icon('clock') ?> <span><?= e(OFFICE_HOURS) ?></span></li>
             </ul>
         </div>
 
@@ -49,7 +49,7 @@
                 <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a></li>
             </ul>
             <a class="btn btn-whatsapp btn-sm" style="margin-top: 14px;" href="<?= e(whatsapp_link('Namaste! Room Rent Varanasi se room details chahiye.')) ?>" target="_blank" rel="noopener nofollow">
-                💬 Chat on WhatsApp
+                <?= icon('whatsapp') ?> Chat on WhatsApp
             </a>
         </div>
     </div>
@@ -63,7 +63,7 @@
 </footer>
 
 <a class="floating-whatsapp" href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room/flat rent par chahiye.')) ?>" target="_blank" rel="noopener nofollow" aria-label="Chat on WhatsApp">
-    <span aria-hidden="true">💬</span>
+    <?= icon('whatsapp') ?>
     <span class="wa-label">WhatsApp</span>
 </a>
 

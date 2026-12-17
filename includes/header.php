@@ -42,7 +42,7 @@ if (!empty($seo['breadcrumbs'])) {
     <?php if (!empty($seo['preload_image'])): ?>
         <link rel="preload" as="image" href="<?= e(asset_url($seo['preload_image'])) ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=4">
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=5">
     <?php foreach ($schemas as $schema): ?>
         <?= json_ld($schema) . "\n" ?>
     <?php endforeach; ?>
@@ -51,12 +51,12 @@ if (!empty($seo['breadcrumbs'])) {
 <div class="topbar">
     <div class="container topbar-inner">
         <div class="topbar-left">
-            <span>📍 Flats &amp; rooms for rent in Varanasi – Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer &amp; more</span>
+            <span class="icon-row"><?= icon('map-pin') ?> Flats &amp; rooms for rent in Varanasi – Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer &amp; more</span>
         </div>
         <div class="topbar-right">
-            <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>">📞 <?= e(CONTACT_PHONE_DISPLAY) ?></a>
+            <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>" class="icon-row"><?= icon('phone') ?> <?= e(CONTACT_PHONE_DISPLAY) ?></a>
             <span class="sep">|</span>
-            <a href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room rent chahiye.')) ?>" target="_blank" rel="noopener nofollow">💬 WhatsApp</a>
+            <a href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room rent chahiye.')) ?>" target="_blank" rel="noopener nofollow" class="icon-row"><?= icon('whatsapp') ?> WhatsApp</a>
         </div>
     </div>
 </div>
@@ -64,7 +64,7 @@ if (!empty($seo['breadcrumbs'])) {
 <header class="site-header">
     <div class="container header-inner">
         <a href="<?= e(url('/')) ?>" class="brand" aria-label="<?= e(SITE_NAME) ?> home">
-            <span class="brand-mark" aria-hidden="true">🏠</span>
+            <span class="brand-mark" aria-hidden="true"><?= brand_logo_svg() ?></span>
             <span class="brand-text">
                 <strong><?= e(SITE_NAME) ?></strong>
                 <small>Rooms, PGs &amp; Flats in Varanasi</small>
@@ -79,7 +79,7 @@ if (!empty($seo['breadcrumbs'])) {
             <a href="<?= e(url('/')) ?>" class="<?= nav_class('/') ?>">Home</a>
             <a href="<?= e(url('/rooms/')) ?>" class="<?= nav_class('/rooms/') ?>">All Rooms</a>
             <div class="nav-dropdown">
-                <a href="<?= e(url('/varanasi-areas/')) ?>" class="<?= nav_class('/varanasi-areas/') ?>">Areas ▾</a>
+                <a href="<?= e(url('/varanasi-areas/')) ?>" class="<?= nav_class('/varanasi-areas/') ?> nav-drop-trigger">Areas <?= icon('chevron-down') ?></a>
                 <div class="nav-dropdown-menu">
                     <?php foreach (seo_locality_pages() as $key => $lp): ?>
                         <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat for Rent in ' . $lp['name'] : 'Room for Rent in ' . $lp['name']) ?></a>
