@@ -1,7 +1,5 @@
 <?php
-require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/../includes/helpers.php';
-require_once __DIR__ . '/../includes/storage.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 require_admin();
 
@@ -25,7 +23,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'save_listing') {
         $editId = trim((string) ($_POST['edit_id'] ?? ''));
         $title = trim((string) ($_POST['title'] ?? ''));
-        $locality = trim((string) ($_POST['locality'] ?? 'BHU Lanka'));
+        $locality = trim((string) ($_POST['locality'] ?? 'Lanka'));
+        if (!in_array($locality, LOCALITIES, true)) {
+            $locality = 'Lanka';
+        }
+        $slugInput = trim((string) ($_POST['slug'] ?? ''));
+        $independent = !empty($_POST['independent']);
+        $coupleFriendly = !empty($_POST['couple_friendly']);
         $landmark = trim((string) ($_POST['landmark'] ?? ''));
         $propertyType = trim((string) ($_POST['property_type'] ?? 'Single Room'));
         $tenantType = trim((string) ($_POST['tenant_type'] ?? 'All Tenants'));
@@ -59,8 +63,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $updated = false;
             foreach ($listings as &$item) {
                 if (($item['id'] ?? '') === $editId) {
-                    $images = !empty($upload['paths']) ? array_merge($upload['paths'], $item['images'] ?? []) : ($item['images'] ?? ['assets/images/room-bhu-lanka.jpg']);
+                    $images = !empty($upload['paths']) ? array_merge($upload['paths'], $item['images'] ?? []) : ($item['images'] ?? ['assets/images/single-room-for-rent-varanasi.jpg']);
+                    $newSlug = $slugInput !== '' ? unique_listing_slug($slugInput, $listings, $editId) : ($item['slug'] ?? unique_listing_slug($title . ' ' . $locality . ' varanasi', $listings, $editId));
                     $item = array_merge($item, [
+                        'slug' => $newSlug,
+                        'independent' => $independent,
+                        'couple_friendly' => $coupleFriendly,
+                        'updated_at' => date('Y-m-d H:i:s'),
                         'title' => $title,
                         'locality' => $locality,
                         'landmark' => $landmark,
@@ -90,10 +99,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             save_all_listings($listings);
             set_flash('success', $updated ? 'Listing updated successfully.' : 'Listing not found.');
         } else {
-            $newId = sanitize_slug($locality . '-' . $title) . '-' . random_int(100, 999);
-            $images = !empty($upload['paths']) ? $upload['paths'] : ['assets/images/room-bhu-lanka.jpg'];
+            $newSlug = unique_listing_slug($slugInput !== '' ? $slugInput : $title . ' ' . $locality . ' varanasi', $listings);
+            $newId = $newSlug;
+            $images = !empty($upload['paths']) ? $upload['paths'] : ['assets/images/single-room-for-rent-varanasi.jpg'];
             array_unshift($listings, [
                 'id' => $newId,
+                'slug' => $newSlug,
+                'independent' => $independent,
+                'couple_friendly' => $coupleFriendly,
+                'updated_at' => date('Y-m-d H:i:s'),
                 'title' => $title,
                 'locality' => $locality,
                 'landmark' => $landmark,
@@ -187,11 +201,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $id = (string) ($_POST['id'] ?? '');
         foreach ($submissions as &$sub) {
             if (($sub['id'] ?? '') === $id && ($sub['status'] ?? 'Pending') !== 'Approved') {
-                $newId = sanitize_slug(($sub['locality'] ?? 'varanasi') . '-' . ($sub['title'] ?? 'room')) . '-' . random_int(100, 999);
+                $newSlug = unique_listing_slug(($sub['title'] ?? 'room') . ' ' . ($sub['locality'] ?? '') . ' varanasi', $listings);
+                $newId = $newSlug;
                 array_unshift($listings, [
                     'id' => $newId,
+                    'slug' => $newSlug,
+                    'independent' => !empty($sub['independent']),
+                    'couple_friendly' => !empty($sub['couple_friendly']),
+                    'updated_at' => date('Y-m-d H:i:s'),
                     'title' => $sub['title'] ?? 'Room in Varanasi',
-                    'locality' => $sub['locality'] ?? 'BHU Lanka',
+                    'locality' => normalize_locality((string) ($sub['locality'] ?? 'Lanka')),
                     'landmark' => $sub['landmark'] ?? '',
                     'property_type' => $sub['property_type'] ?? 'Single Room',
                     'tenant_type' => $sub['tenant_type'] ?? 'All Tenants',
@@ -207,7 +226,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'owner_name' => $sub['owner_name'] ?? 'Owner',
                     'owner_phone' => $sub['owner_phone'] ?? CONTACT_PHONE_DISPLAY,
                     'amenities' => $sub['amenities'] ?? [],
-                    'images' => $sub['images'] ?? ['assets/images/room-bhu-lanka.jpg'],
+                    'images' => $sub['images'] ?? ['assets/images/single-room-for-rent-varanasi.jpg'],
                     'description' => $sub['description'] ?? '',
                     'house_rules' => $sub['house_rules'] ?? '',
                     'created_at' => date('Y-m-d H:i:s'),
@@ -246,7 +265,7 @@ if (!empty($_GET['edit'])) {
     $tab = 'listings';
 }
 
-$pageTitle = 'Admin Dashboard — ' . SITE_NAME;
+$seo = ['title' => 'Admin Dashboard – ' . SITE_NAME, 'robots' => 'noindex, nofollow'];
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
@@ -258,7 +277,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <p style="margin:0; color:var(--ink-soft);">Manage Varanasi rooms, customer visit requests, and owner property submissions.</p>
             </div>
             <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                <a href="../index.php" class="btn btn-outline btn-sm">View Live Site ↗</a>
+                <a href="<?= e(url('/')) ?>" class="btn btn-outline btn-sm" target="_blank">View Live Site ↗</a>
                 <a href="logout.php" class="btn btn-secondary btn-sm">Sign Out</a>
             </div>
         </div>
@@ -318,10 +337,25 @@ require_once __DIR__ . '/../includes/header.php';
                         <div class="field">
                             <label>Locality *</label>
                             <select name="locality">
-                                <?php foreach (VARANASI_LOCALITIES as $locName => $meta): ?>
-                                    <option value="<?= e($locName) ?>" <?= ($editListing['locality'] ?? 'BHU Lanka') === $locName ? 'selected' : '' ?>><?= e($locName) ?></option>
+                                <?php foreach (LOCALITIES as $locName): ?>
+                                    <option value="<?= e($locName) ?>" <?= normalize_locality((string) ($editListing['locality'] ?? 'Lanka')) === $locName ? 'selected' : '' ?>><?= e($locName) ?></option>
                                 <?php endforeach; ?>
                             </select>
+                        </div>
+                    </div>
+
+                    <div class="form-grid-2">
+                        <div class="field">
+                            <label>URL Slug (SEO)</label>
+                            <input type="text" name="slug" value="<?= e($editListing['slug'] ?? '') ?>" placeholder="auto: single-room-for-rent-in-lanka-varanasi" pattern="[a-z0-9-]*">
+                            <small class="muted-sm">Lowercase words with hyphens. Leave blank to auto-generate. Changing it changes the page URL.</small>
+                        </div>
+                        <div class="field">
+                            <label>Listing Type Flags</label>
+                            <div class="check-row">
+                                <label class="checkbox-inline"><input type="checkbox" name="independent" value="1" <?= !empty($editListing['independent']) ? 'checked' : '' ?>> <span>Independent</span></label>
+                                <label class="checkbox-inline"><input type="checkbox" name="couple_friendly" value="1" <?= !empty($editListing['couple_friendly']) ? 'checked' : '' ?>> <span>Couple friendly</span></label>
+                            </div>
                         </div>
                     </div>
 
@@ -460,7 +494,8 @@ require_once __DIR__ . '/../includes/header.php';
                         <?php foreach ($listings as $item): ?>
                             <tr>
                                 <td>
-                                    <strong><a href="../room.php?id=<?= urlencode((string) $item['id']) ?>" target="_blank"><?= e($item['title']) ?></a></strong><br>
+                                    <strong><a href="<?= e(room_url($item)) ?>" target="_blank"><?= e($item['title']) ?></a></strong><br>
+                                    <small style="color:var(--muted);">/room/<?= e($item['slug'] ?? '') ?>/</small><br>
                                     <small style="color:var(--muted);"><?= e($item['property_type']) ?> · <?= e($item['tenant_type']) ?></small>
                                 </td>
                                 <td><?= e($item['locality']) ?></td>

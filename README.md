@@ -18,6 +18,21 @@ php -S 127.0.0.1:8000 router.php
 ```
 Then open: `http://127.0.0.1:8000`
 
+## SEO URL Structure
+| URL | Page |
+|---|---|
+| `/` | Home – "room rent varanasi" |
+| `/rooms/` | All rooms + filters (filtered URLs are noindex) |
+| `/room/{slug}/` | Room detail, e.g. `/room/furnished-single-room-near-bhu-lanka-gate-varanasi/` |
+| `/room-for-rent-in-{area}-varanasi/` | 16 area landing pages (Lanka, Durgakund, Sigra, Pandeypur, …) |
+| `/room-for-rent-near-bhu-varanasi/`, `/single-room-for-rent-in-varanasi/`, `/room-for-rent-in-varanasi-for-students/`, `/ac-room-for-rent-in-varanasi/`, `/independent-room-for-rent-in-varanasi/`, `/room-on-rent-in-varanasi-for-couples/`, `/varanasi-me-room-rent/` | Intent landing pages |
+| `/varanasi-areas/`, `/post-property/`, `/contact/`, `/about-us/` | Info pages |
+| `/sitemap.xml`, `/robots.txt` | Auto-generated |
+
+- Landing page content: `includes/seo/localities-a.php`, `localities-b.php`, `intent-pages.php`
+- Page templates: `pages/*.php`; front controller: `index.php`; Apache rewrites: `.htaccess`
+- **Set `SITE_URL` in `config.php` to your live domain** so canonical tags and sitemap use it.
+
 ### Demo Admin Login
 - URL: `/admin/login.php`
 - Username: `admin`

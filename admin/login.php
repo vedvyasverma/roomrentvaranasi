@@ -1,6 +1,5 @@
 <?php
-require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 if (current_admin_logged_in()) {
     redirect('index.php');
@@ -26,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Admin Login — ' . SITE_NAME;
+$seo = ['title' => 'Admin Login – ' . SITE_NAME, 'robots' => 'noindex, nofollow'];
 require_once __DIR__ . '/../includes/header.php';
 ?>
 

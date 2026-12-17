@@ -1,6 +1,6 @@
 <?php
 /**
- * Security, formatting, CSRF, URL, and upload helpers.
+ * Security, formatting, URL, SEO, image and upload helpers.
  */
 
 function e(?string $value): string
@@ -22,6 +22,132 @@ function format_inr(int|float|string $amount): string
     }
     return ($num < 0 ? '-' : '') . '₹' . $formatted;
 }
+
+/* ---------------- URLs ---------------- */
+
+function url(string $path = '/'): string
+{
+    if (preg_match('#^https?://#i', $path)) {
+        return $path;
+    }
+    return rtrim(BASE_PATH, '/') . '/' . ltrim($path, '/');
+}
+
+function site_origin(): string
+{
+    if (SITE_URL !== '') {
+        return rtrim(SITE_URL, '/');
+    }
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    $host = $_SERVER['HTTP_HOST'] ?? 'localhost';
+    $host = preg_replace('/[^a-z0-9.\-:\[\]]/i', '', $host) ?: 'localhost';
+    return ($https ? 'https' : 'http') . '://' . $host;
+}
+
+function absolute_url(string $path = '/'): string
+{
+    if (preg_match('#^https?://#i', $path)) {
+        return $path;
+    }
+    return site_origin() . url($path);
+}
+
+function asset_url(string $path): string
+{
+    if (preg_match('#^https?://#i', $path)) {
+        return $path;
+    }
+    return url('/' . ltrim(str_replace('\\', '/', $path), '/'));
+}
+
+/** Smaller 640px version for cards when available (assets/images/thumbs/...). */
+function thumb_path(string $path): string
+{
+    $clean = ltrim(str_replace('\\', '/', $path), '/');
+    if (str_starts_with($clean, 'assets/images/') && !str_contains($clean, '/thumbs/')) {
+        $thumb = 'assets/images/thumbs/' . basename($clean);
+        if (is_file(ROOT_DIR . '/' . $thumb)) {
+            return $thumb;
+        }
+    }
+    return $clean;
+}
+
+/** Returns ['width' => int, 'height' => int] for local images (cached), or [] */
+function image_dimensions(string $path): array
+{
+    static $cache = [];
+    $clean = ltrim(str_replace('\\', '/', $path), '/');
+    if (isset($cache[$clean])) {
+        return $cache[$clean];
+    }
+    $full = ROOT_DIR . '/' . $clean;
+    $dims = [];
+    if (is_file($full)) {
+        $info = @getimagesize($full);
+        if ($info) {
+            $dims = ['width' => (int) $info[0], 'height' => (int) $info[1]];
+        }
+    }
+    return $cache[$clean] = $dims;
+}
+
+function img_dim_attrs(string $path): string
+{
+    $d = image_dimensions($path);
+    return $d ? ' width="' . $d['width'] . '" height="' . $d['height'] . '"' : '';
+}
+
+function room_url(array $room): string
+{
+    $slug = (string) ($room['slug'] ?? $room['id'] ?? '');
+    return url('/room/' . rawurlencode($slug) . '/');
+}
+
+function landing_url(string $key): string
+{
+    $page = seo_page($key);
+    return $page ? url('/' . $page['slug'] . '/') : url('/rooms/');
+}
+
+function locality_key(string $name): ?string
+{
+    $key = array_search($name, LOCALITIES, true);
+    return $key === false ? null : (string) $key;
+}
+
+function locality_url(string $name): string
+{
+    $key = locality_key($name);
+    return $key ? landing_url($key) : url('/rooms/?locality=' . rawurlencode($name));
+}
+
+function whatsapp_link(string $message = ''): string
+{
+    $base = 'https://wa.me/' . rawurlencode(WHATSAPP_NUMBER);
+    return $message !== '' ? $base . '?text=' . rawurlencode($message) : $base;
+}
+
+function tel_link(string $phone): string
+{
+    return 'tel:' . preg_replace('/[^0-9+]/', '', $phone);
+}
+
+function sanitize_slug(string $text): string
+{
+    $text = strtolower(trim($text));
+    $text = str_replace(['₹', '&'], ['', ' and '], $text);
+    $text = preg_replace('/[^a-z0-9]+/', '-', $text) ?? '';
+    $text = trim($text, '-');
+    if (strlen($text) > 80) {
+        $text = rtrim(substr($text, 0, 80), '-');
+        $text = preg_replace('/-[^-]*$/', '', $text) ?: $text;
+    }
+    return $text !== '' ? $text : 'room-for-rent-varanasi';
+}
+
+/* ---------------- Session / CSRF / Flash ---------------- */
 
 function csrf_token(): string
 {
@@ -59,41 +185,10 @@ function get_flash(): ?array
     return null;
 }
 
-function redirect(string $path): never
+function redirect(string $path, int $status = 302): never
 {
-    header('Location: ' . $path);
+    header('Location: ' . $path, true, $status);
     exit;
-}
-
-function base_prefix(): string
-{
-    $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '/index.php');
-    return str_contains($script, '/admin/') ? '../' : '';
-}
-
-function asset_url(string $path): string
-{
-    if (preg_match('#^https?://#i', $path)) {
-        return $path;
-    }
-    $clean = ltrim(str_replace('\\', '/', $path), '/');
-    return base_prefix() . $clean;
-}
-
-function whatsapp_link(string $message = ''): string
-{
-    $base = 'https://wa.me/' . rawurlencode(WHATSAPP_NUMBER);
-    if ($message !== '') {
-        return $base . '?text=' . rawurlencode($message);
-    }
-    return $base;
-}
-
-function sanitize_slug(string $text): string
-{
-    $text = strtolower(trim($text));
-    $text = preg_replace('/[^a-z0-9]+/', '-', $text) ?? '';
-    return trim($text, '-') ?: 'listing';
 }
 
 function current_admin_logged_in(): bool
@@ -104,13 +199,212 @@ function current_admin_logged_in(): bool
 function require_admin(): void
 {
     if (!current_admin_logged_in()) {
-        redirect('login.php');
+        redirect(url('/admin/login.php'));
     }
 }
 
+function is_current_path(string $path): bool
+{
+    $current = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+    return rtrim($current, '/') === rtrim(url($path), '/');
+}
+
+function nav_class(string $path): string
+{
+    return is_current_path($path) ? 'active' : '';
+}
+
+/* ---------------- SEO ---------------- */
+
+/**
+ * Default SEO settings. Pages override by setting $seo before including header.php.
+ */
+function seo_defaults(): array
+{
+    return [
+        'title' => SITE_NAME . ' – ' . SITE_TAGLINE,
+        'description' => 'Find verified rooms, single rooms, PGs and flats for rent in Varanasi near BHU, Lanka, Durgakund, Sigra, Mahmoorganj and Pandeypur. Direct owner contact, no hassle.',
+        'canonical' => null,
+        'robots' => 'index, follow, max-image-preview:large',
+        'og_type' => 'website',
+        'og_image' => 'assets/images/varanasi-room-rent-hero.jpg',
+        'breadcrumbs' => [],
+        'schema' => [],
+        'preload_image' => null,
+    ];
+}
+
+function breadcrumb_schema(array $crumbs): array
+{
+    $items = [];
+    foreach (array_values($crumbs) as $i => $crumb) {
+        $items[] = [
+            '@type' => 'ListItem',
+            'position' => $i + 1,
+            'name' => $crumb[0],
+            'item' => absolute_url($crumb[1]),
+        ];
+    }
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => $items,
+    ];
+}
+
+function faq_schema(array $faqs): array
+{
+    $entities = [];
+    foreach ($faqs as $faq) {
+        $entities[] = [
+            '@type' => 'Question',
+            'name' => $faq['q'],
+            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $faq['a']],
+        ];
+    }
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $entities,
+    ];
+}
+
+function organization_schema(): array
+{
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'RealEstateAgent',
+        '@id' => absolute_url('/') . '#organization',
+        'name' => SITE_NAME,
+        'url' => absolute_url('/'),
+        'logo' => absolute_url('assets/favicon.svg'),
+        'image' => absolute_url('assets/images/varanasi-room-rent-hero.jpg'),
+        'description' => 'Room Rent Varanasi helps students, working professionals and families find verified rooms, PGs and flats for rent across Varanasi.',
+        'telephone' => CONTACT_PHONE_RAW,
+        'email' => CONTACT_EMAIL,
+        'priceRange' => '₹3,000 – ₹25,000 per month',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => OFFICE_STREET,
+            'addressLocality' => OFFICE_CITY,
+            'addressRegion' => OFFICE_REGION,
+            'postalCode' => OFFICE_POSTCODE,
+            'addressCountry' => 'IN',
+        ],
+        'geo' => [
+            '@type' => 'GeoCoordinates',
+            'latitude' => OFFICE_GEO_LAT,
+            'longitude' => OFFICE_GEO_LNG,
+        ],
+        'areaServed' => [
+            '@type' => 'City',
+            'name' => 'Varanasi',
+        ],
+        'openingHours' => 'Mo-Su 09:00-20:00',
+    ];
+}
+
+function room_schema(array $room): array
+{
+    $type = (string) ($room['property_type'] ?? '');
+    $schemaType = str_contains($type, 'BHK') ? 'Apartment' : 'Room';
+    $images = array_map(static fn($p) => absolute_url(asset_url($p)), $room['images'] ?? []);
+    $amenities = array_map(static fn($a) => [
+        '@type' => 'LocationFeatureSpecification',
+        'name' => $a,
+        'value' => true,
+    ], $room['amenities'] ?? []);
+
+    $accommodation = [
+        '@type' => $schemaType,
+        'name' => $room['title'] ?? '',
+        'description' => $room['description'] ?? '',
+        'image' => $images,
+        'url' => absolute_url(room_url($room)),
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => $room['landmark'] ?? '',
+            'addressLocality' => ($room['locality'] ?? '') . ', Varanasi',
+            'addressRegion' => 'Uttar Pradesh',
+            'addressCountry' => 'IN',
+        ],
+        'amenityFeature' => $amenities,
+    ];
+    if (!empty($room['area_sqft'])) {
+        $accommodation['floorSize'] = [
+            '@type' => 'QuantitativeValue',
+            'value' => (int) $room['area_sqft'],
+            'unitCode' => 'FTK',
+        ];
+    }
+    if (preg_match('/(\d)\s*BHK/', $type, $m)) {
+        $accommodation['numberOfRooms'] = (int) $m[1];
+    }
+
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'Offer',
+        'name' => ($room['title'] ?? 'Room') . ' for rent',
+        'url' => absolute_url(room_url($room)),
+        'price' => (int) ($room['rent'] ?? 0),
+        'priceCurrency' => 'INR',
+        'businessFunction' => 'http://purl.org/goodrelations/v1#LeaseOut',
+        'availability' => ($room['availability'] ?? 'Available') === 'Available'
+            ? 'https://schema.org/InStock'
+            : 'https://schema.org/SoldOut',
+        'priceSpecification' => [
+            '@type' => 'UnitPriceSpecification',
+            'price' => (int) ($room['rent'] ?? 0),
+            'priceCurrency' => 'INR',
+            'unitText' => 'MONTH',
+        ],
+        'seller' => ['@id' => absolute_url('/') . '#organization'],
+        'itemOffered' => $accommodation,
+    ];
+}
+
+function item_list_schema(array $rooms, string $name): array
+{
+    $items = [];
+    foreach (array_values($rooms) as $i => $room) {
+        $items[] = [
+            '@type' => 'ListItem',
+            'position' => $i + 1,
+            'url' => absolute_url(room_url($room)),
+            'name' => $room['title'] ?? '',
+        ];
+    }
+    return [
+        '@context' => 'https://schema.org',
+        '@type' => 'ItemList',
+        'name' => $name,
+        'numberOfItems' => count($items),
+        'itemListElement' => $items,
+    ];
+}
+
+function json_ld(array $data): string
+{
+    $json = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP);
+    return '<script type="application/ld+json">' . $json . '</script>';
+}
+
+function truncate_text(string $text, int $max = 155): string
+{
+    $text = trim(preg_replace('/\s+/', ' ', $text) ?? '');
+    if (mb_strlen($text) <= $max) {
+        return $text;
+    }
+    $cut = mb_substr($text, 0, $max - 1);
+    $cut = preg_replace('/\s+\S*$/u', '', $cut) ?: $cut;
+    return rtrim($cut, " ,.;:-") . '…';
+}
+
+/* ---------------- Uploads ---------------- */
+
 /**
  * Validates and stores uploaded images safely inside uploads/.
- * Returns array of relative paths like ['uploads/room_xxx.jpg'].
+ * Returns ['paths' => ['uploads/room_xxx.jpg'], 'errors' => []].
  */
 function handle_image_uploads(string $inputName, int $maxFiles = 4, int $maxSizeBytes = 4194304): array
 {
@@ -147,33 +441,27 @@ function handle_image_uploads(string $inputName, int $maxFiles = 4, int $maxSize
         $origName = (string) ($_FILES[$inputName]['name'][$i] ?? 'image');
 
         if ($size <= 0 || $size > $maxSizeBytes) {
-            $errors[] = e($origName) . ' exceeds the 4 MB image size limit.';
+            $errors[] = $origName . ' exceeds the 4 MB image size limit.';
             continue;
         }
 
         $info = @getimagesize($tmp);
         $mime = $info['mime'] ?? '';
         if (!$info || !isset($allowedMime[$mime])) {
-            $errors[] = e($origName) . ' must be a valid JPG, PNG, or WEBP image.';
+            $errors[] = $origName . ' must be a valid JPG, PNG, or WEBP image.';
             continue;
         }
 
-        $ext = $allowedMime[$mime];
-        $filename = 'room_' . date('Ymd_His') . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
+        $base = sanitize_slug(pathinfo($origName, PATHINFO_FILENAME));
+        $filename = $base . '-varanasi-' . bin2hex(random_bytes(3)) . '.' . $allowedMime[$mime];
         $dest = UPLOAD_DIR . DIRECTORY_SEPARATOR . $filename;
 
         if (move_uploaded_file($tmp, $dest)) {
             $paths[] = 'uploads/' . $filename;
         } else {
-            $errors[] = 'Could not save uploaded image ' . e($origName) . '.';
+            $errors[] = 'Could not save uploaded image ' . $origName . '.';
         }
     }
 
     return ['paths' => $paths, 'errors' => $errors];
-}
-
-function active_nav(string $target): string
-{
-    $current = basename($_SERVER['SCRIPT_NAME'] ?? 'index.php');
-    return $current === $target ? 'active' : '';
 }

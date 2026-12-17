@@ -16,7 +16,7 @@ function ensure_data_dir(): void
     }
 }
 
-function json_read_file(string $filename, callable $fallback = null): array
+function json_read_file(string $filename, ?callable $fallback = null): array
 {
     ensure_data_dir();
     $path = DATA_DIR . DIRECTORY_SEPARATOR . $filename;
@@ -80,11 +80,68 @@ function json_write_file(string $filename, array $data): bool
 
 /* ---------------- LISTINGS ---------------- */
 
+/** Maps older locality names to the current canonical names. */
+function normalize_locality(string $name): string
+{
+    $legacy = [
+        'BHU Lanka' => 'Lanka',
+        'Cantt / Nadesar' => 'Cantt',
+        'Godowlia / Bhelupur' => 'Bhelupur',
+    ];
+    return $legacy[$name] ?? $name;
+}
+
+function unique_listing_slug(string $base, array $listings, string $excludeId = ''): string
+{
+    $base = sanitize_slug($base);
+    $taken = [];
+    foreach ($listings as $l) {
+        if (($l['id'] ?? '') !== $excludeId) {
+            $taken[$l['slug'] ?? ''] = true;
+        }
+    }
+    $slug = $base;
+    $i = 2;
+    while (isset($taken[$slug])) {
+        $slug = $base . '-' . $i++;
+    }
+    return $slug;
+}
+
 function get_all_listings(): array
 {
+    static $cache = null;
+    if ($cache !== null) {
+        return $cache;
+    }
+
     $items = json_read_file('listings.json', 'get_seed_listings');
+
+    // Self-healing migration: ensure every listing has a unique slug + canonical locality.
+    $changed = false;
+    foreach ($items as $i => $item) {
+        $loc = normalize_locality((string) ($item['locality'] ?? ''));
+        if ($loc !== ($item['locality'] ?? '')) {
+            $items[$i]['locality'] = $loc;
+            $changed = true;
+        }
+        if (empty($item['slug'])) {
+            $items[$i]['slug'] = unique_listing_slug(
+                ($item['title'] ?? 'room') . ' ' . $loc . ' varanasi',
+                $items,
+                (string) ($item['id'] ?? '')
+            );
+            $changed = true;
+        }
+        $items[$i]['couple_friendly'] = !empty($item['couple_friendly']);
+        $items[$i]['independent'] = !empty($item['independent']);
+    }
+    if ($changed) {
+        json_write_file('listings.json', array_values($items));
+    }
+
     usort($items, static fn(array $a, array $b) => strcmp($b['created_at'] ?? '', $a['created_at'] ?? ''));
-    return $items;
+    return $cache = $items;
 }
 
 function save_all_listings(array $listings): bool
@@ -96,6 +153,16 @@ function find_listing(string $id): ?array
 {
     foreach (get_all_listings() as $item) {
         if (($item['id'] ?? '') === $id) {
+            return $item;
+        }
+    }
+    return null;
+}
+
+function find_listing_by_slug(string $slug): ?array
+{
+    foreach (get_all_listings() as $item) {
+        if (($item['slug'] ?? '') === $slug) {
             return $item;
         }
     }
@@ -115,22 +182,12 @@ function filter_listings(array $filters): array
     $maxRent = (int) ($filters['max_rent'] ?? 0);
     $amenity = trim((string) ($filters['amenity'] ?? ''));
     $verifiedOnly = !empty($filters['verified']);
-    $availableOnly = !isset($filters['include_occupied']) || !$filters['include_occupied'];
     $sort = trim((string) ($filters['sort'] ?? 'newest'));
 
     $filtered = array_filter($listings, static function (array $item) use (
-        $q,
-        $locality,
-        $type,
-        $tenant,
-        $furnishing,
-        $minRent,
-        $maxRent,
-        $amenity,
-        $verifiedOnly,
-        $availableOnly
+        $q, $locality, $type, $tenant, $furnishing, $minRent, $maxRent, $amenity, $verifiedOnly
     ): bool {
-        if ($availableOnly && ($item['availability'] ?? 'Available') !== 'Available') {
+        if (($item['availability'] ?? 'Available') !== 'Available') {
             return false;
         }
         if ($locality !== '' && strcasecmp((string) ($item['locality'] ?? ''), $locality) !== 0) {
@@ -158,11 +215,8 @@ function filter_listings(array $filters): array
         if ($verifiedOnly && empty($item['verified'])) {
             return false;
         }
-        if ($amenity !== '') {
-            $amenities = $item['amenities'] ?? [];
-            if (!in_array($amenity, $amenities, true)) {
-                return false;
-            }
+        if ($amenity !== '' && !in_array($amenity, $item['amenities'] ?? [], true)) {
+            return false;
         }
         if ($q !== '') {
             $haystack = strtolower(implode(' ', [
@@ -196,19 +250,14 @@ function filter_listings(array $filters): array
     return $filtered;
 }
 
+/** Live listing counts + min rent per locality name. */
 function get_locality_stats(): array
 {
-    $listings = get_all_listings();
     $stats = [];
-    foreach (VARANASI_LOCALITIES as $name => $meta) {
-        $stats[$name] = [
-            'count' => 0,
-            'min_rent' => null,
-            'meta' => $meta,
-        ];
+    foreach (LOCALITIES as $key => $name) {
+        $stats[$name] = ['key' => $key, 'count' => 0, 'min_rent' => null];
     }
-
-    foreach ($listings as $item) {
+    foreach (get_all_listings() as $item) {
         if (($item['availability'] ?? 'Available') !== 'Available') {
             continue;
         }
@@ -222,7 +271,6 @@ function get_locality_stats(): array
             $stats[$loc]['min_rent'] = $rent;
         }
     }
-
     return $stats;
 }
 

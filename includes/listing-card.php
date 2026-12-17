@@ -1,16 +1,19 @@
 <?php
 /**
  * Shared property listing card partial. Expects $room array.
+ * Optional: $headingTag ('h3' default)
  */
-$roomId = (string) ($room['id'] ?? '');
+$cardUrl = room_url($room);
 $images = $room['images'] ?? [];
-$thumb = $images[0] ?? 'assets/images/room-bhu-lanka.jpg';
-$detailUrl = base_prefix() . 'room.php?id=' . urlencode($roomId);
-$waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' . ($room['locality'] ?? 'Varanasi') . ' (' . format_inr($room['rent'] ?? 0) . '/month). Is it available for a visit?';
+$mainImg = $images[0] ?? 'assets/images/single-room-for-rent-varanasi.jpg';
+$thumb = thumb_path($mainImg);
+$tag = $headingTag ?? 'h3';
+$altText = ($room['property_type'] ?? 'Room') . ' for rent in ' . ($room['locality'] ?? 'Varanasi') . ', Varanasi – ' . ($room['title'] ?? '');
+$waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' . ($room['locality'] ?? 'Varanasi') . ' (' . format_inr($room['rent'] ?? 0) . '/month). Is it available for a visit? ' . absolute_url($cardUrl);
 ?>
 <article class="room-card">
-    <a href="<?= e($detailUrl) ?>" class="room-thumb">
-        <img src="<?= e(asset_url($thumb)) ?>" alt="<?= e($room['title'] ?? 'Room in Varanasi') ?>" loading="lazy">
+    <a href="<?= e($cardUrl) ?>" class="room-thumb" tabindex="-1" aria-hidden="true">
+        <img src="<?= e(asset_url($thumb)) ?>"<?= img_dim_attrs($thumb) ?> alt="<?= e($altText) ?>" loading="lazy" decoding="async">
         <div class="room-badges-top">
             <?php if (!empty($room['verified'])): ?>
                 <span class="badge badge-verified">✓ Verified</span>
@@ -22,13 +25,13 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
 
     <div class="room-body">
         <div class="room-meta-row">
-            <span class="room-locality">📍 <?= e($room['locality'] ?? 'Varanasi') ?></span>
+            <a class="room-locality" href="<?= e(locality_url((string) ($room['locality'] ?? ''))) ?>">📍 <?= e($room['locality'] ?? 'Varanasi') ?></a>
             <span class="room-furnish"><?= e($room['furnishing'] ?? 'Semi-Furnished') ?></span>
         </div>
 
-        <h3 class="room-title">
-            <a href="<?= e($detailUrl) ?>"><?= e($room['title'] ?? '') ?></a>
-        </h3>
+        <<?= $tag ?> class="room-title">
+            <a href="<?= e($cardUrl) ?>"><?= e($room['title'] ?? '') ?></a>
+        </<?= $tag ?>>
 
         <p class="room-landmark"><?= e($room['landmark'] ?? '') ?></p>
 
@@ -48,8 +51,8 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
                 <small>Deposit: <?= e(format_inr($room['deposit'] ?? 0)) ?></small>
             </div>
             <div class="room-actions">
-                <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener" class="btn-icon-wa" title="WhatsApp Owner">💬</a>
-                <a href="<?= e($detailUrl) ?>" class="btn btn-outline btn-sm">Details →</a>
+                <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn-icon-wa" title="WhatsApp about this room" aria-label="WhatsApp about this room">💬</a>
+                <a href="<?= e($cardUrl) ?>" class="btn btn-outline btn-sm">View Details</a>
             </div>
         </div>
     </div>

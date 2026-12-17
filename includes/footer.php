@@ -1,57 +1,54 @@
-<?php
-$prefix = base_prefix();
-?>
+</main>
 <footer class="site-footer">
     <div class="container footer-grid">
         <div class="footer-col">
-            <a href="<?= e($prefix . 'index.php') ?>" class="brand brand-footer">
+            <a href="<?= e(url('/')) ?>" class="brand brand-footer">
                 <span class="brand-mark" aria-hidden="true">🏠</span>
                 <span class="brand-text">
                     <strong><?= e(SITE_NAME) ?></strong>
-                    <small>Rooms, PGs &amp; Flats in Kashi</small>
+                    <small>Rooms, PGs &amp; Flats in Varanasi</small>
                 </span>
             </a>
             <p class="footer-desc">
-                Trusted rental discovery across Varanasi — helping BHU students, coaching aspirants, families, and working professionals find clean, verified stays without hassle.
+                Room Rent Varanasi helps BHU students, coaching aspirants, working professionals and families find clean, verified rooms and flats for rent across Banaras – with direct owner contact.
             </p>
-            <div class="footer-badges">
-                <span class="pill-dark">✓ Verified Owners</span>
-                <span class="pill-dark">✓ Direct Visit Booking</span>
-            </div>
-        </div>
-
-        <div class="footer-col">
-            <h4>Popular Localities</h4>
-            <ul class="footer-links">
-                <li><a href="<?= e($prefix . 'listings.php?locality=' . urlencode('BHU Lanka')) ?>">Rooms Near BHU Lanka</a></li>
-                <li><a href="<?= e($prefix . 'listings.php?locality=' . urlencode('Assi Ghat')) ?>">Studios Near Assi Ghat</a></li>
-                <li><a href="<?= e($prefix . 'listings.php?locality=' . urlencode('Durgakund')) ?>">Girls &amp; Boys PG Durgakund</a></li>
-                <li><a href="<?= e($prefix . 'listings.php?locality=' . urlencode('Sigra')) ?>">1 BHK Flats in Sigra</a></li>
-                <li><a href="<?= e($prefix . 'listings.php?locality=' . urlencode('Mahmoorganj')) ?>">Family Flats Mahmoorganj</a></li>
-                <li><a href="<?= e($prefix . 'listings.php?locality=' . urlencode('Ravindrapuri')) ?>">Flats in Ravindrapuri</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Quick Links</h4>
-            <ul class="footer-links">
-                <li><a href="<?= e($prefix . 'listings.php') ?>">All Available Properties</a></li>
-                <li><a href="<?= e($prefix . 'areas.php') ?>">Varanasi Rent &amp; Area Guide</a></li>
-                <li><a href="<?= e($prefix . 'post-property.php') ?>">List Your Property (Free)</a></li>
-                <li><a href="<?= e($prefix . 'contact.php') ?>">Request Custom Room</a></li>
-                <li><a href="<?= e($prefix . 'admin/login.php') ?>">Admin Dashboard</a></li>
-            </ul>
-        </div>
-
-        <div class="footer-col">
-            <h4>Varanasi Support Desk</h4>
             <ul class="footer-contact">
                 <li>📍 <?= e(OFFICE_ADDRESS) ?></li>
-                <li>📞 <a href="tel:<?= e(CONTACT_PHONE_RAW) ?>"><?= e(CONTACT_PHONE_DISPLAY) ?></a></li>
+                <li>📞 <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>"><?= e(CONTACT_PHONE_DISPLAY) ?></a></li>
                 <li>✉️ <a href="mailto:<?= e(CONTACT_EMAIL) ?>"><?= e(CONTACT_EMAIL) ?></a></li>
                 <li>🕒 <?= e(OFFICE_HOURS) ?></li>
             </ul>
-            <a class="btn btn-whatsapp btn-sm" style="margin-top: 12px;" href="<?= e(whatsapp_link('Namaste! Room Rent Varanasi se room details chahiye.')) ?>" target="_blank" rel="noopener">
+        </div>
+
+        <div class="footer-col">
+            <h2 class="footer-title">Room for Rent by Area</h2>
+            <ul class="footer-links footer-links-2col">
+                <?php foreach (seo_locality_pages() as $key => $lp): ?>
+                    <li><a href="<?= e(landing_url($key)) ?>">Room in <?= e($lp['name']) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h2 class="footer-title">Popular Searches</h2>
+            <ul class="footer-links">
+                <?php foreach (seo_intent_pages() as $key => $ip): ?>
+                    <li><a href="<?= e(landing_url($key)) ?>"><?= e($ip['h1']) ?></a></li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h2 class="footer-title">Quick Links</h2>
+            <ul class="footer-links">
+                <li><a href="<?= e(url('/rooms/')) ?>">All Rooms for Rent in Varanasi</a></li>
+                <li><a href="<?= e(url('/varanasi-areas/')) ?>">Varanasi Area &amp; Rent Guide</a></li>
+                <li><a href="<?= e(url('/post-property/')) ?>">List Your Room (Free)</a></li>
+                <li><a href="<?= e(url('/about-us/')) ?>">About Us</a></li>
+                <li><a href="<?= e(url('/contact/')) ?>">Contact Us</a></li>
+                <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a></li>
+            </ul>
+            <a class="btn btn-whatsapp btn-sm" style="margin-top: 14px;" href="<?= e(whatsapp_link('Namaste! Room Rent Varanasi se room details chahiye.')) ?>" target="_blank" rel="noopener nofollow">
                 💬 Chat on WhatsApp
             </a>
         </div>
@@ -59,17 +56,17 @@ $prefix = base_prefix();
 
     <div class="footer-bottom">
         <div class="container footer-bottom-inner">
-            <span>&copy; <?= date('Y') ?> <?= e(SITE_NAME) ?>. Built with HTML5 &amp; PHP 8.</span>
-            <span>Made for Kashi Residents, Students &amp; Property Owners</span>
+            <span>&copy; <?= date('Y') ?> <?= e(SITE_NAME) ?>. All rights reserved.</span>
+            <span>Room rent in Varanasi (Banaras), Uttar Pradesh</span>
         </div>
     </div>
 </footer>
 
-<a class="floating-whatsapp" href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room/flat rent par chahiye.')) ?>" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
-    <span>💬</span>
+<a class="floating-whatsapp" href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room/flat rent par chahiye.')) ?>" target="_blank" rel="noopener nofollow" aria-label="Chat on WhatsApp">
+    <span aria-hidden="true">💬</span>
     <span class="wa-label">WhatsApp</span>
 </a>
 
-<script src="<?= e($prefix . 'assets/js/app.js') ?>"></script>
+<script src="<?= e(asset_url('assets/js/app.js')) ?>?v=3" defer></script>
 </body>
 </html>

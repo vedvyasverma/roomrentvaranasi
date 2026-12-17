@@ -1,6 +1,5 @@
 <?php
-require_once __DIR__ . '/../config.php';
-require_once __DIR__ . '/../includes/helpers.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 unset($_SESSION['admin_logged_in'], $_SESSION['admin_user']);
 session_regenerate_id(true);

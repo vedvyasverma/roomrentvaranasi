@@ -15,6 +15,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const item = btn.closest('.faq-item');
             if (!item) return;
             const isOpen = item.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
             const sign = btn.querySelector('.faq-sign');
             if (sign) sign.textContent = isOpen ? '−' : '+';
         });
