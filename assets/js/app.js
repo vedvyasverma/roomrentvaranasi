@@ -64,15 +64,47 @@ document.addEventListener('DOMContentLoaded', () => {
         requestAnimationFrame(step);
     });
 
-    // Mobile navigation toggle
+    // Mobile navigation drawer & expandable Areas submenu
     const navToggle = document.querySelector('[data-nav-toggle]');
     const mainNav = document.querySelector('[data-main-nav]');
     if (navToggle && mainNav) {
-        navToggle.addEventListener('click', () => {
+        const closeMenu = () => {
+            mainNav.classList.remove('open');
+            navToggle.setAttribute('aria-expanded', 'false');
+            navToggle.setAttribute('aria-label', 'Open menu');
+        };
+
+        navToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
             const isOpen = mainNav.classList.toggle('open');
             navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!mainNav.classList.contains('open')) return;
+            if (!mainNav.contains(e.target) && !navToggle.contains(e.target)) {
+                closeMenu();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && mainNav.classList.contains('open')) {
+                closeMenu();
+            }
         });
     }
+
+    document.querySelectorAll('[data-subnav-toggle]').forEach((subBtn) => {
+        subBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            const drop = subBtn.closest('[data-nav-dropdown]');
+            if (!drop) return;
+            const isOpen = drop.classList.toggle('open');
+            subBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    });
 
     // FAQ accordion (chevron rotation handled by CSS .faq-item.open)
     document.querySelectorAll('.faq-btn').forEach((btn) => {

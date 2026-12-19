@@ -68,6 +68,6 @@
     <span class="wa-label">WhatsApp</span>
 </a>
 
-<script src="<?= e(asset_url('assets/js/app.js')) ?>?v=10" defer></script>
+<script src="<?= e(asset_url('assets/js/app.js')) ?>?v=11" defer></script>
 </body>
 </html>

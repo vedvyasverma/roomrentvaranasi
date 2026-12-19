@@ -49,24 +49,10 @@ require ROOT_DIR . '/includes/header.php';
 <section class="hero hero-skyline">
     <div class="container hero-skyline-inner">
         <div class="hero-copy">
-            <span class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span><span data-count="<?= (int) $totalAvailable ?>"><?= (int) $totalAvailable ?></span>+ verified flats &amp; rooms across Banaras from <?= e(format_inr($minRentAll)) ?>/mo</span></span>
             <h1>Flats &amp; Rooms for Rent in <span class="highlight">Varanasi</span></h1>
-            <p class="hero-sub">
-                Direct owner flats, apartments &amp; independent rooms across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Sarnath &amp; Chandmari.
-            </p>
         </div>
 
         <div class="search-box hero-search-pill">
-            <div class="search-pill-mascot" aria-hidden="true">
-                <svg viewBox="0 0 80 120" width="56" height="84" fill="none">
-                    <path d="M52 14c-8.5 0-15.5 6.8-15.5 15.2 0 11 15.5 26.8 15.5 26.8s15.5-15.8 15.5-26.8C67.5 20.8 60.5 14 52 14Z" fill="#E7F6F8" stroke="#3CB7C6" stroke-width="2.5"/>
-                    <circle cx="52" cy="29" r="5.5" fill="#FFEA00" stroke="#1E547A" stroke-width="2"/>
-                    <circle cx="30" cy="40" r="8" fill="#1E293B"/>
-                    <path d="M18 68c0-10 6-16 14-16s14 6 14 16v14H18V68Z" fill="#255B82"/>
-                    <path d="M22 82l-8 24h10l6-18 8 18h10l-8-24H22Z" fill="#0F172A"/>
-                    <rect x="33" y="56" width="14" height="9" rx="2" fill="#3CB7C6"/>
-                </svg>
-            </div>
             <form action="<?= e(url('/rooms/')) ?>" method="get" class="search-form-grid" role="search">
                 <div class="field">
                     <label for="home-locality">Location</label>

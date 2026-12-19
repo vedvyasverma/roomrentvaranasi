@@ -42,7 +42,7 @@ if (!empty($seo['breadcrumbs'])) {
     <?php if (!empty($seo['preload_image'])): ?>
         <link rel="preload" as="image" href="<?= e(asset_url($seo['preload_image'])) ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=10">
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=12">
     <?php foreach ($schemas as $schema): ?>
         <?= json_ld($schema) . "\n" ?>
     <?php endforeach; ?>
@@ -51,7 +51,7 @@ if (!empty($seo['breadcrumbs'])) {
 <div class="topbar">
     <div class="container topbar-inner">
         <div class="topbar-left">
-            <span class="icon-row"><?= icon('map-pin') ?> Flats &amp; rooms for rent in Varanasi – Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer &amp; more</span>
+            <span class="icon-row"><?= icon('map-pin') ?> Flats &amp; rooms for rent in Varanasi</span>
         </div>
         <div class="topbar-right">
             <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>" class="icon-row"><?= icon('phone') ?> <?= e(CONTACT_PHONE_DISPLAY) ?></a>
@@ -71,15 +71,19 @@ if (!empty($seo['breadcrumbs'])) {
             </span>
         </a>
 
-        <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" data-nav-toggle>
-            <span></span><span></span><span></span>
+        <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav" data-nav-toggle>
+            <?= icon('menu', 'nav-icon-menu') ?>
+            <?= icon('x', 'nav-icon-close') ?>
         </button>
 
-        <nav class="main-nav" data-main-nav aria-label="Main navigation">
+        <nav class="main-nav" id="mainNav" data-main-nav aria-label="Main navigation">
             <a href="<?= e(url('/')) ?>" class="<?= nav_class('/') ?>">Home</a>
             <a href="<?= e(url('/rooms/')) ?>" class="<?= nav_class('/rooms/') ?>">All Rooms</a>
-            <div class="nav-dropdown">
-                <a href="<?= e(url('/varanasi-areas/')) ?>" class="<?= nav_class('/varanasi-areas/') ?> nav-drop-trigger">Areas <?= icon('chevron-down') ?></a>
+            <div class="nav-dropdown" data-nav-dropdown>
+                <div class="nav-drop-head">
+                    <a href="<?= e(url('/varanasi-areas/')) ?>" class="<?= nav_class('/varanasi-areas/') ?> nav-drop-trigger">Areas <span class="nav-drop-caret" aria-hidden="true"><?= icon('chevron-down') ?></span></a>
+                    <button type="button" class="nav-sub-toggle" aria-label="Show areas submenu" aria-expanded="false" data-subnav-toggle><?= icon('chevron-down') ?></button>
+                </div>
                 <div class="nav-dropdown-menu">
                     <?php foreach (active_locality_pages() as $key => $lp): ?>
                         <a href="<?= e(landing_url($key)) ?>"><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat for Rent in ' . $lp['name'] : 'Room for Rent in ' . $lp['name']) ?></a>
@@ -91,6 +95,10 @@ if (!empty($seo['breadcrumbs'])) {
             <a href="<?= e(url('/blog/')) ?>" class="<?= nav_class('/blog/') ?>">Blog</a>
             <a href="<?= e(url('/contact/')) ?>" class="<?= nav_class('/contact/') ?>">Contact</a>
             <a href="<?= e(url('/post-property/')) ?>" class="btn btn-primary btn-sm nav-cta">+ List Your Room</a>
+            <div class="nav-mobile-contact">
+                <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>" class="btn btn-outline btn-sm"><?= icon('phone') ?> Call Now</a>
+                <a href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room/flat rent par chahiye.')) ?>" target="_blank" rel="noopener nofollow" class="btn btn-whatsapp btn-sm"><?= icon('whatsapp') ?> WhatsApp</a>
+            </div>
         </nav>
     </div>
 </header>
