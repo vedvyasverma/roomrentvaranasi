@@ -55,6 +55,11 @@
             <a class="btn btn-whatsapp btn-sm" style="margin-top: 14px;" href="<?= e(whatsapp_link('Namaste! Room Rent Varanasi se room details chahiye.')) ?>" target="_blank" rel="noopener nofollow">
                 <?= icon('whatsapp') ?> Chat on WhatsApp
             </a>
+            <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>
+                <a class="btn btn-google-review btn-sm" style="margin-top: 8px;" href="<?= e(GMB_REVIEW_URL) ?>" target="_blank" rel="noopener nofollow">
+                    <?= icon('star') ?> Review Us on Google
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 

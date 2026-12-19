@@ -119,6 +119,9 @@ require ROOT_DIR . '/includes/header.php';
             </ul>
             <a href="<?= e(whatsapp_link('Namaste! Mujhe Varanasi me room/flat chahiye.')) ?>" target="_blank" rel="noopener nofollow" class="btn btn-whatsapp btn-block"><?= icon('whatsapp') ?> WhatsApp Us</a>
             <a href="<?= e(url('/post-property/')) ?>" class="btn btn-outline btn-block" style="margin-top:8px;"><?= icon('home') ?> List a Room</a>
+            <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>
+                <a href="<?= e(GMB_REVIEW_URL) ?>" target="_blank" rel="noopener nofollow" class="btn btn-google-review btn-block" style="margin-top:8px;"><?= icon('star') ?> Rate Us on Google</a>
+            <?php endif; ?>
         </aside>
     </div>
 </section>

@@ -44,6 +44,7 @@ define('OFFICE_ADDRESS', OFFICE_STREET . ', ' . OFFICE_CITY . ', ' . OFFICE_REGI
 define('OFFICE_HOURS', 'Mon - Sun: 9:00 AM - 8:00 PM');
 define('OFFICE_GEO_LAT', '25.2770');
 define('OFFICE_GEO_LNG', '82.9990');
+define('GMB_REVIEW_URL', 'https://share.google/ONHSrKbuK4qGXbauM');
 
 // Paths
 define('ROOT_DIR', __DIR__);

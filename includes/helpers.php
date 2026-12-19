@@ -271,7 +271,7 @@ function faq_schema(array $faqs): array
 
 function organization_schema(): array
 {
-    return [
+    $org = [
         '@context' => 'https://schema.org',
         '@type' => 'RealEstateAgent',
         '@id' => absolute_url('/') . '#organization',
@@ -279,10 +279,10 @@ function organization_schema(): array
         'url' => absolute_url('/'),
         'logo' => absolute_url('assets/images/logo.svg'),
         'image' => absolute_url('assets/images/varanasi-room-rent-hero.jpg'),
-        'description' => 'Room Rent Varanasi helps students, working professionals and families find verified rooms, PGs and flats for rent across Varanasi.',
+        'description' => 'Room Rent Varanasi offers verified flats, houses, single rooms and PGs for rent across Varanasi (Banaras) with direct call and WhatsApp support.',
         'telephone' => CONTACT_PHONE_RAW,
         'email' => CONTACT_EMAIL,
-        'priceRange' => '₹3,000 – ₹25,000 per month',
+        'priceRange' => '₹7,000 – ₹55,000 per month',
         'address' => [
             '@type' => 'PostalAddress',
             'streetAddress' => OFFICE_STREET,
@@ -301,6 +301,93 @@ function organization_schema(): array
             'name' => 'Varanasi',
         ],
         'openingHours' => 'Mo-Su 09:00-20:00',
+    ];
+    if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== '') {
+        $org['hasMap'] = GMB_REVIEW_URL;
+        $org['sameAs'] = [GMB_REVIEW_URL];
+    }
+    return $org;
+}
+
+function homepage_portal_schemas(array $featuredRooms): array
+{
+    $homeUrl = absolute_url('/');
+    $importantPages = [
+        ['Browse All Flats, Houses & Rooms', '/rooms/'],
+        ['Varanasi Locality & Rent Guide', '/varanasi-areas/'],
+        ['Flats for Rent in Shivpur Varanasi', '/flat-for-rent-in-shivpur-varanasi/'],
+        ['Rooms for Rent in Pandeypur Varanasi', '/room-for-rent-in-pandeypur-varanasi/'],
+        ['Flats for Rent in Pahadiya Varanasi', '/flat-for-rent-in-pahadiya-varanasi/'],
+        ['Flats for Rent in Basahi Varanasi', '/flat-for-rent-in-basahi-varanasi/'],
+        ['1 BHK Flats for Rent in Varanasi', '/1bhk-flat-for-rent-in-varanasi/'],
+        ['2 BHK Flats for Rent in Varanasi', '/2bhk-flat-for-rent-in-varanasi/'],
+        ['3 BHK Flats for Rent in Varanasi', '/3bhk-flat-for-rent-in-varanasi/'],
+        ['Independent Houses for Rent in Varanasi', '/independent-house-for-rent-in-varanasi/'],
+        ['Varanasi Rental Blog & Guides', '/blog/'],
+        ['List Your Room or Flat Free', '/post-property/'],
+        ['About Room Rent Varanasi', '/about-us/'],
+        ['Contact Varanasi Desk', '/contact/'],
+        ['Privacy Policy', '/privacy-policy/'],
+        ['Listing Disclaimer', '/disclaimer/'],
+        ['Terms & Conditions', '/terms-and-conditions/'],
+    ];
+
+    $navItems = [];
+    $hasParts = [];
+    foreach ($importantPages as $i => $item) {
+        $u = absolute_url($item[1]);
+        $navItems[] = [
+            '@type' => 'SiteNavigationElement',
+            'position' => $i + 1,
+            'name' => $item[0],
+            'url' => $u,
+        ];
+        $hasParts[] = [
+            '@type' => 'WebPage',
+            'name' => $item[0],
+            'url' => $u,
+        ];
+    }
+
+    return [
+        organization_schema(),
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'WebSite',
+            '@id' => $homeUrl . '#website',
+            'name' => SITE_NAME,
+            'alternateName' => [
+                'Room Rent in Varanasi',
+                'Flat, House, Room & PG for Rent in Varanasi',
+            ],
+            'url' => $homeUrl,
+            'inLanguage' => 'en-IN',
+            'publisher' => ['@id' => $homeUrl . '#organization'],
+            'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => absolute_url('/rooms/') . '?q={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+            ],
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'CollectionPage',
+            '@id' => $homeUrl . '#webpage',
+            'name' => 'Room Rent Varanasi – Flat, House, Room & PG for Rent in Banaras',
+            'url' => $homeUrl,
+            'description' => 'Find verified flats, independent houses, rooms and PGs for rent in Varanasi across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur and Bhojubeer.',
+            'isPartOf' => ['@id' => $homeUrl . '#website'],
+            'about' => ['@id' => $homeUrl . '#organization'],
+            'hasPart' => $hasParts,
+        ],
+        [
+            '@context' => 'https://schema.org',
+            '@type' => 'ItemList',
+            'name' => 'Essential Pages – Room Rent Varanasi',
+            'numberOfItems' => count($navItems),
+            'itemListElement' => $navItems,
+        ],
+        item_list_schema($featuredRooms, 'Featured Flats, Houses & Rooms for Rent in Varanasi'),
     ];
 }
 

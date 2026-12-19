@@ -2888,7 +2888,7 @@ table.data-table tbody tr:hover {
 }
 
 .hero-skyline-art {
-    margin-top: -26px;
+    margin-top: 6px;
     line-height: 0;
     pointer-events: none;
 }
@@ -3525,5 +3525,277 @@ html.js-anim .reveal-item.is-visible {
     html.js-anim .reveal-item {
         opacity: 1 !important;
         transform: none !important;
+    }
+}
+
+/* =========================================================
+   Mobile 1-by-1 Left-Photo Room Cards, Call+WA & GMB UI (v13)
+   ========================================================= */
+
+.benefits-cta-wrap {
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn-google-review {
+    background: #FFFBEB;
+    border: 1.5px solid #FCD34D;
+    color: #92400E;
+}
+
+.btn-google-review .icon {
+    color: #F59E0B;
+    fill: #F59E0B;
+}
+
+.btn-google-review:hover {
+    background: #FEF3C7;
+    border-color: #F59E0B;
+    color: #78350F;
+    transform: translateY(-2px);
+}
+
+.btn-call {
+    background: #FFFFFF;
+    border: 1.5px solid #0EA5B7;
+    color: #0B7D8C;
+}
+
+.btn-call:hover {
+    background: #E7F6F8;
+    border-color: #0B7D8C;
+    color: #085E69;
+    transform: translateY(-1px);
+}
+
+.btn-wa-pill {
+    background: var(--wa);
+    border: 1.5px solid var(--wa);
+    color: #FFFFFF;
+}
+
+.btn-wa-pill:hover {
+    background: var(--wa-dark);
+    border-color: var(--wa-dark);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+
+.room-footer {
+    flex-wrap: wrap;
+    gap: 8px 10px;
+}
+
+.room-price {
+    display: block;
+    color: inherit;
+    min-width: 0;
+}
+
+.room-price-main {
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+}
+
+.room-detail-link {
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+.room-price:hover .room-detail-link,
+.room-landmark-link:hover {
+    text-decoration: underline;
+    color: var(--accent-dark);
+}
+
+.room-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.room-actions .btn-sm {
+    padding: 7px 11px;
+    font-size: 0.81rem;
+    gap: 5px;
+    border-radius: 9px;
+}
+
+.listings-layout .room-card:not(.blog-card) .room-footer {
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 980px) {
+    .rooms-grid,
+    .rooms-grid-auto {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 14px !important;
+    }
+
+    .room-card:not(.blog-card) {
+        display: grid !important;
+        grid-template-columns: 148px minmax(0, 1fr) !important;
+        align-items: stretch;
+    }
+
+    .room-card:not(.blog-card) .room-thumb {
+        width: 100% !important;
+        min-width: 0;
+        height: 100% !important;
+        min-height: 175px;
+        aspect-ratio: auto !important;
+    }
+
+    .room-card:not(.blog-card) .room-body {
+        padding: 13px 15px !important;
+        min-width: 0;
+    }
+
+    .blog-card .room-thumb {
+        aspect-ratio: 16 / 10 !important;
+    }
+}
+
+@media (max-width: 720px) {
+    .section {
+        padding: 38px 0;
+    }
+
+    .section-header {
+        margin-bottom: 18px;
+    }
+
+    .locality-circles-strip {
+        padding: 18px 0;
+    }
+
+    .quick-pills-centered {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 8px;
+        margin-top: 14px;
+        padding: 4px 2px 8px;
+        scrollbar-width: none;
+    }
+
+    .quick-pills-centered::-webkit-scrollbar {
+        display: none;
+    }
+
+    .quick-pills-centered span,
+    .quick-pills-centered a {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .quick-pills-centered a {
+        font-size: 0.8rem;
+        padding: 6px 13px;
+    }
+
+    .hero-skyline-art {
+        margin-top: 8px;
+    }
+
+    .room-card:not(.blog-card) {
+        grid-template-columns: 126px minmax(0, 1fr) !important;
+    }
+
+    .room-card:not(.blog-card) .room-body {
+        padding: 11px 12px !important;
+    }
+
+    .room-card:not(.blog-card) .room-title {
+        font-size: 0.92rem;
+        line-height: 1.3;
+        margin-bottom: 3px;
+    }
+
+    .room-card:not(.blog-card) .room-landmark {
+        font-size: 0.77rem;
+        margin-bottom: 7px;
+    }
+
+    .room-card:not(.blog-card) .room-amenities {
+        gap: 4px;
+        margin-bottom: 9px;
+    }
+
+    .room-card:not(.blog-card) .room-amenities .chip {
+        font-size: 0.69rem;
+        padding: 2px 7px;
+    }
+
+    .room-card:not(.blog-card) .room-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        padding-top: 8px;
+    }
+
+    .room-card:not(.blog-card) .room-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+        width: 100%;
+    }
+
+    .room-card:not(.blog-card) .room-actions .btn-sm {
+        width: 100%;
+        justify-content: center;
+        padding: 7px 8px;
+        font-size: 0.78rem;
+    }
+
+    .areas-grid-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+    }
+
+    .area-card-compact {
+        padding: 13px !important;
+        gap: 6px;
+    }
+
+    .area-card-compact h3 {
+        font-size: 0.92rem;
+    }
+
+    .benefits-grid,
+    .intent-grid {
+        grid-template-columns: minmax(0, 1fr) !important;
+        gap: 12px !important;
+    }
+
+    .benefit-card {
+        padding: 16px;
+        gap: 14px;
+    }
+
+    .benefit-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+    }
+
+    .cta-banner {
+        padding: 26px 20px;
+    }
+}
+
+@media (max-width: 420px) {
+    .room-card:not(.blog-card) {
+        grid-template-columns: 114px minmax(0, 1fr) !important;
+    }
+
+    .room-card:not(.blog-card) .room-actions .btn-sm {
+        font-size: 0.75rem;
+        padding: 7px 5px;
+        gap: 4px;
     }
 }

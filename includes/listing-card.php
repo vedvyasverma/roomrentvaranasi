@@ -20,7 +20,7 @@ if (empty($chips)) {
 }
 ?>
 <article class="room-card" data-property-card data-type="<?= e($room['property_type'] ?? '') ?>" data-rent="<?= (int) ($room['rent'] ?? 0) ?>">
-    <a href="<?= e($cardUrl) ?>" class="room-thumb" tabindex="-1" aria-hidden="true">
+    <a href="<?= e($cardUrl) ?>" class="room-thumb" aria-label="View details of <?= e($room['title'] ?? 'property') ?>">
         <img src="<?= e(asset_url($thumb)) ?>"<?= img_dim_attrs($thumb) ?> alt="<?= e($altText) ?>" loading="lazy" decoding="async">
         <div class="room-badges-top">
             <?php if (!empty($room['verified'])): ?>
@@ -43,7 +43,7 @@ if (empty($chips)) {
             <a href="<?= e($cardUrl) ?>"><?= e($room['title'] ?? '') ?></a>
         </<?= $tag ?>>
 
-        <p class="room-landmark"><?= e($room['landmark'] ?? '') ?></p>
+        <p class="room-landmark"><a href="<?= e($cardUrl) ?>" class="room-landmark-link"><?= e($room['landmark'] ?? '') ?></a></p>
 
         <div class="room-amenities">
             <?php foreach ($chips as $am): ?>
@@ -55,14 +55,16 @@ if (empty($chips)) {
         </div>
 
         <div class="room-footer">
-            <div class="room-price">
-                <strong><?= e(format_inr($room['rent'] ?? 0)) ?></strong>
-                <span>/month</span>
-                <small><?= !empty($room['deposit']) ? 'Deposit: ' . e(format_inr($room['deposit'])) : 'Deposit: Ask owner' ?></small>
-            </div>
+            <a href="<?= e($cardUrl) ?>" class="room-price">
+                <div class="room-price-main">
+                    <strong><?= e(format_inr($room['rent'] ?? 0)) ?></strong>
+                    <span>/month</span>
+                </div>
+                <small><?= !empty($room['deposit']) ? 'Deposit: ' . e(format_inr($room['deposit'])) : 'Deposit: Ask owner' ?> &middot; <span class="room-detail-link">Details &rsaquo;</span></small>
+            </a>
             <div class="room-actions">
-                <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn-icon-wa" title="WhatsApp about this room" aria-label="WhatsApp about this room"><?= icon('whatsapp') ?></a>
-                <a href="<?= e($cardUrl) ?>" class="btn btn-outline btn-sm">View Details</a>
+                <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>" class="btn btn-call btn-sm" aria-label="Call about <?= e($room['title'] ?? 'this room') ?>"><?= icon('phone') ?> Call</a>
+                <a href="<?= e(whatsapp_link($waMsg)) ?>" target="_blank" rel="noopener nofollow" class="btn btn-wa-pill btn-sm" aria-label="WhatsApp about <?= e($room['title'] ?? 'this room') ?>"><?= icon('whatsapp') ?> WhatsApp</a>
             </div>
         </div>
     </div>

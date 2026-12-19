@@ -21,27 +21,11 @@ $homeFaqs = [
 ];
 
 $seo = [
-    'title' => 'Room Rent Varanasi – Flats & Rooms for Rent in Banaras',
-    'description' => 'Flats & rooms for rent in Varanasi from ' . format_inr($minRentAll) . '/month. Browse 1, 2, 3 & 4 BHK flats in Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur & Bhojubeer.',
+    'title' => 'Room Rent Varanasi – Flat, House, Room & PG for Rent in Banaras',
+    'description' => 'Verified flats, independent houses, rooms & PGs for rent in Varanasi from ' . format_inr($minRentAll) . '/mo in Shivpur, Pandeypur, Pahadiya, Basahi & more.',
     'canonical' => absolute_url('/'),
     'preload_image' => 'assets/images/varanasi-skyline-hero.svg',
-    'schema' => [
-        organization_schema(),
-        [
-            '@context' => 'https://schema.org',
-            '@type' => 'WebSite',
-            'name' => SITE_NAME,
-            'url' => absolute_url('/'),
-            'inLanguage' => 'en-IN',
-            'potentialAction' => [
-                '@type' => 'SearchAction',
-                'target' => absolute_url('/rooms/') . '?q={search_term_string}',
-                'query-input' => 'required name=search_term_string',
-            ],
-        ],
-        item_list_schema($featuredRooms, 'Featured rooms for rent in Varanasi'),
-        faq_schema($homeFaqs),
-    ],
+    'schema' => array_merge(homepage_portal_schemas($featuredRooms), [faq_schema($homeFaqs)]),
 ];
 require ROOT_DIR . '/includes/header.php';
 ?>
@@ -49,7 +33,7 @@ require ROOT_DIR . '/includes/header.php';
 <section class="hero hero-skyline">
     <div class="container hero-skyline-inner">
         <div class="hero-copy">
-            <h1>Flats &amp; Rooms for Rent in <span class="highlight">Varanasi</span></h1>
+            <h1>Flats, Houses &amp; Rooms for Rent in <span class="highlight">Varanasi</span></h1>
         </div>
 
         <div class="search-box hero-search-pill">
@@ -216,6 +200,9 @@ require ROOT_DIR . '/includes/header.php';
         </div>
         <div class="benefits-cta-wrap" data-reveal>
             <a href="<?= e(url('/post-property/')) ?>" class="btn btn-outline-accent btn-lg">Lease Your Property Now →</a>
+            <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>
+                <a href="<?= e(GMB_REVIEW_URL) ?>" target="_blank" rel="noopener nofollow" class="btn btn-google-review btn-lg"><?= icon('star') ?> Review Us on Google</a>
+            <?php endif; ?>
         </div>
     </div>
 </section>
@@ -325,7 +312,12 @@ require ROOT_DIR . '/includes/header.php';
             <div class="faq-help-box">
                 <strong>Still unsure which colony fits best?</strong>
                 <span>Tell us your budget and move-in date for quick local guidance.</span>
-                <a href="<?= e(url('/contact/')) ?>" class="btn btn-primary btn-sm" style="margin-top:10px;">Ask Our Desk →</a>
+                <div class="cta-actions" style="margin-top:10px;">
+                    <a href="<?= e(url('/contact/')) ?>" class="btn btn-primary btn-sm">Ask Our Desk →</a>
+                    <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>
+                        <a href="<?= e(GMB_REVIEW_URL) ?>" target="_blank" rel="noopener nofollow" class="btn btn-google-review btn-sm"><?= icon('star') ?> Rate Us on Google</a>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
 
