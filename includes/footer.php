@@ -39,7 +39,7 @@
         </div>
 
         <div class="footer-col">
-            <h2 class="footer-title">Quick Links</h2>
+            <h2 class="footer-title">Quick Links &amp; Policies</h2>
             <ul class="footer-links">
                 <li><a href="<?= e(url('/rooms/')) ?>">All Rooms for Rent in Varanasi</a></li>
                 <li><a href="<?= e(url('/varanasi-areas/')) ?>">Varanasi Area &amp; Rent Guide</a></li>
@@ -47,7 +47,10 @@
                 <li><a href="<?= e(url('/post-property/')) ?>">List Your Room (Free)</a></li>
                 <li><a href="<?= e(url('/about-us/')) ?>">About Us</a></li>
                 <li><a href="<?= e(url('/contact/')) ?>">Contact Us</a></li>
-                <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a></li>
+                <li><a href="<?= e(url('/privacy-policy/')) ?>">Privacy Policy</a></li>
+                <li><a href="<?= e(url('/disclaimer/')) ?>">Disclaimer</a></li>
+                <li><a href="<?= e(url('/terms-and-conditions/')) ?>">Terms &amp; Conditions</a></li>
+                <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap (XML)</a> &middot; <a href="<?= e(url('/llms.txt')) ?>">llms.txt</a></li>
             </ul>
             <a class="btn btn-whatsapp btn-sm" style="margin-top: 14px;" href="<?= e(whatsapp_link('Namaste! Room Rent Varanasi se room details chahiye.')) ?>" target="_blank" rel="noopener nofollow">
                 <?= icon('whatsapp') ?> Chat on WhatsApp
@@ -58,7 +61,14 @@
     <div class="footer-bottom">
         <div class="container footer-bottom-inner">
             <span>&copy; <?= date('Y') ?> <?= e(SITE_NAME) ?>. All rights reserved.</span>
-            <span>Room rent in Varanasi (Banaras), Uttar Pradesh</span>
+            <span>
+                <a href="<?= e(url('/privacy-policy/')) ?>">Privacy Policy</a> &middot;
+                <a href="<?= e(url('/disclaimer/')) ?>">Disclaimer</a> &middot;
+                <a href="<?= e(url('/terms-and-conditions/')) ?>">Terms</a> &middot;
+                <a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a> &middot;
+                <a href="<?= e(url('/robots.txt')) ?>">Robots.txt</a> &middot;
+                <a href="<?= e(url('/llms.txt')) ?>">llms.txt</a>
+            </span>
         </div>
     </div>
 </footer>

@@ -56,6 +56,10 @@ if ($path === '/robots.txt') {
     require __DIR__ . '/pages/robots.php';
     exit;
 }
+if ($path === '/llms.txt') {
+    require __DIR__ . '/pages/llms.php';
+    exit;
+}
 
 /* ---------- Canonical URL hygiene: lowercase + trailing slash ---------- */
 if ($path !== '/') {
@@ -78,6 +82,9 @@ $routes = [
     '/post-property/' => 'post-property.php',
     '/contact/' => 'contact.php',
     '/about-us/' => 'about.php',
+    '/privacy-policy/' => 'privacy-policy.php',
+    '/disclaimer/' => 'disclaimer.php',
+    '/terms-and-conditions/' => 'terms.php',
 ];
 
 if (isset($routes[$path])) {

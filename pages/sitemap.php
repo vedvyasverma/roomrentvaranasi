@@ -35,6 +35,9 @@ foreach (get_all_listings() as $l) {
 $urls[] = ['/post-property/', $latest, 'monthly', '0.5'];
 $urls[] = ['/about-us/', $latest, 'monthly', '0.4'];
 $urls[] = ['/contact/', $latest, 'monthly', '0.4'];
+$urls[] = ['/privacy-policy/', $latest, 'monthly', '0.3'];
+$urls[] = ['/disclaimer/', $latest, 'monthly', '0.3'];
+$urls[] = ['/terms-and-conditions/', $latest, 'monthly', '0.3'];
 
 echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
 ?>

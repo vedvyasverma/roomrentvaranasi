@@ -20,16 +20,16 @@ require ROOT_DIR . '/includes/header.php';
 
 <section class="section">
     <div class="container content-narrow landing-content">
-        <p>Every year thousands of students arrive in Varanasi for BHU, Kashi Vidyapith, Sampurnanand Sanskrit University and the city's coaching centres, and many professionals and families move here for work. Most of them start the same way – walking lanes in Lanka, Durgakund or Sigra, looking for "To-Let" boards and calling numbers one by one.</p>
-        <p>Room Rent Varanasi brings those rooms online. Each listing has real photos, the monthly rent, security deposit, furnishing, house rules and the nearest landmark, so you can shortlist from your phone and only visit rooms that genuinely fit.</p>
+        <p>Every year thousands of families, working professionals, government transferees and students arrive in Varanasi looking for clean, well-connected housing. Too often, finding a flat means walking lane after lane in search of "To-Let" boards or dealing with mismatched listings.</p>
+        <p><?= e(SITE_NAME) ?> brings verified Banaras flats and independent rooms into one clear portal. Coordinated from our local desk on <?= e(OFFICE_ADDRESS) ?>, every property listing includes real room and apartment photos, transparent monthly rent, furnishing details, tenant preference and exact colony landmarks so you can shortlist from your phone before scheduling a visit.</p>
 
         <h2>What We Do</h2>
         <ul class="check-list">
-            <li>List 1–4 BHK flats, independent houses, single rooms &amp; PGs across 23 Varanasi areas</li>
-            <li>Check listing details and photos before marking them verified</li>
-            <li>Let tenants call or WhatsApp owners directly</li>
-            <li>Help owners list rooms for free and reach genuine tenants</li>
-            <li>Publish honest area guides with typical rent and local tips</li>
+            <li>List 1–4 BHK flats, 2 RK units, independent houses, duplexes &amp; single rooms across active Varanasi neighborhoods</li>
+            <li>Review property photos, colony landmarks and monthly rents before publishing verified listings</li>
+            <li>Let tenants call or WhatsApp our local desk on <?= e(CONTACT_PHONE_DISPLAY) ?> directly for live availability and site visits</li>
+            <li>Help landlords post vacant flats for free and connect with genuine families and working professionals</li>
+            <li>Publish practical Varanasi rental guides covering area comparisons, rent budgets, agreements and checklists</li>
         </ul>
 
         <h2>Areas We Cover</h2>
@@ -40,7 +40,7 @@ require ROOT_DIR . '/includes/header.php';
         </div>
 
         <h2>Renting Safely in Varanasi</h2>
-        <p>Always visit the room before paying, get a written rent agreement, ask for a receipt for the deposit, confirm the electricity rate per unit and complete police verification of tenants as required. If anything about a listing looks wrong, <a href="<?= e(url('/contact/')) ?>">contact us</a> and we will review it.</p>
+        <p>Always visit the flat or room in person before paying a token or deposit, get a written rent agreement, confirm sub-meter electricity billing and complete standard tenant verification. You can review our <a href="<?= e(url('/disclaimer/')) ?>">Disclaimer</a>, <a href="<?= e(url('/privacy-policy/')) ?>">Privacy Policy</a>, and <a href="<?= e(url('/terms-and-conditions/')) ?>">Terms &amp; Conditions</a>, or <a href="<?= e(url('/contact/')) ?>">contact us</a> anytime.</p>
     </div>
 </section>
 
