@@ -82,7 +82,34 @@ require ROOT_DIR . '/includes/header.php';
         </div>
 
         <?php if ($showRooms): ?>
-            <div class="rooms-grid">
+            <?php
+            $typeCounts = [];
+            foreach ($showRooms as $sr) {
+                $pt = (string) ($sr['property_type'] ?? 'Flat');
+                $typeCounts[$pt] = ($typeCounts[$pt] ?? 0) + 1;
+            }
+            ?>
+            <?php if (count($showRooms) > 1): ?>
+                <div class="quick-filter-bar" data-quick-filter>
+                    <div class="qf-pills" role="group" aria-label="Filter by property type">
+                        <button type="button" class="qf-pill active" data-filter-type="all">All (<?= count($showRooms) ?>)</button>
+                        <?php if (count($typeCounts) > 1): ?>
+                            <?php foreach ($typeCounts as $ptName => $ptCount): ?>
+                                <button type="button" class="qf-pill" data-filter-type="<?= e($ptName) ?>"><?= e($ptName) ?> (<?= (int) $ptCount ?>)</button>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+                    <div class="qf-sort">
+                        <label for="qf-sort-select" class="muted-sm">Sort:</label>
+                        <select id="qf-sort-select" data-sort-select>
+                            <option value="default">Featured</option>
+                            <option value="rent_asc">Rent: Low to High</option>
+                            <option value="rent_desc">Rent: High to Low</option>
+                        </select>
+                    </div>
+                </div>
+            <?php endif; ?>
+            <div class="rooms-grid" data-filter-grid>
                 <?php foreach ($showRooms as $room): ?>
                     <?php require ROOT_DIR . '/includes/listing-card.php'; ?>
                 <?php endforeach; ?>
@@ -209,10 +236,15 @@ require ROOT_DIR . '/includes/header.php';
 
 <?php if (!empty($page['faqs'])): ?>
 <section class="section">
-    <div class="container">
-        <div class="section-header">
-            <div>
-                <h2><?= $isHindi ? 'Aksar Pooche Jaane Wale Sawal' : e('FAQs – ' . ($isLocality ? 'Room for Rent in ' . $page['name'] . ', Varanasi' : $page['h1'])) ?></h2>
+    <div class="container faq-split">
+        <div class="faq-intro">
+            <span class="area-badge"><?= $isHindi ? 'FAQ' : 'Quick Answers' ?></span>
+            <h2><?= $isHindi ? 'Aksar Pooche Jaane Wale Sawal' : e('FAQs – ' . ($isLocality ? $page['name'] . ', Varanasi' : $page['name'])) ?></h2>
+            <p><?= $isHindi ? 'Kiraya, deposit aur agreement se jude zaroori sawal.' : 'Common questions on rent, deposit, connectivity, and society rules.' ?></p>
+            <div class="faq-help-box">
+                <strong><?= $isHindi ? 'Direct help chahiye?' : 'Need personalised suggestions?' ?></strong>
+                <span><?= $isHindi ? 'Apna budget aur move-in date WhatsApp karein.' : 'Share your budget and move-in date for quick local options.' ?></span>
+                <a href="<?= e(whatsapp_link('Namaste! Mujhe ' . ($isLocality ? $page['name'] . ', ' : '') . 'Varanasi me flat/room chahiye.')) ?>" class="btn btn-whatsapp btn-sm" target="_blank" rel="noopener nofollow" style="margin-top:10px;"><?= icon('whatsapp') ?> WhatsApp Help</a>
             </div>
         </div>
         <div class="faq-list">
@@ -220,7 +252,7 @@ require ROOT_DIR . '/includes/header.php';
                 <div class="faq-item <?= $i === 0 ? 'open' : '' ?>">
                     <button type="button" class="faq-btn" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>">
                         <span><?= e($faq['q']) ?></span>
-                        <span class="faq-sign" aria-hidden="true"><?= $i === 0 ? '−' : '+' ?></span>
+                        <span class="faq-sign" aria-hidden="true"><?= icon('chevron-down') ?></span>
                     </button>
                     <div class="faq-panel"><p><?= e($faq['a']) ?></p></div>
                 </div>
@@ -232,7 +264,7 @@ require ROOT_DIR . '/includes/header.php';
 
 <section class="section section-alt">
     <div class="container">
-        <h2 class="sub-heading" style="margin-top:0;"><?= $isHindi ? 'Varanasi Ke Doosre Areas Me Room' : 'Room for Rent in Other Varanasi Areas' ?></h2>
+        <h2 class="sub-heading" style="margin-top:0;"><?= $isHindi ? 'Varanasi Ke Doosre Areas Me Room' : 'Explore Other Areas &amp; Flat Types in Varanasi' ?></h2>
         <div class="link-cloud">
             <?php foreach (active_locality_pages() as $key => $lp): ?>
                 <?php if ($key === ($page['key'] ?? '')) continue; ?>
@@ -240,7 +272,7 @@ require ROOT_DIR . '/includes/header.php';
             <?php endforeach; ?>
             <?php foreach (active_intent_pages() as $key => $ip): ?>
                 <?php if ($key === ($page['key'] ?? '')) continue; ?>
-                <a href="<?= e(landing_url($key)) ?>"><?= e($ip['h1']) ?></a>
+                <a href="<?= e(landing_url($key)) ?>"><?= e($ip['name']) ?></a>
             <?php endforeach; ?>
         </div>
     </div>

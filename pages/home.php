@@ -168,10 +168,8 @@ require ROOT_DIR . '/includes/header.php';
             <?php foreach (active_locality_pages() as $key => $lp): ?>
                 <?php $st = $localityStats[$lp['name']] ?? ['count' => 0, 'min_rent' => null]; ?>
                 <a href="<?= e(landing_url($key)) ?>" class="area-card area-card-compact">
-                    <div class="area-card-top">
-                        <h3><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></h3>
-                        <span class="area-badge"><?= e($lp['badge']) ?></span>
-                    </div>
+                    <span class="area-badge"><?= e($lp['badge']) ?></span>
+                    <h3><?= e(str_starts_with($lp['slug'], 'flat-') ? 'Flat in ' . $lp['name'] : 'Room in ' . $lp['name']) ?></h3>
                     <div class="area-stats">
                         <span><?= (int) $st['count'] ?> <?= $st['count'] === 1 ? 'listing' : 'listings' ?></span>
                         <span><?= $st['min_rent'] ? 'From ' . e(format_inr($st['min_rent'])) : e($lp['avg_rent']) ?></span>
@@ -279,19 +277,24 @@ require ROOT_DIR . '/includes/header.php';
 </section>
 
 <section class="section section-alt">
-    <div class="container">
-        <div class="section-header">
-            <div>
-                <h2>Room Rent Varanasi – FAQs</h2>
-                <p>Common questions about renting a room in Varanasi.</p>
+    <div class="container faq-split">
+        <div class="faq-intro">
+            <span class="area-badge">Quick Answers</span>
+            <h2>Room Rent Varanasi – FAQs</h2>
+            <p>Common questions about monthly flat rents, deposits, agreements, and visits across Varanasi.</p>
+            <div class="faq-help-box">
+                <strong>Still unsure which colony fits best?</strong>
+                <span>Tell us your budget and move-in date for quick local guidance.</span>
+                <a href="<?= e(url('/contact/')) ?>" class="btn btn-primary btn-sm" style="margin-top:10px;">Ask Our Desk →</a>
             </div>
         </div>
+
         <div class="faq-list">
             <?php foreach ($homeFaqs as $i => $faq): ?>
                 <div class="faq-item <?= $i === 0 ? 'open' : '' ?>">
                     <button type="button" class="faq-btn" aria-expanded="<?= $i === 0 ? 'true' : 'false' ?>">
                         <span><?= e($faq['q']) ?></span>
-                        <span class="faq-sign" aria-hidden="true"><?= $i === 0 ? '−' : '+' ?></span>
+                        <span class="faq-sign" aria-hidden="true"><?= icon('chevron-down') ?></span>
                     </button>
                     <div class="faq-panel"><p><?= e($faq['a']) ?></p></div>
                 </div>

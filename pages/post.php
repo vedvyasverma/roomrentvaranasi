@@ -44,9 +44,9 @@ require ROOT_DIR . '/includes/header.php';
         <h1 style="font-size:clamp(1.7rem, 3.2vw, 2.4rem); margin-top:8px;"><?= e($post['title']) ?></h1>
         <div class="blog-meta-bar">
             <span class="icon-row"><?= icon('clock') ?> <?= (int) $readMins ?> min read</span>
-            <span>•</span>
+            <span class="meta-dot" aria-hidden="true">•</span>
             <span><?= (int) $wordCount ?> words</span>
-            <span>•</span>
+            <span class="meta-dot" aria-hidden="true">•</span>
             <span>Updated <?= e($post['updated_at'] ?? $post['published_at'] ?? '') ?></span>
         </div>
     </div>

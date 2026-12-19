@@ -10,8 +10,16 @@ $thumb = thumb_path($mainImg);
 $tag = $headingTag ?? 'h3';
 $altText = ($room['property_type'] ?? 'Room') . ' for rent in ' . ($room['locality'] ?? 'Varanasi') . ', Varanasi – ' . ($room['title'] ?? '');
 $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' . ($room['locality'] ?? 'Varanasi') . ' (' . format_inr($room['rent'] ?? 0) . '/month). Is it available for a visit? ' . absolute_url($cardUrl);
+$amenities = $room['amenities'] ?? [];
+$chips = array_slice($amenities, 0, 3);
+if (empty($chips)) {
+    if (!empty($room['independent'])) $chips[] = 'Independent';
+    if (!empty($room['couple_friendly'])) $chips[] = 'Couple Friendly';
+    if (!empty($room['floor'])) $chips[] = $room['floor'];
+    if (empty($chips)) $chips[] = $room['tenant_type'] ?? 'Family';
+}
 ?>
-<article class="room-card">
+<article class="room-card" data-property-card data-type="<?= e($room['property_type'] ?? '') ?>" data-rent="<?= (int) ($room['rent'] ?? 0) ?>">
     <a href="<?= e($cardUrl) ?>" class="room-thumb" tabindex="-1" aria-hidden="true">
         <img src="<?= e(asset_url($thumb)) ?>"<?= img_dim_attrs($thumb) ?> alt="<?= e($altText) ?>" loading="lazy" decoding="async">
         <div class="room-badges-top">
@@ -38,11 +46,11 @@ $waMsg = 'Namaste! I am interested in "' . ($room['title'] ?? 'Room') . '" in ' 
         <p class="room-landmark"><?= e($room['landmark'] ?? '') ?></p>
 
         <div class="room-amenities">
-            <?php foreach (array_slice($room['amenities'] ?? [], 0, 4) as $am): ?>
+            <?php foreach ($chips as $am): ?>
                 <span class="chip"><?= e($am) ?></span>
             <?php endforeach; ?>
-            <?php if (count($room['amenities'] ?? []) > 4): ?>
-                <span class="chip chip-more">+<?= count($room['amenities']) - 4 ?> more</span>
+            <?php if (count($amenities) > 3): ?>
+                <span class="chip chip-more">+<?= count($amenities) - 3 ?> more</span>
             <?php endif; ?>
         </div>
 

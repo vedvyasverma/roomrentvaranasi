@@ -9,17 +9,48 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // FAQ accordion
+    // FAQ accordion (chevron rotation handled by CSS .faq-item.open)
     document.querySelectorAll('.faq-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
             const item = btn.closest('.faq-item');
             if (!item) return;
             const isOpen = item.classList.toggle('open');
             btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            const sign = btn.querySelector('.faq-sign');
-            if (sign) sign.textContent = isOpen ? '−' : '+';
         });
     });
+
+    // Landing page instant property type filter & rent sorter
+    const qfBar = document.querySelector('[data-quick-filter]');
+    const qfGrid = document.querySelector('[data-filter-grid]');
+    if (qfBar && qfGrid) {
+        const cards = Array.from(qfGrid.querySelectorAll('[data-property-card]'));
+        cards.forEach((c, idx) => { c.dataset.origOrder = String(idx); });
+
+        qfBar.querySelectorAll('[data-filter-type]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                qfBar.querySelectorAll('[data-filter-type]').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const target = btn.getAttribute('data-filter-type') || 'all';
+                cards.forEach((card) => {
+                    const show = target === 'all' || card.getAttribute('data-type') === target;
+                    card.style.display = show ? '' : 'none';
+                });
+            });
+        });
+
+        const sortSel = qfBar.querySelector('[data-sort-select]');
+        if (sortSel) {
+            sortSel.addEventListener('change', () => {
+                const mode = sortSel.value;
+                const sorted = [...cards].sort((a, b) => {
+                    if (mode === 'rent_asc') return Number(a.dataset.rent || 0) - Number(b.dataset.rent || 0);
+                    if (mode === 'rent_desc') return Number(b.dataset.rent || 0) - Number(a.dataset.rent || 0);
+                    return Number(a.dataset.origOrder || 0) - Number(b.dataset.origOrder || 0);
+                });
+                sorted.forEach((c) => qfGrid.appendChild(c));
+            });
+        }
+    }
 
     // Room gallery switcher & lightbox
     const mainImg = document.getElementById('galleryMainImg');
