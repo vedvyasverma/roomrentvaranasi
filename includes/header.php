@@ -43,7 +43,7 @@ if (!empty($seo['breadcrumbs'])) {
     <?php if (!empty($seo['preload_image'])): ?>
         <link rel="preload" as="image" href="<?= e(asset_url($seo['preload_image'])) ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=17">
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=18">
     <?php foreach ($schemas as $schema): ?>
         <?= json_ld($schema) . "\n" ?>
     <?php endforeach; ?>

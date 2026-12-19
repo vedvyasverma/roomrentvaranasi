@@ -22,7 +22,7 @@ $homeFaqs = [
     ['q' => 'Which areas in Varanasi have the most 2 BHK and 3 BHK flats?', 'a' => 'Shivpur Bypass, Pandeypur, Meerapur Basahi, Pahadiya, Taktakpur, Bhojubeer, Chandmari and Central Jail Road (Kachahari) offer the widest selection of 1, 2 and 3 BHK flats with car parking, lifts and gated society amenities.'],
     ['q' => 'How much security deposit is taken for a flat or room in Banaras?', 'a' => 'Most owners in Banaras ask for one month\'s rent as a refundable security deposit, and some fully furnished apartments ask for one to two months\' rent. Always confirm the deposit and get a written rent agreement before moving in.'],
     ['q' => 'Can I see real photos of the flat before visiting?', 'a' => 'Yes. Every property listing on Room Rent Varanasi includes real photos, monthly rent, furnishing details and amenities. Call or WhatsApp ' . CONTACT_PHONE_DISPLAY . ' to confirm live availability and schedule a physical visit.'],
-    ['q' => 'Are family and bachelor flats both available without middlemen confusion?', 'a' => 'Yes. Each property badge clearly mentions whether it is suited for Families, Working Professionals, Students, or All Tenants, along with direct call and WhatsApp buttons on every card.'],
+    ['q' => 'Are family and bachelor flats both available clearly marked?', 'a' => 'Yes. Each property badge clearly mentions whether it is suited for Families, Working Professionals, Students, or All Tenants, along with direct call and WhatsApp buttons on every card.'],
     ['q' => 'How do I list my flat or room for rent in Varanasi for free?', 'a' => 'Use the free "Post Property" form at /post-property/, add up to 4 real photos, monthly rent, locality and your phone number. After a quick check your property goes live so genuine tenants can reach you directly.'],
 ];
 
@@ -108,31 +108,31 @@ require ROOT_DIR . '/includes/header.php';
     <div class="container trust-grid">
         <div class="trust-item">
             <div class="trust-icon trust-icon-navy" aria-hidden="true"><?= icon('shield-check') ?></div>
-            <div><strong>100% Secure &amp; Verified</strong><span>Photos, rent &amp; landmarks checked</span></div>
+            <div><strong>100% Verified Listings</strong><span>Photos, rent &amp; landmarks checked</span></div>
         </div>
         <div class="trust-item">
             <div class="trust-icon trust-icon-navy" aria-hidden="true"><?= icon('users') ?></div>
-            <div><strong>Trusted Across Banaras</strong><span><?= (int) $totalAvailable ?>+ verified flats &amp; houses</span></div>
+            <div><strong><?= (int) $totalAvailable ?>+ Live Properties</strong><span>Trusted across North Banaras</span></div>
         </div>
         <div class="trust-item">
             <div class="trust-icon trust-icon-navy" aria-hidden="true"><?= icon('headphones') ?></div>
-            <div><strong>Direct Support</strong><span>Call &amp; WhatsApp Mon–Sun</span></div>
+            <div><strong>Direct Call &amp; WhatsApp</strong><span><?= e(CONTACT_PHONE_DISPLAY) ?> (Mon–Sun)</span></div>
         </div>
         <div class="trust-item">
             <div class="trust-icon trust-icon-navy" aria-hidden="true"><?= icon('home') ?></div>
-            <div><strong>Easy to Find Your Room</strong><span>Filter cleanly by colony &amp; budget</span></div>
+            <div><strong>Easy Colony Shortlisting</strong><span>Filter cleanly by type &amp; budget</span></div>
         </div>
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
     <div class="container">
         <div class="section-header section-bar-head">
             <div class="section-title-accent">
                 <h2>Popular Areas in Varanasi</h2>
-                <p>Explore live flats, houses and rooms across active Banaras neighborhoods.</p>
+                <p>Explore live flats, houses and rooms across Banaras neighborhoods.</p>
             </div>
-            <a href="<?= e(url('/varanasi-areas/')) ?>" class="text-link">View All →</a>
+            <a href="<?= e(url('/varanasi-areas/')) ?>" class="text-link">Area &amp; Rent Guide →</a>
         </div>
         <div class="area-photo-grid">
             <?php foreach (active_locality_pages() as $key => $lp): ?>
@@ -155,15 +155,22 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section">
+<section class="section section-alt">
     <div class="container">
         <div class="section-header section-bar-head">
             <div class="section-title-accent">
-                <h2>Latest Room Listings</h2>
-                <p>Verified rooms, apartments and independent houses with real photos, clear monthly rent and deposit.</p>
+                <h2>Featured Flats &amp; Rooms in Varanasi</h2>
+                <p>Real photos, clear monthly rent, deposit details and direct Call or WhatsApp support.</p>
             </div>
-            <a href="<?= e(url('/rooms/')) ?>" class="text-link">View All <?= (int) $totalAvailable ?> Rooms →</a>
+            <a href="<?= e(url('/rooms/')) ?>" class="btn btn-outline btn-sm">View All <?= (int) $totalAvailable ?> Rooms →</a>
         </div>
+
+        <nav class="category-chips-bar" aria-label="Browse flats by category">
+            <?php foreach (active_intent_pages() as $key => $ip): ?>
+                <a href="<?= e(landing_url($key)) ?>" class="category-chip"><?= e($ip['name']) ?></a>
+            <?php endforeach; ?>
+        </nav>
+
         <div class="rooms-grid">
             <?php foreach ($featuredRooms as $room): ?>
                 <?php require ROOT_DIR . '/includes/listing-card.php'; ?>
@@ -172,7 +179,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section section-alt section-tight">
+<section class="section section-tight">
     <div class="container">
         <div class="post-banner-royal">
             <div class="post-banner-left">
@@ -193,119 +200,14 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section">
-    <div class="container">
-        <div class="section-header section-bar-head">
-            <div class="section-title-accent">
-                <h2>Why Tenants &amp; Owners Trust Us</h2>
-                <p>Transparent Banaras rental help backed by direct communication and real Google reviews.</p>
-            </div>
-        </div>
-        <div class="trust-cards-3">
-            <div class="trust-feature-card">
-                <div class="tf-head">
-                    <span class="tf-avatar tf-avatar-blue" aria-hidden="true"><?= icon('shield-check') ?></span>
-                    <div>
-                        <strong>Verified Colony Photos</strong>
-                        <span>Shivpur, Pandeypur, Pahadiya &amp; Basahi</span>
-                    </div>
-                </div>
-                <p>Every property shows actual room photos, monthly rent, deposit terms and exact landmarks before you travel for a visit.</p>
-            </div>
-
-            <div class="trust-feature-card">
-                <div class="tf-head">
-                    <span class="tf-avatar tf-avatar-green" aria-hidden="true"><?= icon('phone') ?></span>
-                    <div>
-                        <strong>Direct Call &amp; WhatsApp</strong>
-                        <span><?= e(CONTACT_PHONE_DISPLAY) ?> &middot; <?= e(OFFICE_HOURS) ?></span>
-                    </div>
-                </div>
-                <p>Tap Call or WhatsApp directly from any listing card to confirm live room availability and schedule an inspection without delay.</p>
-            </div>
-
-            <div class="trust-feature-card">
-                <div class="tf-head">
-                    <span class="tf-avatar tf-avatar-gold" aria-hidden="true"><?= icon('star') ?></span>
-                    <div>
-                        <strong>Google Business Profile</strong>
-                        <span>Rated by Varanasi tenants &amp; owners</span>
-                    </div>
-                </div>
-                <p>Visited or rented a flat through us? Share your experience or check our Google Business updates directly on Google.</p>
-                <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>
-                    <a href="<?= e(GMB_REVIEW_URL) ?>" target="_blank" rel="noopener nofollow" class="text-link tf-link">Open Google Business &amp; Review →</a>
-                <?php endif; ?>
-            </div>
-        </div>
-    </div>
-</section>
-
-<section class="section section-alt">
-    <div class="container">
-        <div class="section-header section-bar-head">
-            <div class="section-title-accent">
-                <h2>Find a Flat or Room by Your Need</h2>
-                <p>Quick shortcuts to the most searched flat and room categories in Varanasi.</p>
-            </div>
-        </div>
-        <div class="intent-grid">
-            <?php foreach (active_intent_pages() as $key => $ip): ?>
-                <a href="<?= e(landing_url($key)) ?>" class="intent-card">
-                    <span class="area-badge"><?= e($ip['badge']) ?></span>
-                    <h3><?= e($ip['h1']) ?></h3>
-                    <p><?= e($ip['card_summary']) ?></p>
-                    <span class="intent-link">Explore →</span>
-                </a>
-            <?php endforeach; ?>
-        </div>
-    </div>
-</section>
-
-<section class="section">
-    <div class="container">
-        <div class="section-header section-bar-head">
-            <div class="section-title-accent">
-                <h2>Room Rent in Varanasi – Price Guide 2026</h2>
-                <p>Monthly rent ranges across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Sarnath &amp; Chandmari.</p>
-            </div>
-        </div>
-        <div class="price-guide-split">
-            <div class="table-wrap">
-                <table class="data-table rent-table">
-                    <thead><tr><th>Property Type</th><th>Typical Monthly Rent</th><th>Popular Areas</th></tr></thead>
-                    <tbody>
-                        <tr><td>1 BHK / 2 RK Flat</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Pandeypur, Bhojubeer, Chandmari, Jail Road</td></tr>
-                        <tr><td>2 BHK Flat (Semi / Unfurnished)</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Taktakpur, Basahi, Pandeypur, Sarnath</td></tr>
-                        <tr><td>2 BHK Flat (Fully Furnished)</td><td>₹15,000 – ₹28,500</td><td>Shivpur Bypass, Basahi Chauraha, Chandmari, Jail Road</td></tr>
-                        <tr><td>3 BHK Flat &amp; Independent House</td><td>₹10,000 – ₹37,000</td><td>Pahadiya, Shivpur, Ardali Bazar, Pandeypur, Bhojubeer</td></tr>
-                        <tr><td>4 BHK Flat / Penthouse</td><td>₹35,000 – ₹55,000</td><td>Pahadiya (Rudra Apartment), Mahaveer Mandir</td></tr>
-                    </tbody>
-                </table>
-            </div>
-
-            <div class="aside-card price-why-card">
-                <h3>Why Rent Through Room Rent Varanasi?</h3>
-                <p>Skip walking lane to lane looking for To-Let boards. Compare real flat photos, monthly rent, security deposit, furnishing status and colony landmarks upfront on your phone before stepping out.</p>
-                <ul class="check-list">
-                    <li>Genuine 1–4 BHK flats, duplexes &amp; independent houses</li>
-                    <li>Direct call &amp; WhatsApp support for site visits</li>
-                    <li>Filter cleanly by locality, budget &amp; family preference</li>
-                </ul>
-                <p style="margin: 14px 0 0;">Prefer Hindi? Read our <a href="<?= e(landing_url('hindi')) ?>" class="text-link">Varanasi me room rent guide →</a></p>
-            </div>
-        </div>
-    </div>
-</section>
-
 <section class="section section-alt">
     <div class="container">
         <div class="section-header section-bar-head">
             <div class="section-title-accent">
                 <h2>Latest Varanasi Rental Guides</h2>
-                <p>Practical guides on rent budgets, north Varanasi areas, agreements, and moving checklists.</p>
+                <p>Practical guides on rent budgets, north Varanasi colonies, agreements, and moving tips.</p>
             </div>
-            <a href="<?= e(url('/blog/')) ?>" class="text-link">Read All 20 Guides →</a>
+            <a href="<?= e(url('/blog/')) ?>" class="btn btn-outline btn-sm">Read All 20 Guides →</a>
         </div>
         <div class="rooms-grid">
             <?php foreach (array_slice(blog_posts(), 0, 4) as $hp): ?>
@@ -341,10 +243,10 @@ require ROOT_DIR . '/includes/header.php';
             <div class="section-title-accent" style="margin-bottom: 12px;">
                 <h2>Room Rent Varanasi – FAQs</h2>
             </div>
-            <p>Common questions about monthly flat rents, deposits, agreements, and visits across Varanasi.</p>
+            <p>Quick answers about monthly flat rents, deposits, agreements, and visits across Varanasi.</p>
             <div class="faq-help-box">
-                <strong>Still unsure which colony fits best?</strong>
-                <span>Tell us your budget and move-in date for quick local guidance.</span>
+                <strong>Need help or already visited a flat?</strong>
+                <span>Message our desk for colony recommendations or rate our Google Business profile.</span>
                 <div class="cta-actions" style="margin-top:12px;">
                     <a href="<?= e(url('/contact/')) ?>" class="btn btn-primary btn-sm">Ask Our Desk →</a>
                     <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>

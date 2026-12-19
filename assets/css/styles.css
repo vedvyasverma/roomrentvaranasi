@@ -4576,3 +4576,98 @@ html.js-anim .reveal-item.is-visible {
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+/* =========================================================
+   Streamlined Homepage Polish & Category Chips (v18)
+   ========================================================= */
+
+.trust-strip-royal {
+    background: #F8FAFF;
+    border-bottom: 1px solid #E2EAF8;
+    padding: 20px 0;
+}
+
+.category-chips-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: -8px 0 22px;
+}
+
+.category-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #FFFFFF;
+    border: 1.5px solid #D3E0FA;
+    color: #08245B;
+    font-size: 0.84rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 2px 6px rgba(8, 36, 91, 0.04);
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.category-chip:hover {
+    background: #08245B;
+    border-color: #08245B;
+    color: #FACC15;
+    transform: translateY(-2px);
+}
+
+.blog-card {
+    border-color: #DCE5F2;
+    box-shadow: var(--shadow-sm);
+}
+
+.blog-card .room-footer {
+    border-top: 1px solid #E8EEF8;
+}
+
+.faq-item {
+    border-color: #DCE5F2;
+    box-shadow: var(--shadow-sm);
+}
+
+.faq-item.open {
+    border-color: #15459D;
+    box-shadow: var(--shadow-md);
+}
+
+.faq-sign {
+    background: #EFF4FF;
+    color: #08245B;
+}
+
+.faq-item.open .faq-sign {
+    background: #08245B;
+    color: #FACC15;
+}
+
+@media (max-width: 720px) {
+    .category-chips-bar {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding: 2px 2px 8px;
+        margin: -4px 0 16px;
+        scrollbar-width: none;
+    }
+
+    .category-chips-bar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .category-chip {
+        flex-shrink: 0;
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+
+    .hero-skyline-art,
+    .hero-skyline-art img {
+        max-height: 190px;
+        height: 190px;
+    }
+}
