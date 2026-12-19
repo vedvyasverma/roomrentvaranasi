@@ -3,17 +3,23 @@
  * Crisp inline SVG brand logo and UI icons (replaces raw emoji icons).
  */
 
-function brand_logo_svg(): string
+function brand_logo_svg(string $variant = 'light'): string
 {
-    return '<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false">'
-        . '<defs><linearGradient id="rrvLogoGrad" x1="0" y1="0" x2="1" y2="1">'
-        . '<stop offset="0%" stop-color="#1E547A"/><stop offset="100%" stop-color="#0EA5B7"/>'
-        . '</linearGradient></defs>'
-        . '<rect width="64" height="64" rx="16" fill="url(#rrvLogoGrad)"/>'
-        . '<path d="M13 30.5 32 14.5l19 16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-        . '<path d="M19.5 27.5V45.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V27.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
-        . '<path d="M27.5 47.5V37.2a4.5 4.5 0 0 1 9 0v10.3" fill="#FFEA00" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>'
-        . '<path d="M13 53.5c4.5-2.3 9-2.3 13.5 0s9 2.3 13.5 0 9-2.3 11 0" fill="none" stroke="#FFEA00" stroke-width="2.8" stroke-linecap="round"/>'
+    $isDark = ($variant === 'dark');
+    $roofStroke = $isDark ? '#FACC15' : '#08245B';
+    $wallFill = $isDark ? 'rgba(250, 204, 21, 0.14)' : '#FEF9C3';
+    $wallStroke = $isDark ? '#FACC15' : '#08245B';
+    $winFill = $isDark ? '#FFFFFF' : '#FACC15';
+    $doorFill = $isDark ? '#FACC15' : '#08245B';
+    $waveStroke = '#FACC15';
+
+    return '<svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true" focusable="false">'
+        . '<path d="M8 29 32 10l24 19" fill="none" stroke="' . $roofStroke . '" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>'
+        . '<path d="M16 26v21a2.5 2.5 0 0 0 2.5 2.5h27a2.5 2.5 0 0 0 2.5-2.5V26" fill="' . $wallFill . '" stroke="' . $wallStroke . '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        . '<path d="M26 49.5V37a6 6 0 0 1 12 0v12.5" fill="' . $doorFill . '"/>'
+        . '<rect x="20" y="30" width="6.5" height="6.5" rx="1.4" fill="' . $winFill . '"/>'
+        . '<rect x="37.5" y="30" width="6.5" height="6.5" rx="1.4" fill="' . $winFill . '"/>'
+        . '<path d="M10 56c5.5-2.6 11-2.6 16.5 0s11 2.6 16.5 0 8.5-2.2 11 0" fill="none" stroke="' . $waveStroke . '" stroke-width="3" stroke-linecap="round"/>'
         . '</svg>';
 }
 
@@ -36,6 +42,8 @@ function icon(string $name, string $class = ''): string
         'menu' => '<line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/>',
         'x' => '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
         'star' => '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+        'users' => '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+        'headphones' => '<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
         'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
     ];
 

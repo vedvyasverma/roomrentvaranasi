@@ -1,20 +1,20 @@
 :root {
     --bg: #FFFFFF;
     --surface: #FFFFFF;
-    --surface-alt: #F3FBFC;
+    --surface-alt: #EFF4FF;
     --ink: #0F172A;
     --ink-soft: #475569;
     --muted: #64748B;
-    --border: #DCECEF;
-    --accent: #0EA5B7;
-    --accent-dark: #0B7D8C;
-    --accent-soft: #E7F6F8;
-    --accent-grad: linear-gradient(135deg, #255B82 0%, #0EA5B7 100%);
-    --gold: #FFEA00;
+    --border: #DCE5F2;
+    --accent: #0D357E;
+    --accent-dark: #07204D;
+    --accent-soft: #E8F0FE;
+    --accent-grad: linear-gradient(135deg, #08245B 0%, #1648A3 100%);
+    --gold: #FACC15;
     --gold-soft: #FEF9C3;
     --teal: #059669;
     --teal-soft: #E6F7F1;
-    --navy: #1E4D6B;
+    --navy: #08245B;
     --wa: #16A34A;
     --wa-dark: #15803D;
     --danger: #DC2626;
@@ -22,11 +22,11 @@
     --warn: #B45309;
     --warn-soft: #FEF3C7;
     --radius-sm: 10px;
-    --radius-md: 16px;
-    --radius-lg: 22px;
-    --shadow-sm: 0 2px 10px rgba(14, 116, 144, 0.06);
-    --shadow-md: 0 12px 32px rgba(14, 116, 144, 0.11);
-    --shadow-lg: 0 22px 54px rgba(14, 116, 144, 0.16);
+    --radius-md: 14px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 2px 10px rgba(8, 36, 91, 0.06);
+    --shadow-md: 0 12px 32px rgba(8, 36, 91, 0.11);
+    --shadow-lg: 0 22px 54px rgba(8, 36, 91, 0.16);
 }
 
 *, *::before, *::after {
@@ -1772,8 +1772,8 @@ ul.amenities-full { list-style: none; padding: 0; margin: 12px 0 0; }
 .brand-mark {
     background: transparent !important;
     box-shadow: none !important;
-    border-radius: 11px;
-    overflow: hidden;
+    border-radius: 0;
+    overflow: visible;
     flex-shrink: 0;
 }
 .brand-mark svg {
@@ -2888,17 +2888,28 @@ table.data-table tbody tr:hover {
 }
 
 .hero-skyline-art {
-    margin-top: 6px;
+    margin-top: 10px;
     line-height: 0;
     pointer-events: none;
+    position: relative;
+    overflow: hidden;
+    max-height: 280px;
+}
+
+.hero-skyline-art::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 76px;
+    background: linear-gradient(180deg, rgba(245, 248, 255, 1) 0%, rgba(245, 248, 255, 0) 100%);
+    z-index: 1;
 }
 
 .hero-skyline-art img {
     width: 100%;
-    height: auto;
-    max-height: 280px;
+    height: 280px;
     object-fit: cover;
-    object-position: bottom center;
+    object-position: center 68%;
     display: block;
 }
 
@@ -3916,5 +3927,652 @@ html.js-anim .reveal-item.is-visible {
         font-size: 0.75rem;
         padding: 7px 5px;
         gap: 4px;
+    }
+}
+
+/* =========================================================
+   Royal Navy + Gold Reference Homepage & Footer (v16)
+   ========================================================= */
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Royal Navy Header, Skyline & Banner Accents */
+.topbar {
+    background: linear-gradient(90deg, #061B47 0%, #0D357E 65%, #08245B 100%);
+    color: #E2E8F0;
+}
+
+.hero-skyline {
+    background: linear-gradient(180deg, #FFFFFF 0%, #F5F8FF 100%);
+    border-bottom: 1px solid #D5E2FA;
+}
+
+.hero-skyline h1 .highlight {
+    color: #0D357E;
+}
+
+.hero-search-pill {
+    border-color: #C7D7F5 !important;
+    box-shadow: 0 18px 46px rgba(8, 36, 91, 0.13) !important;
+}
+
+.hero-search-pill .field {
+    border-right-color: #E2EAF8;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #08245B 0%, #15459D 100%);
+    box-shadow: 0 6px 18px rgba(8, 36, 91, 0.24);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #061B47 0%, #0D357E 100%);
+    box-shadow: 0 10px 24px rgba(8, 36, 91, 0.34);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: #061B47;
+    border: 1.5px solid #EAB308;
+    border-radius: 999px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.32);
+}
+
+.btn-gold:hover {
+    background: #FDE047;
+    color: #061B47;
+    transform: translateY(-2px);
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+.page-banner {
+    background: radial-gradient(circle at top right, #DDE7FE 0%, #EFF4FF 56%, #FFFFFF 100%);
+    border-bottom: 1px solid #D3E0FA;
+}
+
+/* 4-Item Royal Navy Trust Strip */
+.trust-strip-royal {
+    background: #FFFFFF;
+    border-bottom: 1px solid #E2EAF8;
+    padding: 20px 0;
+}
+
+.trust-icon-navy {
+    background: #E8F0FE;
+    color: #08245B;
+}
+
+.trust-strip-royal .trust-item strong {
+    color: #08245B;
+}
+
+/* Signature Gold Vertical Bar Section Headings */
+.section-bar-head {
+    align-items: center;
+}
+
+.section-title-accent {
+    position: relative;
+    padding-left: 14px;
+}
+
+.section-title-accent::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 3px;
+    bottom: 3px;
+    width: 4.5px;
+    border-radius: 999px;
+    background: var(--gold);
+}
+
+.section-title-accent h2 {
+    margin: 0;
+    color: #08245B;
+    font-size: clamp(1.32rem, 2.2vw, 1.72rem);
+}
+
+.section-title-accent p {
+    margin: 4px 0 0;
+}
+
+/* Mockup-Style Popular Areas Photo Tiles (5x2 Desktop) */
+.area-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.area-photo-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE5F2;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.24s ease;
+}
+
+.area-photo-card:hover {
+    transform: translateY(-4px);
+    border-color: #15459D;
+    box-shadow: var(--shadow-md);
+}
+
+.area-photo-thumb {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    background: #E2EAF8;
+}
+
+.area-photo-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s ease;
+}
+
+.area-photo-card:hover .area-photo-thumb img {
+    transform: scale(1.06);
+}
+
+.area-photo-foot {
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: #FFFFFF;
+}
+
+.area-photo-name {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: #08245B;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.area-photo-name .icon {
+    width: 14px;
+    height: 14px;
+    color: #0D357E;
+}
+
+.area-photo-foot small {
+    font-size: 0.72rem;
+    font-weight: 800;
+    background: #E8F0FE;
+    color: #08245B;
+    padding: 2px 7px;
+    border-radius: 999px;
+    flex-shrink: 0;
+}
+
+/* Post Property Royal Navy Banner */
+.post-banner-royal {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(100deg, #061B47 0%, #0D357E 64%, #1648A3 100%);
+    border-radius: 18px;
+    padding: 26px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    box-shadow: 0 18px 42px rgba(8, 36, 91, 0.22);
+}
+
+.post-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    position: relative;
+    z-index: 2;
+}
+
+.post-banner-house {
+    flex-shrink: 0;
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.24));
+}
+
+.post-banner-house svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.post-banner-copy h2 {
+    margin: 0 0 4px;
+    color: #FFFFFF;
+    font-size: clamp(1.38rem, 2.4vw, 1.95rem);
+}
+
+.post-banner-copy p {
+    margin: 0;
+    color: #CBD5E1;
+    font-size: 0.96rem;
+}
+
+.post-banner-action {
+    position: relative;
+    z-index: 2;
+    flex-shrink: 0;
+}
+
+.post-banner-skyline {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 360px;
+    pointer-events: none;
+    line-height: 0;
+    opacity: 0.22;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 20%, transparent 100%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 20%, transparent 100%);
+}
+
+.post-banner-skyline img,
+.updates-skyline-bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+/* 3-Column Trust & Review Showcase Cards */
+.trust-cards-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.trust-feature-card {
+    background: #FFFFFF;
+    border: 1px solid #DCE5F2;
+    border-radius: 14px;
+    padding: 20px 22px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.2s ease;
+}
+
+.trust-feature-card:hover {
+    transform: translateY(-3px);
+    border-color: #93B4EE;
+    box-shadow: var(--shadow-md);
+}
+
+.tf-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.tf-avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.tf-avatar .icon {
+    width: 21px;
+    height: 21px;
+}
+
+.tf-avatar-blue {
+    background: #E8F0FE;
+    color: #0D357E;
+}
+
+.tf-avatar-green {
+    background: #E6F7F1;
+    color: #15803D;
+}
+
+.tf-avatar-gold {
+    background: #FEF9C3;
+    color: #B45309;
+}
+
+.tf-avatar-gold .icon {
+    fill: #F59E0B;
+    color: #F59E0B;
+}
+
+.tf-head strong {
+    display: block;
+    font-size: 0.98rem;
+    color: #08245B;
+}
+
+.tf-head span {
+    font-size: 0.8rem;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.trust-feature-card p {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+.tf-link {
+    margin-top: 12px;
+    font-size: 0.88rem;
+    display: inline-block;
+}
+
+/* Soft Blue Room Updates Strip above Dark Royal Footer */
+.updates-strip {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(180deg, #E8F0FE 0%, #D8E5FD 100%);
+    border-top: 1px solid #CADAF8;
+    padding: 26px 0;
+}
+
+.updates-strip-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.updates-copy {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.updates-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #08245B;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.updates-icon .icon {
+    width: 22px;
+    height: 22px;
+}
+
+.updates-copy strong {
+    display: block;
+    font-size: 1.05rem;
+    color: #08245B;
+}
+
+.updates-copy span {
+    font-size: 0.88rem;
+    color: #334155;
+}
+
+.updates-form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #FFFFFF;
+    border: 1.5px solid #C7D7F5;
+    border-radius: 999px;
+    padding: 5px 6px 5px 18px;
+    flex: 0 1 450px;
+    width: 100%;
+    box-shadow: 0 8px 22px rgba(8, 36, 91, 0.08);
+}
+
+.updates-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.9rem;
+    color: #0F172A;
+    padding: 6px 4px;
+}
+
+.updates-form input:focus {
+    outline: none;
+}
+
+.updates-skyline-bg {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 320px;
+    pointer-events: none;
+    line-height: 0;
+    opacity: 0.2;
+    -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 15%, transparent 100%);
+    mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 15%, transparent 100%);
+}
+
+/* Exact Mockup Dark Royal Navy Footer */
+.site-footer {
+    background: linear-gradient(180deg, #092660 0%, #05163B 100%);
+    color: #CBD5E1;
+    padding-top: 46px;
+    margin-top: 0;
+    border-top: none;
+}
+
+.footer-grid-mockup {
+    grid-template-columns: 1.15fr 0.85fr 1fr 1.1fr;
+    gap: 28px;
+    padding-bottom: 34px;
+}
+
+.brand-footer strong {
+    color: #FACC15;
+}
+
+.brand-footer small {
+    color: #BFDBFE;
+}
+
+.footer-desc {
+    color: #CBD5E1;
+}
+
+.footer-title {
+    color: #FFFFFF;
+    font-size: 1rem;
+    margin-bottom: 14px;
+}
+
+.footer-links a,
+.footer-contact li,
+.footer-contact a {
+    color: #E2E8F0;
+}
+
+.footer-links a:hover,
+.footer-contact a:hover {
+    color: #FACC15;
+    text-decoration: underline;
+}
+
+.footer-contact li.icon-row .icon {
+    color: #FACC15;
+}
+
+.footer-social-pills {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.f-pill {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFFFFF;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.f-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+}
+
+.f-pill-call { background: #2563EB; }
+.f-pill-wa { background: #16A34A; }
+.f-pill-gmb { background: #FACC15; color: #061B47; }
+.f-pill-mail { background: #0284C7; }
+
+.footer-bottom {
+    background: #041232;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    color: #CBD5E1;
+}
+
+.footer-bottom a:hover {
+    color: #FACC15;
+    text-decoration: underline;
+}
+
+/* Cards & Mobile Overrides for Navy+Gold Palette */
+.btn-call {
+    border-color: #0D357E;
+    color: #08245B;
+}
+
+.btn-call:hover {
+    background: #E8F0FE;
+    border-color: #061B47;
+    color: #061B47;
+}
+
+.room-detail-link,
+.text-link {
+    color: #0D357E;
+}
+
+.chip {
+    background: #F1F5FD;
+    border-color: #DCE5F2;
+}
+
+.chip-more {
+    background: #E8F0FE;
+    color: #08245B;
+}
+
+.room-card:hover {
+    border-color: #93B4EE;
+    box-shadow: 0 16px 34px rgba(8, 36, 91, 0.12);
+}
+
+.area-badge {
+    background: #E8F0FE;
+    color: #08245B;
+}
+
+@media (max-width: 1024px) {
+    .area-photo-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .trust-cards-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer-grid-mockup {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 720px) {
+    .trust-strip-royal .trust-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .area-photo-grid {
+        display: flex;
+        overflow-x: auto;
+        gap: 10px;
+        padding: 2px 2px 8px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .area-photo-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .area-photo-card {
+        flex: 0 0 132px;
+    }
+
+    .post-banner-royal {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+        gap: 16px;
+    }
+
+    .post-banner-left {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .post-banner-action {
+        width: 100%;
+    }
+
+    .post-banner-action .btn {
+        width: 100%;
+    }
+
+    .updates-form {
+        max-width: 100%;
+    }
+
+    .footer-grid-mockup {
+        grid-template-columns: minmax(0, 1fr);
     }
 }

@@ -21,7 +21,7 @@ if (!empty($seo['breadcrumbs'])) {
     <link rel="canonical" href="<?= e($canonical) ?>">
     <meta name="geo.region" content="IN-UP">
     <meta name="geo.placename" content="Varanasi">
-    <meta name="theme-color" content="#0EA5B7">
+    <meta name="theme-color" content="#08245B">
     <meta name="google-site-verification" content="k80xCfxL0aDnHD8p7DbEb0-wuUTa4W2P8bAkx4Gxt8A" />
 
     <meta property="og:type" content="<?= e($seo['og_type']) ?>">
@@ -43,7 +43,7 @@ if (!empty($seo['breadcrumbs'])) {
     <?php if (!empty($seo['preload_image'])): ?>
         <link rel="preload" as="image" href="<?= e(asset_url($seo['preload_image'])) ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=15">
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=17">
     <?php foreach ($schemas as $schema): ?>
         <?= json_ld($schema) . "\n" ?>
     <?php endforeach; ?>
@@ -65,7 +65,7 @@ if (!empty($seo['breadcrumbs'])) {
 <header class="site-header">
     <div class="container header-inner">
         <a href="<?= e(url('/')) ?>" class="brand" aria-label="<?= e(SITE_NAME) ?> home">
-            <span class="brand-mark" aria-hidden="true"><?= brand_logo_svg() ?></span>
+            <span class="brand-mark" aria-hidden="true"><?= brand_logo_svg('light') ?></span>
             <span class="brand-text">
                 <strong><?= e(SITE_NAME) ?></strong>
                 <small>Rooms, PGs &amp; Flats in Varanasi</small>

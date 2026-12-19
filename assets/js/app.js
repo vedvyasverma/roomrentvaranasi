@@ -108,6 +108,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Quick room updates alert bar -> prefilled WhatsApp inquiry if text entered
+    const alertForm = document.querySelector('[data-wa-alerts-form]');
+    if (alertForm) {
+        alertForm.addEventListener('submit', (e) => {
+            const input = alertForm.querySelector('input[name="q"]');
+            const val = input ? input.value.trim() : '';
+            if (!val) return;
+            const waPhone = alertForm.getAttribute('data-wa-phone') || '918837396279';
+            e.preventDefault();
+            const text = encodeURIComponent(`Namaste! Mujhe Varanasi room alerts chahiye: ${val}`);
+            window.open(`https://wa.me/${waPhone}?text=${text}`, '_blank', 'noopener');
+        });
+    }
+
     // FAQ accordion (chevron rotation handled by CSS .faq-item.open)
     document.querySelectorAll('.faq-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
