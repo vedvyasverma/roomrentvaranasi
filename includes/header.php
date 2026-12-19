@@ -22,6 +22,7 @@ if (!empty($seo['breadcrumbs'])) {
     <meta name="geo.region" content="IN-UP">
     <meta name="geo.placename" content="Varanasi">
     <meta name="theme-color" content="#0EA5B7">
+    <meta name="google-site-verification" content="k80xCfxL0aDnHD8p7DbEb0-wuUTa4W2P8bAkx4Gxt8A" />
 
     <meta property="og:type" content="<?= e($seo['og_type']) ?>">
     <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
