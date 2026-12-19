@@ -1,4 +1,69 @@
 document.addEventListener('DOMContentLoaded', () => {
+    // Sticky header scroll elevation
+    const header = document.querySelector('.site-header');
+    if (header) {
+        const updateHeaderScroll = () => {
+            header.classList.toggle('is-scrolled', window.scrollY > 12);
+        };
+        updateHeaderScroll();
+        window.addEventListener('scroll', updateHeaderScroll, { passive: true });
+    }
+
+    // Progressive scroll-reveal animations with staggered sibling delay
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        document.documentElement.classList.add('js-anim');
+        const revealTargets = Array.from(document.querySelectorAll(
+            '.room-card, .area-card, .intent-card, .benefit-card, .faq-item, .stat-pill, .locality-circle-item, .section-header, .benefits-cta-wrap, .cta-banner, .detail-card, .aside-card, [data-reveal]'
+        ));
+        revealTargets.forEach((el) => {
+            if (!el.classList.contains('reveal-item')) {
+                el.classList.add('reveal-item');
+            }
+            const siblings = el.parentElement ? Array.from(el.parentElement.children) : [];
+            const idx = Math.max(0, siblings.indexOf(el));
+            el.style.setProperty('--reveal-delay', `${Math.min(idx % 6, 5) * 55}ms`);
+        });
+
+        const revealVisibleAboveFold = () => {
+            revealTargets.forEach((el) => {
+                if (el.classList.contains('is-visible')) return;
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight + 90) {
+                    el.classList.add('is-visible');
+                }
+            });
+        };
+
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    obs.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.04, rootMargin: '0px 0px 70px 0px' });
+
+        revealTargets.forEach((el) => observer.observe(el));
+        revealVisibleAboveFold();
+        window.addEventListener('scroll', revealVisibleAboveFold, { passive: true });
+    }
+
+    // Subtle hero count-up animation
+    document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = parseInt(el.getAttribute('data-count') || '0', 10);
+        if (!target || prefersReducedMotion) return;
+        const duration = 700;
+        const start = performance.now();
+        const step = (now) => {
+            const p = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = String(Math.max(1, Math.round(target * eased)));
+            if (p < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+    });
+
     // Mobile navigation toggle
     const navToggle = document.querySelector('[data-nav-toggle]');
     const mainNav = document.querySelector('[data-main-nav]');

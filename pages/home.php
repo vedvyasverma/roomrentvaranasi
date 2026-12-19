@@ -1,8 +1,16 @@
 <?php
 $featuredRooms = array_slice(filter_listings(['sort' => 'featured']), 0, 6);
+$allListings = filter_listings([]);
 $localityStats = get_locality_stats();
-$totalAvailable = count(filter_listings([]));
-$minRentAll = $totalAvailable ? min(array_map(static fn($r) => (int) $r['rent'], filter_listings([]))) : 3000;
+$localityThumbs = [];
+foreach ($allListings as $lr) {
+    $locName = $lr['locality'] ?? '';
+    if ($locName !== '' && !isset($localityThumbs[$locName]) && !empty($lr['images'][0])) {
+        $localityThumbs[$locName] = thumb_path($lr['images'][0]);
+    }
+}
+$totalAvailable = count($allListings);
+$minRentAll = $totalAvailable ? min(array_map(static fn($r) => (int) $r['rent'], $allListings)) : 3000;
 
 $homeFaqs = [
     ['q' => 'What is the average flat and room rent in Varanasi?', 'a' => 'In north Varanasi areas like Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur and Chandmari, 1 BHK and 2 RK flats typically rent for ₹7,000 – ₹18,000 per month, 2 BHK flats ₹7,000 – ₹28,500 (most ₹11,000 – ₹18,000), 3 BHK flats ₹10,000 – ₹37,000 and 4 BHK or penthouse homes ₹35,000 – ₹55,000. Single rooms near BHU start around ₹3,500 – ₹8,000.'],
@@ -16,7 +24,7 @@ $seo = [
     'title' => 'Room Rent Varanasi – Flats & Rooms for Rent in Banaras',
     'description' => 'Flats & rooms for rent in Varanasi from ' . format_inr($minRentAll) . '/month. Browse 1, 2, 3 & 4 BHK flats in Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur & Bhojubeer.',
     'canonical' => absolute_url('/'),
-    'preload_image' => 'assets/images/varanasi-room-rent-hero.jpg',
+    'preload_image' => 'assets/images/varanasi-skyline-hero.svg',
     'schema' => [
         organization_schema(),
         [
@@ -38,112 +46,114 @@ $seo = [
 require ROOT_DIR . '/includes/header.php';
 ?>
 
-<section class="hero">
-    <div class="container hero-grid">
-        <div>
-            <span class="hero-eyebrow"><?= icon('sparkles') ?> <?= (int) $totalAvailable ?>+ verified flats &amp; rooms available now</span>
-            <h1>Room Rent in Varanasi – <span class="highlight">Flats &amp; Rooms for Rent</span> in Banaras</h1>
+<section class="hero hero-skyline">
+    <div class="container hero-skyline-inner">
+        <div class="hero-copy">
+            <span class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span><span><span data-count="<?= (int) $totalAvailable ?>"><?= (int) $totalAvailable ?></span>+ verified flats &amp; rooms across Banaras from <?= e(format_inr($minRentAll)) ?>/mo</span></span>
+            <h1>Flats &amp; Rooms for Rent in <span class="highlight">Varanasi</span></h1>
             <p class="hero-sub">
-                Looking for a flat or room for rent in Varanasi? Browse real photos and monthly rents of 1, 2, 3 &amp; 4 BHK flats and independent houses across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Sarnath &amp; Central Jail Road.
+                Direct owner flats, apartments &amp; independent rooms across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Sarnath &amp; Chandmari.
             </p>
-
-            <div class="search-box">
-                <form action="<?= e(url('/rooms/')) ?>" method="get" class="search-form-grid" role="search">
-                    <div class="field">
-                        <label for="home-locality">Area</label>
-                        <select id="home-locality" name="locality">
-                            <option value="">All Varanasi</option>
-                            <?php foreach (active_locality_pages() as $lp): ?>
-                                <option value="<?= e($lp['name']) ?>"><?= e($lp['name']) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="home-type">Property Type</label>
-                        <select id="home-type" name="type">
-                            <option value="">Any Type</option>
-                            <?php foreach (PROPERTY_TYPES as $ptype): ?>
-                                <option value="<?= e($ptype) ?>"><?= e($ptype) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="home-tenant">For</label>
-                        <select id="home-tenant" name="tenant">
-                            <option value="">Anyone</option>
-                            <?php foreach (TENANT_TYPES as $tt): ?>
-                                <?php if ($tt === 'All Tenants') continue; ?>
-                                <option value="<?= e($tt) ?>"><?= e($tt) ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                    </div>
-                    <div class="field">
-                        <label for="home-budget">Max Rent</label>
-                        <select id="home-budget" name="max_rent">
-                            <option value="">No Limit</option>
-                            <option value="5000">Up to ₹5,000</option>
-                            <option value="8000">Up to ₹8,000</option>
-                            <option value="12000">Up to ₹12,000</option>
-                            <option value="18000">Up to ₹18,000</option>
-                            <option value="25000">Up to ₹25,000</option>
-                        </select>
-                    </div>
-                    <button type="submit" class="btn btn-primary">Search Rooms</button>
-                </form>
-            </div>
-
-            <div class="quick-pills">
-                <span>Popular:</span>
-                <a href="<?= e(landing_url('shivpur')) ?>">Shivpur</a>
-                <a href="<?= e(landing_url('pandeypur')) ?>">Pandeypur</a>
-                <a href="<?= e(landing_url('pahadiya')) ?>">Pahadiya</a>
-                <a href="<?= e(landing_url('basahi')) ?>">Basahi</a>
-                <a href="<?= e(landing_url('taktakpur')) ?>">Taktakpur</a>
-                <a href="<?= e(landing_url('2bhk-flat')) ?>">2 BHK Flats</a>
-                <a href="<?= e(landing_url('1bhk-flat')) ?>">1 BHK Flats</a>
-            </div>
         </div>
 
-        <div class="hero-visual">
-            <img src="<?= e(asset_url('assets/images/varanasi-room-rent-hero.jpg')) ?>"<?= img_dim_attrs('assets/images/varanasi-room-rent-hero.jpg') ?> alt="Sunlit room for rent in Varanasi with balcony view of Banaras rooftops and the Ganga" fetchpriority="high">
-            <div class="hero-float-card">
-                <div>
-                    <strong>Rooms from <?= e(format_inr($minRentAll)) ?>/month</strong>
-                    <span>Single rooms, PGs &amp; flats across Varanasi</span>
+        <div class="search-box hero-search-pill">
+            <div class="search-pill-mascot" aria-hidden="true">
+                <svg viewBox="0 0 80 120" width="56" height="84" fill="none">
+                    <path d="M52 14c-8.5 0-15.5 6.8-15.5 15.2 0 11 15.5 26.8 15.5 26.8s15.5-15.8 15.5-26.8C67.5 20.8 60.5 14 52 14Z" fill="#E7F6F8" stroke="#3CB7C6" stroke-width="2.5"/>
+                    <circle cx="52" cy="29" r="5.5" fill="#FFEA00" stroke="#1E547A" stroke-width="2"/>
+                    <circle cx="30" cy="40" r="8" fill="#1E293B"/>
+                    <path d="M18 68c0-10 6-16 14-16s14 6 14 16v14H18V68Z" fill="#255B82"/>
+                    <path d="M22 82l-8 24h10l6-18 8 18h10l-8-24H22Z" fill="#0F172A"/>
+                    <rect x="33" y="56" width="14" height="9" rx="2" fill="#3CB7C6"/>
+                </svg>
+            </div>
+            <form action="<?= e(url('/rooms/')) ?>" method="get" class="search-form-grid" role="search">
+                <div class="field">
+                    <label for="home-locality">Location</label>
+                    <select id="home-locality" name="locality">
+                        <option value="">All Varanasi</option>
+                        <?php foreach (active_locality_pages() as $lp): ?>
+                            <option value="<?= e($lp['name']) ?>"><?= e($lp['name']) ?></option>
+                        <?php endforeach; ?>
+                    </select>
                 </div>
-                <a href="<?= e(url('/rooms/')) ?>" class="btn btn-primary btn-sm">Explore All</a>
-            </div>
+                <div class="field">
+                    <label for="home-type">Property Type</label>
+                    <select id="home-type" name="type">
+                        <option value="">Any Type</option>
+                        <?php foreach (PROPERTY_TYPES as $ptype): ?>
+                            <option value="<?= e($ptype) ?>"><?= e($ptype) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="home-tenant">For Whom</label>
+                    <select id="home-tenant" name="tenant">
+                        <option value="">Select Preference</option>
+                        <?php foreach (TENANT_TYPES as $tt): ?>
+                            <?php if ($tt === 'All Tenants') continue; ?>
+                            <option value="<?= e($tt) ?>"><?= e($tt) ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="home-budget">Max Budget</label>
+                    <select id="home-budget" name="max_rent">
+                        <option value="">No Limit</option>
+                        <option value="5000">Up to ₹5,000</option>
+                        <option value="8000">Up to ₹8,000</option>
+                        <option value="12000">Up to ₹12,000</option>
+                        <option value="18000">Up to ₹18,000</option>
+                        <option value="25000">Up to ₹25,000</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary hero-search-btn"><?= icon('search') ?> Search</button>
+            </form>
         </div>
+
+        <div class="quick-pills quick-pills-centered">
+            <span>Popular:</span>
+            <a href="<?= e(landing_url('shivpur')) ?>">Shivpur</a>
+            <a href="<?= e(landing_url('pandeypur')) ?>">Pandeypur</a>
+            <a href="<?= e(landing_url('pahadiya')) ?>">Pahadiya</a>
+            <a href="<?= e(landing_url('basahi')) ?>">Basahi</a>
+            <a href="<?= e(landing_url('taktakpur')) ?>">Taktakpur</a>
+            <a href="<?= e(landing_url('2bhk-flat')) ?>">2 BHK Flats</a>
+            <a href="<?= e(landing_url('1bhk-flat')) ?>">1 BHK Flats</a>
+        </div>
+    </div>
+
+    <div class="hero-skyline-art" aria-hidden="true">
+        <img src="<?= e(asset_url('assets/images/varanasi-skyline-hero.svg')) ?>" width="1440" height="320" alt="" fetchpriority="high">
     </div>
 </section>
 
-<section class="trust-strip" aria-label="Why Room Rent Varanasi">
-    <div class="container trust-grid">
-        <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true"><?= icon('shield-check') ?></div>
-            <div><strong>Verified Listings</strong><span>Photos, rent &amp; landmarks checked</span></div>
-        </div>
-        <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true"><?= icon('graduation-cap') ?></div>
-            <div><strong>Student &amp; Family Friendly</strong><span>Flats, PGs &amp; rooms across Varanasi</span></div>
-        </div>
-        <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true"><?= icon('phone') ?></div>
-            <div><strong>Direct Owner Contact</strong><span>Call or WhatsApp in one tap</span></div>
-        </div>
-        <div class="trust-item">
-            <div class="trust-icon" aria-hidden="true"><?= icon('home') ?></div>
-            <div><strong>Free Owner Listing</strong><span>List your room in 2 minutes</span></div>
+<section class="locality-circles-strip" aria-label="Popular Varanasi localities">
+    <div class="container">
+        <div class="locality-circles-row">
+            <?php foreach (active_locality_pages() as $key => $lp): ?>
+                <?php
+                $st = $localityStats[$lp['name']] ?? ['count' => 0, 'min_rent' => null];
+                $cThumb = $localityThumbs[$lp['name']] ?? 'assets/images/varanasi-room-rent-hero.jpg';
+                ?>
+                <a href="<?= e(landing_url($key)) ?>" class="locality-circle-item" data-reveal>
+                    <span class="locality-circle-ring">
+                        <img src="<?= e(asset_url($cThumb)) ?>"<?= img_dim_attrs($cThumb) ?> alt="<?= e($lp['name']) ?> flats" loading="lazy" decoding="async">
+                    </span>
+                    <strong><?= e($lp['name']) ?></strong>
+                    <small><?= (int) $st['count'] ?> <?= $st['count'] === 1 ? 'listing' : 'listings' ?></small>
+                </a>
+            <?php endforeach; ?>
         </div>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
             <div>
-                <h2>Featured Rooms for Rent in Varanasi</h2>
-                <p>Hand-picked rooms, PGs and flats with photos, clear rent and deposit.</p>
+                <h2 class="heading-with-badge"><span class="hot-key-badge" aria-hidden="true"><?= icon('key') ?></span> Trending &amp; Featured Flats in Varanasi</h2>
+                <p>Verified rooms, apartments and independent houses with real photos, clear monthly rent and deposit.</p>
             </div>
             <a href="<?= e(url('/rooms/')) ?>" class="btn btn-outline">View all <?= (int) $totalAvailable ?> rooms →</a>
         </div>
@@ -182,7 +192,51 @@ require ROOT_DIR . '/includes/header.php';
 
 <section class="section">
     <div class="container">
-        <div class="section-header">
+        <div class="section-header" data-reveal>
+            <div>
+                <h2>Benefits of Renting &amp; Listing With Us</h2>
+                <p>Transparent Banaras rentals designed for students, families, working professionals and property owners.</p>
+            </div>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card" data-reveal>
+                <div class="benefit-icon" aria-hidden="true"><?= icon('home') ?></div>
+                <div>
+                    <h3>Free Owner Listing</h3>
+                    <p>Post vacant rooms, 1 BHK, 2 BHK or 3 BHK flats online in 2 minutes with zero listing charge.</p>
+                </div>
+            </div>
+            <div class="benefit-card" data-reveal>
+                <div class="benefit-icon benefit-icon-gold" aria-hidden="true"><?= icon('shield-check') ?></div>
+                <div>
+                    <h3>Verified Photos &amp; Rent</h3>
+                    <p>Real property photos, exact colony landmarks, furnishing status and monthly deposit shown upfront.</p>
+                </div>
+            </div>
+            <div class="benefit-card" data-reveal>
+                <div class="benefit-icon" aria-hidden="true"><?= icon('phone') ?></div>
+                <div>
+                    <h3>Direct Call &amp; WhatsApp</h3>
+                    <p>Connect directly with the owner or local desk in one tap to confirm availability and book a visit.</p>
+                </div>
+            </div>
+            <div class="benefit-card" data-reveal>
+                <div class="benefit-icon benefit-icon-gold" aria-hidden="true"><?= icon('graduation-cap') ?></div>
+                <div>
+                    <h3>Student &amp; Family Shortlists</h3>
+                    <p>Filter cleanly by north Varanasi colony, family/bachelor preference and monthly budget before stepping out.</p>
+                </div>
+            </div>
+        </div>
+        <div class="benefits-cta-wrap" data-reveal>
+            <a href="<?= e(url('/post-property/')) ?>" class="btn btn-outline-accent btn-lg">Lease Your Property Now →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header" data-reveal>
             <div>
                 <h2>Find a Flat or Room by Your Need</h2>
                 <p>Quick shortcuts to the most searched flat and room types in Varanasi.</p>
@@ -201,7 +255,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
     <div class="container content-narrow">
         <h2>Room Rent in Varanasi – Price Guide 2026</h2>
         <p>Rent in Varanasi depends mostly on distance from BHU, the main markets and the railway stations. Here is what tenants usually pay per month:</p>
@@ -224,7 +278,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section">
+<section class="section section-alt">
     <div class="container">
         <div class="section-header">
             <div>

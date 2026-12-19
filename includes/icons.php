@@ -7,13 +7,13 @@ function brand_logo_svg(): string
 {
     return '<svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true" focusable="false">'
         . '<defs><linearGradient id="rrvLogoGrad" x1="0" y1="0" x2="1" y2="1">'
-        . '<stop offset="0%" stop-color="#C85A28"/><stop offset="100%" stop-color="#E5803D"/>'
+        . '<stop offset="0%" stop-color="#1E547A"/><stop offset="100%" stop-color="#0EA5B7"/>'
         . '</linearGradient></defs>'
-        . '<rect width="64" height="64" rx="15" fill="url(#rrvLogoGrad)"/>'
-        . '<path d="M13 30.5 32 14.5l19 16" fill="none" stroke="#FFF9F2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
-        . '<path d="M19.5 27.5V45.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V27.5" fill="none" stroke="#FFF9F2" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
-        . '<path d="M27.5 47.5V37.2a4.5 4.5 0 0 1 9 0v10.3" fill="#FFF9F2" fill-opacity="0.22" stroke="#FFF9F2" stroke-width="2.8" stroke-linejoin="round"/>'
-        . '<path d="M13 53.2c4.5-2.3 9-2.3 13.5 0s9 2.3 13.5 0 9-2.3 11 0" fill="none" stroke="#FDE68A" stroke-width="2.6" stroke-linecap="round"/>'
+        . '<rect width="64" height="64" rx="16" fill="url(#rrvLogoGrad)"/>'
+        . '<path d="M13 30.5 32 14.5l19 16" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'
+        . '<path d="M19.5 27.5V45.5a2 2 0 0 0 2 2h21a2 2 0 0 0 2-2V27.5" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        . '<path d="M27.5 47.5V37.2a4.5 4.5 0 0 1 9 0v10.3" fill="#FFEA00" fill-opacity="0.9" stroke="#FFFFFF" stroke-width="2.4" stroke-linejoin="round"/>'
+        . '<path d="M13 53.5c4.5-2.3 9-2.3 13.5 0s9 2.3 13.5 0 9-2.3 11 0" fill="none" stroke="#FFEA00" stroke-width="2.8" stroke-linecap="round"/>'
         . '</svg>';
 }
 
@@ -31,6 +31,8 @@ function icon(string $name, string $class = ''): string
         'check' => '<polyline points="20 6 9 17 4 12"/>',
         'inbox' => '<polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z"/>',
         'clipboard' => '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+        'search' => '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+        'key' => '<path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777Zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
         'chevron-down' => '<path d="m6 9 6 6 6-6"/>',
     ];
 

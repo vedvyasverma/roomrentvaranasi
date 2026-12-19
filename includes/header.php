@@ -21,7 +21,7 @@ if (!empty($seo['breadcrumbs'])) {
     <link rel="canonical" href="<?= e($canonical) ?>">
     <meta name="geo.region" content="IN-UP">
     <meta name="geo.placename" content="Varanasi">
-    <meta name="theme-color" content="#C85A28">
+    <meta name="theme-color" content="#0EA5B7">
 
     <meta property="og:type" content="<?= e($seo['og_type']) ?>">
     <meta property="og:site_name" content="<?= e(SITE_NAME) ?>">
@@ -38,11 +38,11 @@ if (!empty($seo['breadcrumbs'])) {
     <link rel="icon" href="<?= e(asset_url('assets/favicon.svg')) ?>" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
     <?php if (!empty($seo['preload_image'])): ?>
         <link rel="preload" as="image" href="<?= e(asset_url($seo['preload_image'])) ?>">
     <?php endif; ?>
-    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=9">
+    <link rel="stylesheet" href="<?= e(asset_url('assets/css/styles.css')) ?>?v=10">
     <?php foreach ($schemas as $schema): ?>
         <?= json_ld($schema) . "\n" ?>
     <?php endforeach; ?>
