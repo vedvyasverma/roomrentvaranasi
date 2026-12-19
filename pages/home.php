@@ -118,7 +118,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section">
+<section class="section section-alt">
     <div class="container">
         <div class="section-header" data-reveal>
             <div>
@@ -135,7 +135,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
     <div class="container">
         <div class="section-header">
             <div>
@@ -160,7 +160,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section">
+<section class="section section-alt">
     <div class="container">
         <div class="section-header" data-reveal>
             <div>
@@ -207,7 +207,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
     <div class="container">
         <div class="section-header" data-reveal>
             <div>
@@ -228,30 +228,43 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section">
-    <div class="container content-narrow">
-        <h2>Room Rent in Varanasi – Price Guide 2026</h2>
-        <p>Rent in Varanasi depends mostly on distance from BHU, the main markets and the railway stations. Here is what tenants usually pay per month:</p>
-        <div class="table-wrap">
-            <table class="data-table rent-table">
-                <thead><tr><th>Property Type</th><th>Typical Monthly Rent</th><th>Popular Areas</th></tr></thead>
-                <tbody>
-                    <tr><td>1 BHK / 2 RK Flat</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Pandeypur, Bhojubeer, Chandmari, Jail Road</td></tr>
-                    <tr><td>2 BHK Flat (Semi / Unfurnished)</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Taktakpur, Basahi, Pandeypur, Sarnath</td></tr>
-                    <tr><td>2 BHK Flat (Fully Furnished)</td><td>₹15,000 – ₹28,500</td><td>Shivpur Bypass, Basahi Chauraha, Chandmari, Jail Road</td></tr>
-                    <tr><td>3 BHK Flat &amp; Independent House</td><td>₹10,000 – ₹37,000</td><td>Pahadiya, Shivpur, Ardali Bazar, Pandeypur, Bhojubeer</td></tr>
-                    <tr><td>4 BHK Flat / Penthouse</td><td>₹35,000 – ₹55,000</td><td>Pahadiya (Rudra Apartment), Mahaveer Mandir</td></tr>
-                </tbody>
-            </table>
+<section class="section section-alt">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2>Room Rent in Varanasi – Price Guide 2026</h2>
+                <p>Monthly rent ranges across Shivpur, Pandeypur, Pahadiya, Basahi, Taktakpur, Bhojubeer, Sarnath &amp; Chandmari:</p>
+            </div>
         </div>
+        <div class="price-guide-split">
+            <div class="table-wrap">
+                <table class="data-table rent-table">
+                    <thead><tr><th>Property Type</th><th>Typical Monthly Rent</th><th>Popular Areas</th></tr></thead>
+                    <tbody>
+                        <tr><td>1 BHK / 2 RK Flat</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Pandeypur, Bhojubeer, Chandmari, Jail Road</td></tr>
+                        <tr><td>2 BHK Flat (Semi / Unfurnished)</td><td>₹7,000 – ₹18,000</td><td>Shivpur, Taktakpur, Basahi, Pandeypur, Sarnath</td></tr>
+                        <tr><td>2 BHK Flat (Fully Furnished)</td><td>₹15,000 – ₹28,500</td><td>Shivpur Bypass, Basahi Chauraha, Chandmari, Jail Road</td></tr>
+                        <tr><td>3 BHK Flat &amp; Independent House</td><td>₹10,000 – ₹37,000</td><td>Pahadiya, Shivpur, Ardali Bazar, Pandeypur, Bhojubeer</td></tr>
+                        <tr><td>4 BHK Flat / Penthouse</td><td>₹35,000 – ₹55,000</td><td>Pahadiya (Rudra Apartment), Mahaveer Mandir</td></tr>
+                    </tbody>
+                </table>
+            </div>
 
-        <h2 style="margin-top:34px;">Why Rent Your Room Through Room Rent Varanasi?</h2>
-        <p>Finding a room for rent in Varanasi usually means walking lane to lane looking for "To-Let" boards or depending on brokers. Room Rent Varanasi puts verified rooms in one place – with real photos, monthly rent, security deposit, furnishing, house rules and the exact landmark – so you can shortlist from your phone and only visit rooms that fit your budget.</p>
-        <p>Whether you are a BHU or Kashi Vidyapith student looking for a single room near campus, a working professional who needs a 1 BHK in Sigra or Cantt, or a family searching for a 2 BHK in Mahmoorganj or Ravindrapuri, you can filter by area, budget, furnishing and amenities like Wi-Fi, AC, attached bathroom or meals. Prefer Hindi? Read our <a href="<?= e(landing_url('hindi')) ?>">Varanasi me room rent guide</a>.</p>
+            <div class="aside-card price-why-card">
+                <h3>Why Rent Through Room Rent Varanasi?</h3>
+                <p>Skip walking lane to lane looking for To-Let boards. Compare real flat photos, monthly rent, security deposit, furnishing status and colony landmarks upfront on your phone before stepping out.</p>
+                <ul class="check-list">
+                    <li>Genuine 1–4 BHK flats, duplexes &amp; independent houses</li>
+                    <li>Direct call &amp; WhatsApp support for site visits</li>
+                    <li>Filter cleanly by locality, budget &amp; family preference</li>
+                </ul>
+                <p style="margin: 14px 0 0;">Prefer Hindi? Read our <a href="<?= e(landing_url('hindi')) ?>" class="text-link">Varanasi me room rent guide →</a></p>
+            </div>
+        </div>
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
     <div class="container">
         <div class="section-header">
             <div>
@@ -288,7 +301,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-alt section-tight">
     <div class="container">
         <div class="cta-banner">
             <div>
@@ -303,7 +316,7 @@ require ROOT_DIR . '/includes/header.php';
     </div>
 </section>
 
-<section class="section section-alt">
+<section class="section">
     <div class="container faq-split">
         <div class="faq-intro">
             <span class="area-badge">Quick Answers</span>

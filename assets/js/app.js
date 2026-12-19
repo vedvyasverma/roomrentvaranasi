@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         document.documentElement.classList.add('js-anim');
         const revealTargets = Array.from(document.querySelectorAll(
-            '.room-card, .area-card, .intent-card, .benefit-card, .faq-item, .stat-pill, .locality-circle-item, .section-header, .benefits-cta-wrap, .cta-banner, .detail-card, .aside-card, [data-reveal]'
+            '.room-card, .area-card, .intent-card, .benefit-card, .faq-item, .stat-pill, .locality-circle-item, [data-reveal-item]'
         ));
         revealTargets.forEach((el) => {
             if (!el.classList.contains('reveal-item')) {
@@ -29,7 +29,7 @@ document.addEventListener('DOMContentLoaded', () => {
             revealTargets.forEach((el) => {
                 if (el.classList.contains('is-visible')) return;
                 const rect = el.getBoundingClientRect();
-                if (rect.top < window.innerHeight + 90) {
+                if (rect.top < window.innerHeight + 220) {
                     el.classList.add('is-visible');
                 }
             });
@@ -42,11 +42,13 @@ document.addEventListener('DOMContentLoaded', () => {
                     obs.unobserve(entry.target);
                 }
             });
-        }, { threshold: 0.04, rootMargin: '0px 0px 70px 0px' });
+        }, { threshold: 0.01, rootMargin: '600px 0px 240px 0px' });
 
         revealTargets.forEach((el) => observer.observe(el));
         revealVisibleAboveFold();
         window.addEventListener('scroll', revealVisibleAboveFold, { passive: true });
+        window.addEventListener('scrollend', revealVisibleAboveFold, { passive: true });
+        window.addEventListener('resize', revealVisibleAboveFold, { passive: true });
     }
 
     // Subtle hero count-up animation

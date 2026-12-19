@@ -43,7 +43,10 @@ if (empty($chips)) {
             <a href="<?= e($cardUrl) ?>"><?= e($room['title'] ?? '') ?></a>
         </<?= $tag ?>>
 
-        <p class="room-landmark"><a href="<?= e($cardUrl) ?>" class="room-landmark-link"><?= e($room['landmark'] ?? '') ?></a></p>
+        <div class="room-landmark-row">
+            <p class="room-landmark"><a href="<?= e($cardUrl) ?>" class="room-landmark-link"><?= e($room['landmark'] ?? '') ?></a></p>
+            <a href="<?= e($cardUrl) ?>" class="room-detail-link">Details &rsaquo;</a>
+        </div>
 
         <div class="room-amenities">
             <?php foreach ($chips as $am): ?>
@@ -60,7 +63,7 @@ if (empty($chips)) {
                     <strong><?= e(format_inr($room['rent'] ?? 0)) ?></strong>
                     <span>/month</span>
                 </div>
-                <small><?= !empty($room['deposit']) ? 'Deposit: ' . e(format_inr($room['deposit'])) : 'Deposit: Ask owner' ?> &middot; <span class="room-detail-link">Details &rsaquo;</span></small>
+                <small><?= !empty($room['deposit']) ? 'Deposit: ' . e(format_inr($room['deposit'])) : 'Deposit: Ask owner' ?></small>
             </a>
             <div class="room-actions">
                 <a href="<?= e(tel_link(CONTACT_PHONE_RAW)) ?>" class="btn btn-call btn-sm" aria-label="Call about <?= e($room['title'] ?? 'this room') ?>"><?= icon('phone') ?> Call</a>

@@ -10,7 +10,7 @@
                 </span>
             </a>
             <p class="footer-desc">
-                Room Rent Varanasi helps BHU students, coaching aspirants, working professionals and families find clean, verified rooms and flats for rent across Banaras – with direct owner contact.
+                Verified 1–4 BHK flats, apartments, independent houses and rooms across Varanasi with direct call and WhatsApp support.
             </p>
             <ul class="footer-contact">
                 <li class="icon-row"><?= icon('map-pin') ?> <span><?= e(OFFICE_ADDRESS) ?></span></li>
@@ -33,33 +33,35 @@
             <h2 class="footer-title">Popular Searches</h2>
             <ul class="footer-links">
                 <?php foreach (active_intent_pages() as $key => $ip): ?>
-                    <li><a href="<?= e(landing_url($key)) ?>"><?= e($ip['h1']) ?></a></li>
+                    <li><a href="<?= e(landing_url($key)) ?>"><?= e($ip['name'] ?? $ip['h1']) ?></a></li>
                 <?php endforeach; ?>
             </ul>
         </div>
 
         <div class="footer-col">
             <h2 class="footer-title">Quick Links &amp; Policies</h2>
-            <ul class="footer-links">
-                <li><a href="<?= e(url('/rooms/')) ?>">All Rooms for Rent in Varanasi</a></li>
-                <li><a href="<?= e(url('/varanasi-areas/')) ?>">Varanasi Area &amp; Rent Guide</a></li>
-                <li><a href="<?= e(url('/blog/')) ?>">Varanasi Rental Blog</a></li>
-                <li><a href="<?= e(url('/post-property/')) ?>">List Your Room (Free)</a></li>
+            <ul class="footer-links footer-links-2col">
+                <li><a href="<?= e(url('/rooms/')) ?>">All Flats &amp; Rooms</a></li>
+                <li><a href="<?= e(url('/varanasi-areas/')) ?>">Area Rent Guide</a></li>
+                <li><a href="<?= e(url('/blog/')) ?>">Rental Blog</a></li>
+                <li><a href="<?= e(url('/post-property/')) ?>">List Property Free</a></li>
                 <li><a href="<?= e(url('/about-us/')) ?>">About Us</a></li>
                 <li><a href="<?= e(url('/contact/')) ?>">Contact Us</a></li>
                 <li><a href="<?= e(url('/privacy-policy/')) ?>">Privacy Policy</a></li>
                 <li><a href="<?= e(url('/disclaimer/')) ?>">Disclaimer</a></li>
-                <li><a href="<?= e(url('/terms-and-conditions/')) ?>">Terms &amp; Conditions</a></li>
-                <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap (XML)</a> &middot; <a href="<?= e(url('/llms.txt')) ?>">llms.txt</a></li>
+                <li><a href="<?= e(url('/terms-and-conditions/')) ?>">Terms &amp; Rules</a></li>
+                <li><a href="<?= e(url('/sitemap.xml')) ?>">Sitemap</a> &middot; <a href="<?= e(url('/llms.txt')) ?>">llms.txt</a></li>
             </ul>
-            <a class="btn btn-whatsapp btn-sm" style="margin-top: 14px;" href="<?= e(whatsapp_link('Namaste! Room Rent Varanasi se room details chahiye.')) ?>" target="_blank" rel="noopener nofollow">
-                <?= icon('whatsapp') ?> Chat on WhatsApp
-            </a>
-            <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>
-                <a class="btn btn-google-review btn-sm" style="margin-top: 8px;" href="<?= e(GMB_REVIEW_URL) ?>" target="_blank" rel="noopener nofollow">
-                    <?= icon('star') ?> Review Us on Google
+            <div class="footer-cta-row">
+                <a class="btn btn-whatsapp btn-sm" href="<?= e(whatsapp_link('Namaste! Room Rent Varanasi se room details chahiye.')) ?>" target="_blank" rel="noopener nofollow">
+                    <?= icon('whatsapp') ?> WhatsApp
                 </a>
-            <?php endif; ?>
+                <?php if (defined('GMB_REVIEW_URL') && GMB_REVIEW_URL !== ''): ?>
+                    <a class="btn btn-google-review btn-sm" href="<?= e(GMB_REVIEW_URL) ?>" target="_blank" rel="noopener nofollow">
+                        <?= icon('star') ?> Google Review
+                    </a>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
 
@@ -83,6 +85,6 @@
     <span class="wa-label">WhatsApp</span>
 </a>
 
-<script src="<?= e(asset_url('assets/js/app.js')) ?>?v=11" defer></script>
+<script src="<?= e(asset_url('assets/js/app.js')) ?>?v=13" defer></script>
 </body>
 </html>
